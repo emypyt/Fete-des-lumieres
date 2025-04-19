@@ -14,7 +14,6 @@ public class Fichier {
     String comment;
     int dimension; 
     String edgeWeightType; //GEO ou EUC_2D
-    //structure pour stocker les coordonnées
 
     public Fichier(){
         this.name = null;
@@ -75,5 +74,4 @@ public class Fichier {
     public String toString(){
         return (name + " " + type + " " + comment + " " + dimension + " " + edgeWeightType);
     }
-    
 }

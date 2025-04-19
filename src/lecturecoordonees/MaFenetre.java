@@ -5,7 +5,7 @@
 package lecturecoordonees;
 
 import java.awt.FlowLayout;
-import java.awt.Point;
+//import java.awt.Point;
 import java.util.ArrayList;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -31,7 +31,5 @@ public class MaFenetre extends JFrame{
         
         this.setContentPane(panneau);
         this.pack();
-    }
-    
-    
+    } 
 }

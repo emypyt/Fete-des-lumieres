@@ -41,14 +41,11 @@ public class MonComposant extends JComponent {
             listeEchelle.add(new PointCoordonnee(indice,x, y));
         }
 
-        this.setPreferredSize(new Dimension((int)(max.width * coeff), (int)(max.height * coeff)));
-       
+        this.setPreferredSize(new Dimension((int)(max.width * coeff), (int)(max.height * coeff))); 
     }
     
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
         int diametre_cercle = 10;
         int rayon = diametre_cercle / 2;
 
@@ -57,9 +54,11 @@ public class MonComposant extends JComponent {
             int x = (int) p.getLatitude();
             int y = (int) p.getLongitude();
 
+            //point
             g.setColor(Color.RED);
             g.drawOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
 
+            //ligne entre les points
             if (i < listeEchelle.size() - 1) {
                 PointCoordonnee suivant = listeEchelle.get(i + 1);
                 g.setColor(Color.BLUE);
@@ -81,5 +80,4 @@ public class MonComposant extends JComponent {
         
         return new Dimension((int) max_x + 1, (int) max_y + 1);
     }
-    
 }

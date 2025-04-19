@@ -52,5 +52,4 @@ public class PointCoordonnee {
     public String toString(){
         return (indice + " " +  latitude + " " + longitude);
     }
-    
 }

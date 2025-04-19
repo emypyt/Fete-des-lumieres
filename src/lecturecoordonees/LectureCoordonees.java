@@ -4,7 +4,6 @@
  */
 package lecturecoordonees;
 
-import java.awt.Dimension;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -64,11 +63,10 @@ public class LectureCoordonees {
         }
         
         // Lecture des coordonnées des points
-       
         while (scanner.hasNext()) {
             String ligne = scanner.nextLine();
-            if (!ligne.equals("EOF")) {
             
+            if (!ligne.equals("EOF")) {
                 try {
                     String[] words = ligne.split("\\s+");
                     PointCoordonnee p = new PointCoordonnee();
@@ -84,7 +82,6 @@ public class LectureCoordonees {
                     }
                     listePoints.add(p);
                     
-                
                 } catch (NumberFormatException e) {
                     //System.out.println("erreur dans le fichier, ligne ignorée");
                     continue;
@@ -98,6 +95,4 @@ public class LectureCoordonees {
     
     return listePoints;
     }
-    
-    
 }
