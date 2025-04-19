@@ -1,0 +1,85 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package lecturecoordonees;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+//import java.awt.Point;
+import java.awt.Toolkit;
+import java.util.ArrayList;
+import javax.swing.JComponent;
+
+/**
+ *
+ * @author leiaquilichini
+ */
+public class MonComposant extends JComponent {
+    private ArrayList<PointCoordonnee> listeOriginale;
+    private ArrayList<PointCoordonnee> listeEchelle;
+    private double coeff;
+    
+    public MonComposant(ArrayList<PointCoordonnee> liste) {
+        this.listeOriginale = liste;
+        this.listeEchelle = new ArrayList<>();
+        
+        Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
+        Dimension max = max_xy(liste);
+        
+        double coeffLargeur = (double) ecran.width * 0.8 / max.width;  // on garde une marge de 20%
+        double coeffHauteur = (double) ecran.height * 0.8 / max.height;        
+        
+        coeff = Math.min(coeffLargeur, coeffHauteur);
+        System.out.println("COEFFICIENT : " + coeff);
+        
+        for (PointCoordonnee p : liste) {
+            int indice = p.getIndice();
+            double x = p.getLatitude() * coeff;
+            double y = p.getLongitude() * coeff;
+            listeEchelle.add(new PointCoordonnee(indice,x, y));
+        }
+
+        this.setPreferredSize(new Dimension((int)(max.width * coeff), (int)(max.height * coeff)));
+       
+    }
+    
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int diametre_cercle = 10;
+        int rayon = diametre_cercle / 2;
+
+        for (int i = 0; i < listeEchelle.size(); i++) {
+            PointCoordonnee p = listeEchelle.get(i);
+            int x = (int) p.getLatitude();
+            int y = (int) p.getLongitude();
+
+            g.setColor(Color.RED);
+            g.drawOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
+
+            if (i < listeEchelle.size() - 1) {
+                PointCoordonnee suivant = listeEchelle.get(i + 1);
+                g.setColor(Color.BLUE);
+                g.drawLine(x, y, (int) suivant.getLatitude(), (int) suivant.getLongitude());
+            }
+        }
+    }
+    
+    public static Dimension max_xy (ArrayList<PointCoordonnee> liste){
+        double max_x = 0; 
+        double max_y = 0; 
+        
+        for (PointCoordonnee point : liste) {
+            if (point.getLatitude() > max_x)
+                max_x = point.getLatitude();
+            if (point.getLongitude() > max_y)
+                max_y = point.getLongitude();
+        }
+        
+        return new Dimension((int) max_x + 1, (int) max_y + 1);
+    }
+    
+}

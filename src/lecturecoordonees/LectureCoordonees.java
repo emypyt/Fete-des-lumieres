@@ -1,0 +1,103 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package lecturecoordonees;
+
+import java.awt.Dimension;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+/**
+ *
+ * @author p2400407
+ */
+public class LectureCoordonees {
+
+    public static void main(String[] args) {
+        Fichier fic = new Fichier();
+
+        ArrayList<PointCoordonnee> liste = lectureFichier(fic);
+        
+        
+        
+        
+        //affichage des points 
+        int nb_points = liste.size();
+        System.out.println(nb_points);
+        for (int i=0; i<liste.size(); i++){
+            System.out.println(liste.get(i));
+        }
+        
+        MaFenetre mf = new MaFenetre(liste);
+        
+       
+
+    }
+    public static ArrayList<PointCoordonnee> lectureFichier(Fichier fic) {
+    ArrayList<PointCoordonnee> listePoints = new ArrayList<PointCoordonnee>();
+    
+    try {
+        FileInputStream file = new FileInputStream("test2.txt");
+        Scanner scanner = new Scanner(file);
+        boolean coord = false;
+        
+        // Lecture de l'en-tête
+        while (scanner.hasNext() && coord == false) {
+            String ligne = scanner.nextLine();
+            String[] words = ligne.split(": ");
+            
+            if (words[0].equals("NAME")) {
+                fic.name = words[1];
+            } else if (words[0].equals("TYPE")) {
+                fic.type = words[1];
+            } else if (words[0].equals("COMMENT")) {
+                fic.comment = words[1];
+            } else if (words[0].equals("DIMENSION")) {
+                fic.dimension = Integer.parseInt(words[1]);
+            } else if (words[0].equals("EDGE_WEIGHT_TYPE")) {
+                fic.edgeWeightType = words[1];
+            } else if (words[0].equals("NODE_COORD_SECTION")) {
+                coord = true;
+            }
+        }
+        
+        // Lecture des coordonnées des points
+       
+        while (scanner.hasNext()) {
+            String ligne = scanner.nextLine();
+            if (!ligne.equals("EOF")) {
+            
+                try {
+                    String[] words = ligne.split("\\s+");
+                    PointCoordonnee p = new PointCoordonnee();
+
+                    if (words[0].equals("")) { // certains fichiers peuvent contenir des espaces au début de la ligne
+                        p.indice = Integer.parseInt(words[1]);
+                        p.latitude = Double.parseDouble(words[2]);
+                        p.longitude = Double.parseDouble(words[3]);
+                    } else {
+                        p.indice = Integer.parseInt(words[0]);
+                        p.latitude = Double.parseDouble(words[1]);
+                        p.longitude = Double.parseDouble(words[2]);
+                    }
+                    listePoints.add(p);
+                    
+                
+                } catch (NumberFormatException e) {
+                    //System.out.println("erreur dans le fichier, ligne ignorée");
+                    continue;
+                }
+            }
+        }
+        scanner.close();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    
+    return listePoints;
+    }
+    
+    
+}
