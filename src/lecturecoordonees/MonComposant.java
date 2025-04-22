@@ -17,12 +17,17 @@ import javax.swing.JComponent;
  * @author leiaquilichini
  */
 public class MonComposant extends JComponent {
-    private ArrayList<PointCoordonnee> listeOriginale;
-    private ArrayList<PointCoordonnee> listeEchelle;
+    
+    private static ArrayList<PointCoordonnee> listeOriginale;
+    private static ArrayList<PointCoordonnee> listeEchelle; //Les tailles des points de coordonné sont ajustés
+    private static ArrayList<PointCoordonnee> listeParcours; //Tableau pour stocker l'ordre de parcour
     private double coeff;
     
     public MonComposant(ArrayList<PointCoordonnee> liste) {
         this.listeOriginale = liste;
+        this.listeParcours = new ArrayList<>();
+        Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
+        Algorithmes.Insertion();
         this.listeEchelle = new ArrayList<>();
         
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
@@ -34,7 +39,7 @@ public class MonComposant extends JComponent {
         coeff = Math.min(coeffLargeur, coeffHauteur);
         System.out.println("COEFFICIENT : " + coeff);
         
-        for (PointCoordonnee p : liste) {
+        for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
             double x = p.getLatitude() * coeff;
             double y = p.getLongitude() * coeff;
@@ -44,11 +49,28 @@ public class MonComposant extends JComponent {
         this.setPreferredSize(new Dimension((int)(max.width * coeff), (int)(max.height * coeff))); 
     }
     
+   
+    public static ArrayList<PointCoordonnee> GetListeOriginale(){
+        return listeOriginale;
+    }
+    
+    public static ArrayList<PointCoordonnee> GetListeEchelle(){
+        return listeEchelle;
+    }
+     public static ArrayList<PointCoordonnee> GetListeParcours(){
+        return listeParcours;
+    }
+     
+    public static void setListeParcours(ArrayList<PointCoordonnee> parcours) {
+        listeParcours = parcours;
+    }
+
+    
     @Override
-    protected void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics g) { 
         int diametre_cercle = 10;
         int rayon = diametre_cercle / 2;
-
+        
         for (int i = 0; i < listeEchelle.size(); i++) {
             PointCoordonnee p = listeEchelle.get(i);
             int x = (int) p.getLatitude();
@@ -56,6 +78,10 @@ public class MonComposant extends JComponent {
 
             //point
             g.setColor(Color.RED);
+            if((i == listeEchelle.size()-1) || (i == 0)){ //Le point de départ et d'arrivé est colorié en noir pour plus de clarté
+                g.setColor(Color.BLACK);
+            }
+           
             g.drawOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
 
             //ligne entre les points
@@ -63,6 +89,8 @@ public class MonComposant extends JComponent {
                 PointCoordonnee suivant = listeEchelle.get(i + 1);
                 g.setColor(Color.BLUE);
                 g.drawLine(x, y, (int) suivant.getLatitude(), (int) suivant.getLongitude());
+                
+           
             }
         }
     }

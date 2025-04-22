@@ -12,33 +12,49 @@ import java.util.Scanner;
  *
  * @author p2400407
  */
-public class LectureCoordonees {
+public class LectureCoordonnees {
+    
+    private static ArrayList<PointCoordonnee> liste;
 
     public static void main(String[] args) {
         Fichier fic = new Fichier();
 
-        ArrayList<PointCoordonnee> liste = lectureFichier(fic);
-        
-        
+        liste = lectureFichier(fic);
         
         
         //affichage des points 
         int nb_points = liste.size();
+        /*
         System.out.println(nb_points);
         for (int i=0; i<liste.size(); i++){
             System.out.println(liste.get(i));
         }
-        
+        */
+           
         MaFenetre mf = new MaFenetre(liste);
         
-       
-
+     
+        /* Affiche la matrice d'adjacence
+       for(int i=0; i<liste.size(); i++){
+           System.out.println("P"+(i+1)+":");
+           for(Double p : Distances.matriceAdjacence.get(i)){
+               System.out.print(p);
+               System.out.print("/");
+           }
+           System.out.println("");
+       }
+       */
     }
+    
+    public static ArrayList<PointCoordonnee> GetListe(){
+        return liste;
+    }
+ 
     public static ArrayList<PointCoordonnee> lectureFichier(Fichier fic) {
     ArrayList<PointCoordonnee> listePoints = new ArrayList<PointCoordonnee>();
     
     try {
-        FileInputStream file = new FileInputStream("test2.txt");
+        FileInputStream file = new FileInputStream("test7.txt");
         Scanner scanner = new Scanner(file);
         boolean coord = false;
         
