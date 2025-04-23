@@ -20,7 +20,8 @@ public class LectureCoordonnees {
         Fichier fic = new Fichier();
 
         liste = lectureFichier(fic);
-        
+        //liste = genererLieuxAleatoires();
+              
         
         //affichage des points 
         int nb_points = liste.size();
@@ -44,6 +45,14 @@ public class LectureCoordonnees {
            System.out.println("");
        }
        */
+        
+        /*
+        //génère et affiche une liste de points aléatoires
+        ArrayList<PointCoordonnee> pointsAleatoires = genererLieuxAleatoires();
+        for (PointCoordonnee point : pointsAleatoires) {
+            System.out.println(point);
+        }
+        */
     }
     
     public static ArrayList<PointCoordonnee> GetListe(){
@@ -110,5 +119,26 @@ public class LectureCoordonnees {
     }
     
     return listePoints;
+    }
+    
+    public static ArrayList<PointCoordonnee> genererLieuxAleatoires(){
+        Scanner ent = new Scanner(System.in);
+        System.out.println("Combien de points voulez-vous générer ? ");
+        int nbPoints = ent.nextInt();
+        
+        //intervalle
+        int min = 0, max = 100;
+        int range = max - min + 1;
+        
+        ArrayList<PointCoordonnee> pointsAleatoires = new ArrayList<>();
+        for(int i = 1; i <= nbPoints; i++){
+            PointCoordonnee point = new PointCoordonnee();
+            point.indice = i;
+            point.latitude = Math.round((Math.random() * range + min) * 100) / 100; //on arrondi au centième
+            point.longitude = Math.round((Math.random() * range + min) * 100) / 100;
+            pointsAleatoires.add(point);
+        }
+        
+        return pointsAleatoires;
     }
 }

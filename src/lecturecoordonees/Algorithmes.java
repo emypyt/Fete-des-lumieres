@@ -12,8 +12,6 @@ import java.util.ArrayList;
  */
 public class Algorithmes {
     
-    
-    
     public static void Insertion(){
         ArrayList<PointCoordonnee> liste;
         liste = LectureCoordonnees.GetListe();
@@ -62,5 +60,55 @@ public class Algorithmes {
             MonComposant.setListeParcours(listeParcoursIntermediaire); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
         }
         
+    }
+    
+    
+    public static void glouton(){
+        //tester si la liste est pas vide
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
+        ArrayList<PointCoordonnee> meilleurCircuit = new ArrayList<>();
+        double meilleurCout = Double.MAX_VALUE; //on met la valeur maximale comme meilleur cout
+        
+        for(PointCoordonnee pointDepart : liste){ //pour chaque point de départ
+            ArrayList<PointCoordonnee> nonVisites = new ArrayList<>(liste); //copie de liste
+            ArrayList<PointCoordonnee> circuit = new ArrayList<>();
+
+            circuit.add(pointDepart); //on ajoute le premier point au circuit
+            nonVisites.remove(pointDepart);
+            
+            PointCoordonnee pointFin = pointDepart; //on garde le point en mémoire pour fermer le circuit
+
+            while(nonVisites.size() > 0){ //tant qu'il reste des points à visiter
+                //on cherche le point le plus proche
+                PointCoordonnee pointPlusProche = nonVisites.get(0);
+                double distanceMin = Distances.GetDistance(pointDepart, pointPlusProche); //par defaut, la distance minimale est avec le 1er point
+
+                for(PointCoordonnee pointCourant : nonVisites){
+                    double distancePointCourant = Distances.GetDistance(pointDepart, pointCourant); 
+                    if(distancePointCourant < distanceMin){
+                        distanceMin = distancePointCourant;
+                        pointPlusProche = pointCourant;
+                    }
+                }
+
+                circuit.add(pointPlusProche);
+                nonVisites.remove(pointPlusProche);
+                pointDepart = pointPlusProche;
+            }
+
+            circuit.add(pointFin); //on ferme le circuit
+            double cout = Distances.CalculDistanceTotale(circuit);
+            
+            if(cout < meilleurCout){ //on regarde si le circuit qu'on vien de créer est meilleur que les autres
+                meilleurCircuit = circuit;
+                meilleurCout = cout;
+            }
+        }
+        if(MonComposant.GetListeParcours().isEmpty()){
+            MonComposant.setListeParcours(meilleurCircuit);
+        }
+        else if(Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > meilleurCout){
+            MonComposant.setListeParcours(meilleurCircuit);
+        }
     }
 }
