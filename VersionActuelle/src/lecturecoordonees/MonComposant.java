@@ -27,7 +27,10 @@ public class MonComposant extends JComponent {
         this.listeOriginale = liste;
         this.listeParcours = new ArrayList<>();
         Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
+   
+        
         Algorithmes.glouton();
+        Algorithmes.ChristofidesSimplifie();
         Algorithmes.Insertion();
         this.listeEchelle = new ArrayList<>();
         
@@ -38,7 +41,7 @@ public class MonComposant extends JComponent {
         double coeffHauteur = (double) ecran.height * 0.8 / max.height;        
         
         coeff = Math.min(coeffLargeur, coeffHauteur);
-        System.out.println("COEFFICIENT : " + coeff);
+        System.out.println("COEwFFICIENT : " + coeff);
         
         for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
@@ -82,9 +85,17 @@ public class MonComposant extends JComponent {
             if((i == listeEchelle.size()-1) || (i == 0)){ //Le point de départ et d'arrivé est colorié en noir pour plus de clarté
                 g.setColor(Color.BLACK);
             }
+            
            
             g.drawOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
-
+            
+            /*
+            // *** AJOUTER L'INDICE DANS LE CERCLE ***
+            g.setColor(Color.BLACK); // Le texte en noir pour bien voir
+            String indiceTexte = String.valueOf(p.getIndice());
+            g.drawString(indiceTexte, x - 3, y + 4); // Ajuster légèrement pour centrer dans le rond
+            
+            */
             //ligne entre les points
             if (i < listeEchelle.size() - 1) {
                 PointCoordonnee suivant = listeEchelle.get(i + 1);

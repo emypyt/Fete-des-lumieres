@@ -1,0 +1,35 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package lecturecoordonees;
+
+import java.awt.FlowLayout;
+//import java.awt.Point;
+import java.util.ArrayList;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+/**
+ *
+ * @author leiaquilichini
+ */
+public class MaFenetre extends JFrame{
+    private MonComposant composant;
+    
+    public MaFenetre (ArrayList<PointCoordonnee> liste) {
+        super("");
+        
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //this.setLocationRelativeTo(null); 
+        this.setVisible(true); 
+        
+        composant = new MonComposant(liste);
+        JPanel panneau=new JPanel();
+        panneau.setLayout(new FlowLayout());
+        panneau.add(composant);
+        
+        this.setContentPane(panneau);
+        this.pack();
+    } 
+}
