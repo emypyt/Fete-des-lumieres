@@ -29,8 +29,8 @@ public class MonComposant extends JComponent {
         Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
    
         
-        Algorithmes.glouton();
-        Algorithmes.ChristofidesSimplifie();
+        //Algorithmes.glouton();
+       // Algorithmes.ChristofidesSimplifie();
         Algorithmes.Insertion();
         this.listeEchelle = new ArrayList<>();
         

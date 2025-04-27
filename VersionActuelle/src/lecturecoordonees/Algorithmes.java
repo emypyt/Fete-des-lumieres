@@ -18,7 +18,9 @@ public class Algorithmes {
         ArrayList<PointCoordonnee> liste;
         liste = LectureCoordonnees.GetListe();
         ArrayList<PointCoordonnee> listeParcoursIntermediaire = new ArrayList<>();
-        
+        double  distancePrecedentNouv; //Stocke la distance A - Nouv
+        double distanceNouvSuivant;  //Stocke la distance Nouv - B
+        double distanceActuelSuivant; //Stoke la distance originale A - B
         
         for(int indiceDepart = 0; indiceDepart<liste.size(); indiceDepart++){ //On teste un parcours avec tous les points de départs possibles
             listeParcoursIntermediaire = new ArrayList<>();
@@ -43,9 +45,10 @@ public class Algorithmes {
                     distanceMin = Distances.CalculDistanceTotale(listeParcoursIntermediaire); //Distance de départ avec p inséré au début
                     listeParcoursIntermediaire.remove(p);
                     for(int i = 1; i < listeParcoursIntermediaire.size(); i++){  //Pour chaque point à insérer, on cherche l'endroit à insérer dans listeParcours pour laquelle la distance totale est minimale
-                        listeParcoursIntermediaire.add(i, p); //On teste une insertion du point à un endroit i
-                        distanceIntermediaire = Distances.CalculDistanceTotale(listeParcoursIntermediaire);
-                        listeParcoursIntermediaire.remove(p);
+                        distancePrecedentNouv = Distances.GetDistance(listeParcoursIntermediaire.get(i-1), p); //la distance A - Nouv
+                        distanceNouvSuivant = Distances.GetDistance(listeParcoursIntermediaire.get(i), p);  //la distance Nouv - B
+                        distanceActuelSuivant = Distances.GetDistance(listeParcoursIntermediaire.get(i-1), listeParcoursIntermediaire.get(i)); //Stoke la distance originale A - B
+                        distanceIntermediaire = (distancePrecedentNouv + distanceNouvSuivant) - distanceActuelSuivant; //Somme des 2 nouvelles distances - l'ancienne
                         if(distanceMin > distanceIntermediaire){
                             indexDuMin = i;
                             distanceMin = distanceIntermediaire;
