@@ -27,10 +27,9 @@ public class MonComposant extends JComponent {
         this.listeOriginale = liste;
         this.listeParcours = new ArrayList<>();
         Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
-   
         
         //Algorithmes.glouton();
-       // Algorithmes.ChristofidesSimplifie();
+        //Algorithmes.ChristofidesSimplifie();
         Algorithmes.Insertion();
         this.listeEchelle = new ArrayList<>();
         

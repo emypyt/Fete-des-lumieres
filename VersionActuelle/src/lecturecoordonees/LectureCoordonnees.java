@@ -64,7 +64,7 @@ public class LectureCoordonnees {
     ArrayList<PointCoordonnee> listePoints = new ArrayList<PointCoordonnee>();
     
     try {
-        FileInputStream file = new FileInputStream("test6.txt");
+        FileInputStream file = new FileInputStream("test2.txt");
         Scanner scanner = new Scanner(file);
         boolean coord = false;
         

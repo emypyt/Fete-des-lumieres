@@ -69,7 +69,7 @@ public class Algorithmes {
     }
     
     
-    public static void glouton(){
+    public static ArrayList<PointCoordonnee> glouton(){
         //tester si la liste est pas vide
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         ArrayList<PointCoordonnee> meilleurCircuit = new ArrayList<>();
@@ -110,6 +110,7 @@ public class Algorithmes {
                 meilleurCout = cout;
             }
         }
+        
         if(MonComposant.GetListeParcours().isEmpty()){
             MonComposant.setListeParcours(meilleurCircuit);
         }
@@ -117,6 +118,8 @@ public class Algorithmes {
             System.out.println("Algorithme glouton");
             MonComposant.setListeParcours(meilleurCircuit);
         }
+        
+        return meilleurCircuit;
     }
     
     public static void ChristofidesSimplifie(){
@@ -316,5 +319,142 @@ public class Algorithmes {
         }
        
         return arbreCouvrant;
+    }
+       
+    
+    //ne marche pas :(
+    public static ArrayList<PointCoordonnee> twoOpt(ArrayList<PointCoordonnee> circuitInitial){
+        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(circuitInitial);     
+        boolean continuerAmeliorations = true;
+        int iterations = 0;
+        
+        while(continuerAmeliorations && iterations < 100){ //tant que des améliorations sont encore possibles
+            continuerAmeliorations = false;
+            int taille = listeOptimale.size();
+            iterations++;
+            
+            for(int i = 0; i < taille - 1; i++){
+            //i correspond à la 1e arete (avec i+1)
+                for(int j = i + 2; j < taille; j++){//j+2 car on commence après la 1e arete formee par les points de i (donc (i, i+1))
+                    //j correspond à la 2e arete (avec j+1)
+
+                    //on crée les arêtes originales pour pouvoir les comparer aux aretes modifiées
+                    Arete arete1 = new Arete(listeOptimale.get(i), listeOptimale.get((i+1) % taille)); 
+                    Arete arete2 = new Arete(listeOptimale.get(j), listeOptimale.get((j+1) % taille));
+                    System.out.println("arete originale : " + arete1 + arete2);
+                    /*
+                    on fait modulo taille car au bout d'un moment, on va dépasser les indices possibles 
+                    (on sera a l'indice 5 alors que la liste est de taille 5 par exemple)
+                    du coup, on fait modulo la taille pour obtenir 0 et revenir au début de la liste comme c'est un cycle
+                    */
+                    
+                    double poidsAnciennesAretes = arete1.GetPoids() + arete2.GetPoids();
+                    
+                    
+                    //on crée les arêtes modifiées pour les comparer aux originales
+                    Arete nouvelleArete1 = new Arete(listeOptimale.get(i), listeOptimale.get((j+1) % taille));
+                    Arete nouvelleArete2 = new Arete(listeOptimale.get(j), listeOptimale.get((i+1) %taille));
+                    System.out.println("arete nouvelle : " + nouvelleArete1 + nouvelleArete2);
+
+                    double poidsNouvellesAretes = nouvelleArete1.GetPoids() + nouvelleArete2.GetPoids();
+
+
+                    if(poidsNouvellesAretes < poidsAnciennesAretes){ //si c'est intéressant = si le coût est plus faible
+                        //on inverse la sous-liste entre i+1 et j
+                        int debut = i+1, fin = j;
+                        while(debut < fin){ //tant qu'on a pas fait tout l'intervalle
+                            PointCoordonnee temp = listeOptimale.get(debut);
+                            listeOptimale.set(debut, listeOptimale.get(fin)); //on met le point de fin au début
+                            listeOptimale.set(fin, temp); //on met le point de début à la fin
+                            debut++; //on resserre l'intervalle
+                            fin--;
+                        }
+                        continuerAmeliorations = true;
+                    }
+                }
+            }
+        }
+        /*
+        if(MonComposant.GetListeParcours().isEmpty()){
+            MonComposant.setListeParcours(listeOptimale);
+        }
+        else if(Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(listeOptimale)){
+            MonComposant.setListeParcours(listeOptimale);
+        }
+        */
+        return listeOptimale;
+    }
+    
+    /*
+    ArrayList<PointCoordonnee> circuitGlouton = Algorithmes.glouton();
+        System.out.println("glouton : " + circuitGlouton);
+        ArrayList<PointCoordonnee> circuitOptimal = Algorithmes.twoOpt(circuitGlouton);
+       
+        System.out.println("twoopt : " + circuitOptimal);
+        
+        
+        
+        if(MonComposant.GetListeParcours().isEmpty()){
+        MonComposant.setListeParcours(circuitOptimal);
+        } else if(Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(circuitOptimal)){
+            MonComposant.setListeParcours(circuitOptimal);
+        }
+    */
+    
+    public static ArrayList<Arete> kruskal(){
+        ArrayList<PointCoordonnee> liste = MonComposant.GetListeOriginale(); //Liste contenant tous les sommets
+        ArrayList<Arete> toutesLesAretes = new ArrayList<>();
+        ArrayList<Arete> ACM = new ArrayList<>(); //resultat final
+        
+        //on extrait toutes les arêtes
+        for(int i = 0; i < liste.size(); i++){
+            for(int j = i + 1; j < liste.size(); j++){
+                Arete arete = new Arete(liste.get(i), liste.get(j));
+                toutesLesAretes.add(arete);
+            }
+        }
+        
+        //on trie les arêtes dans l'ordre croissant, ce tri est très lent 
+        for(int i = 0; i < toutesLesAretes.size() - 1; i++){
+            double poidsMini = toutesLesAretes.get(i).GetPoids();
+            int indice = i;
+            for(int j = i + 1; j < toutesLesAretes.size(); j++){
+                if(toutesLesAretes.get(j).GetPoids() < poidsMini){
+                    poidsMini =  toutesLesAretes.get(j).GetPoids();
+                    indice = j;
+                }
+            }
+            Arete temp = toutesLesAretes.get(indice);
+            toutesLesAretes.set(indice, toutesLesAretes.get(i));
+            toutesLesAretes.set(i, temp);
+        }
+        
+        //on crée les groupes de représentants
+        int groupe[] = new int[liste.size()]; //on mettra dedans tous les représentants des sommets, le sommet correspond à l'indice
+        for(int i = 0; i < liste.size(); i++){
+            groupe[i] = i;
+        }
+        
+        int i = 0; //indice de l'arête courante
+        while(ACM.size() < liste.size() - 1 && i < toutesLesAretes.size()){ //tant que l'arbre n'est pas complet et qu'on a pas traité toutes les arêtes
+            //on fait liste.size()-1 car c'est la liste des sommets et ACM la liste des arêtes et un graphe a n sommets a n-1 arêtes
+            Arete areteCourante = toutesLesAretes.get(i);
+            int indiceP1 = areteCourante.GetP1().indice - 1; //-1 car dans le fichier les indices commencent à 1 et on est dans un tableau donc les indices commencent à 0
+            int indiceP2 = areteCourante.GetP2().indice - 1;
+            
+            if(groupe[indiceP1] != groupe[indiceP2]){ //si les deux sommets n'appartiennent pas au même groupe
+                ACM.add(areteCourante);
+                int groupeASupprimer = groupe[indiceP2];
+                int groupeRemplacant = groupe[indiceP1];
+                
+                for(int j = 0; j < groupe.length; j++){
+                    if(groupe[j] == groupeASupprimer){
+                        groupe[j] = groupeRemplacant;
+                    }
+                }
+            }
+            i++;
+        }
+        return ACM;
     }
 }
