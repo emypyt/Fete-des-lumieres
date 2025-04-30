@@ -7,6 +7,7 @@ package lecturecoordonees;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Stack;
 
 /**
@@ -470,6 +471,27 @@ public class Algorithmes {
         }
 
         return circuitAleatoire;
+    }
+    
+    public static ArrayList<PointCoordonnee> aleatoire2() { //si le shuffle n'est pas autorisé
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
+        PointCoordonnee pointDepart = liste.get((int) (Math.random() * liste.size()));
+        
+        ArrayList<PointCoordonnee> circuit = new ArrayList<>();
+        circuit.add(pointDepart);
+        
+        ArrayList<PointCoordonnee> nonVisites = new ArrayList<>(liste);
+        nonVisites.remove(pointDepart);
+        
+        while (!nonVisites.isEmpty()) {
+            PointCoordonnee prochainLieu = nonVisites.get((int) (Math.random() * nonVisites.size()));
+            
+            circuit.add(prochainLieu);
+            nonVisites.remove(prochainLieu);
+        }
+        circuit.add(pointDepart); //refermer le circuit
+        
+        return circuit;
     }
 
 

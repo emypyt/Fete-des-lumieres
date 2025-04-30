@@ -21,11 +21,7 @@ public class LectureCoordonnees {
 
         liste = lectureFichier(fic);
         
-        ArrayList<PointCoordonnee> circuitAleatoire = Algorithmes.aleatoire();
-        System.out.println("Circuit aléatoire généré :");
-        for (PointCoordonnee p : circuitAleatoire) {
-            System.out.println(p);
-        }
+        ArrayList<PointCoordonnee> circuitAleatoire = Algorithmes.aleatoire2();
 
         //liste = genererLieuxAleatoires();
               
