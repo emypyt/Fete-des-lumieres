@@ -20,9 +20,15 @@ public class LectureCoordonnees {
         Fichier fic = new Fichier();
 
         liste = lectureFichier(fic);
+        
+        ArrayList<PointCoordonnee> circuitAleatoire = Algorithmes.aleatoire();
+        System.out.println("Circuit aléatoire généré :");
+        for (PointCoordonnee p : circuitAleatoire) {
+            System.out.println(p);
+        }
+
         //liste = genererLieuxAleatoires();
               
-        
         //affichage des points 
         int nb_points = liste.size();
         /*
@@ -32,8 +38,8 @@ public class LectureCoordonnees {
         }
         */
            
-        MaFenetre mf = new MaFenetre(liste);
-        
+        MaFenetre mf = new MaFenetre(circuitAleatoire);
+       
      
         /* Affiche la matrice d'adjacence
        for(int i=0; i<liste.size(); i++){
