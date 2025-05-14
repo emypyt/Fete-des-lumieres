@@ -473,7 +473,7 @@ public class Algorithmes {
         return circuitAleatoire;
     }
     
-    public static ArrayList<PointCoordonnee> aleatoire2() { //si le shuffle n'est pas autorisé
+    public static void aleatoire2() { //si le shuffle n'est pas autorisé
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         PointCoordonnee pointDepart = liste.get((int) (Math.random() * liste.size()));
         
@@ -490,8 +490,8 @@ public class Algorithmes {
             nonVisites.remove(prochainLieu);
         }
         circuit.add(pointDepart); //refermer le circuit
-        
-        return circuit;
+        MonComposant.setListeParcours(circuit);
+       
     }
 
 

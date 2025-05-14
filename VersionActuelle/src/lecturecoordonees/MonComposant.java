@@ -30,7 +30,8 @@ public class MonComposant extends JComponent {
         
         //Algorithmes.glouton();
         //Algorithmes.ChristofidesSimplifie();
-        Algorithmes.Insertion();
+        //Algorithmes.Insertion();
+        Algorithmes.aleatoire2();
         this.listeEchelle = new ArrayList<>();
         
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
