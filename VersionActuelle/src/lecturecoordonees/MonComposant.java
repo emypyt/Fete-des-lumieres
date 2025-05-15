@@ -30,8 +30,9 @@ public class MonComposant extends JComponent {
         
         //Algorithmes.glouton();
         //Algorithmes.ChristofidesSimplifie();
-        //Algorithmes.Insertion();
-        Algorithmes.aleatoire2();
+        Algorithmes.Insertion();
+        Algorithmes.twoOpt();
+        //Algorithmes.aleatoire2();
         this.listeEchelle = new ArrayList<>();
         
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
@@ -89,13 +90,13 @@ public class MonComposant extends JComponent {
            
             g.drawOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
             
-            /*
+            
             // *** AJOUTER L'INDICE DANS LE CERCLE ***
             g.setColor(Color.BLACK); // Le texte en noir pour bien voir
             String indiceTexte = String.valueOf(p.getIndice());
             g.drawString(indiceTexte, x - 3, y + 4); // Ajuster légèrement pour centrer dans le rond
             
-            */
+            
             //ligne entre les points
             if (i < listeEchelle.size() - 1) {
                 PointCoordonnee suivant = listeEchelle.get(i + 1);

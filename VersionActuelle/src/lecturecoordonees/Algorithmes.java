@@ -135,7 +135,7 @@ public class Algorithmes {
         sommetsImpairs = trouverSommetsImpairs(arbreCouvrantMin);
        
      //System.out.println("Taille:" + sommetsImpairs.size());
-        sommetsImpairsAppariés = apparierSommetsImpairs(sommetsImpairs);
+        sommetsImpairsAppariés = apparierSommetsImpairs(sommetsImpairs); 
         multigraphe.addAll(arbreCouvrantMin);
         multigraphe.addAll(sommetsImpairsAppariés); //Nous obtenons un graphe eulérien à 0 sommets impairs
       //System.out.println("Taille:" + sommetsImpairs.size()); 
@@ -324,26 +324,25 @@ public class Algorithmes {
     }
        
     
-    //ne marche pas :(
-    public static ArrayList<PointCoordonnee> twoOpt(ArrayList<PointCoordonnee> circuitInitial){
-        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(circuitInitial);     
+    //ça remarche :)
+    public static void twoOpt(){
+        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(MonComposant.GetListeParcours());     
         boolean continuerAmeliorations = true;
         int iterations = 0;
-        
         while(continuerAmeliorations && iterations < 100){ //tant que des améliorations sont encore possibles
             continuerAmeliorations = false;
             int taille = listeOptimale.size();
             iterations++;
             
-            for(int i = 0; i < taille - 1; i++){
+            for(int i = 0; i < taille - 2; i++){
             //i correspond à la 1e arete (avec i+1)
-                for(int j = i + 2; j < taille; j++){//j+2 car on commence après la 1e arete formee par les points de i (donc (i, i+1))
+                for(int j = i + 2; j < taille-1; j++){//j+2 car on commence après la 1e arete formee par les points de i (donc (i, i+1))
                     //j correspond à la 2e arete (avec j+1)
-
+                
                     //on crée les arêtes originales pour pouvoir les comparer aux aretes modifiées
-                    Arete arete1 = new Arete(listeOptimale.get(i), listeOptimale.get((i+1) % taille)); 
-                    Arete arete2 = new Arete(listeOptimale.get(j), listeOptimale.get((j+1) % taille));
-                    System.out.println("arete originale : " + arete1 + arete2);
+                    Arete arete1 = new Arete(listeOptimale.get(i), listeOptimale.get((i+1))); 
+                    Arete arete2 = new Arete(listeOptimale.get(j), listeOptimale.get((j+1)));
+                   // System.out.println("arete originale : " + arete1 + arete2);
                     /*
                     on fait modulo taille car au bout d'un moment, on va dépasser les indices possibles 
                     (on sera a l'indice 5 alors que la liste est de taille 5 par exemple)
@@ -354,9 +353,9 @@ public class Algorithmes {
                     
                     
                     //on crée les arêtes modifiées pour les comparer aux originales
-                    Arete nouvelleArete1 = new Arete(listeOptimale.get(i), listeOptimale.get((j+1) % taille));
-                    Arete nouvelleArete2 = new Arete(listeOptimale.get(j), listeOptimale.get((i+1) %taille));
-                    System.out.println("arete nouvelle : " + nouvelleArete1 + nouvelleArete2);
+                    Arete nouvelleArete1 = new Arete(listeOptimale.get(i), listeOptimale.get((j+1)));
+                    Arete nouvelleArete2 = new Arete(listeOptimale.get(j), listeOptimale.get((i+1)));
+                   // System.out.println("arete nouvelle : " + nouvelleArete1 + nouvelleArete2);
 
                     double poidsNouvellesAretes = nouvelleArete1.GetPoids() + nouvelleArete2.GetPoids();
 
@@ -376,15 +375,14 @@ public class Algorithmes {
                 }
             }
         }
-        /*
         if(MonComposant.GetListeParcours().isEmpty()){
             MonComposant.setListeParcours(listeOptimale);
         }
         else if(Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(listeOptimale)){
             MonComposant.setListeParcours(listeOptimale);
         }
-        */
-        return listeOptimale;
+        
+     
     }
     
     /*
