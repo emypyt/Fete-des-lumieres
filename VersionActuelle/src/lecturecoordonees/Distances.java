@@ -31,6 +31,7 @@ public class Distances {
             double y1 = p1.latitude;
             double y2 = p2.latitude;
             distance = Math.sqrt(Math.pow((x1-x2), 2) + Math.pow((y1-y2), 2));  
+            distance = Math.round(distance*10)/10;
             return distance;
 
         }
