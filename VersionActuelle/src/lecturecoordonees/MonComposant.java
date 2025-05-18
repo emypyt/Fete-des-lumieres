@@ -28,12 +28,12 @@ public class MonComposant extends JComponent {
         this.listeParcours = new ArrayList<>();
         Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
         
-        Algorithmes.glouton();
-        Algorithmes.aleatoire2();
-        Algorithmes.ChristofidesSimplifie();
+      //  Algorithmes.glouton();
+     //   Algorithmes.aleatoire2();
+     //   Algorithmes.ChristofidesSimplifie();
         Algorithmes.Insertion();
         Algorithmes.threeOpt();
-        
+        System.out.println(Distances.CalculDistanceTotale(listeParcours));
         this.listeEchelle = new ArrayList<>();
         
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
