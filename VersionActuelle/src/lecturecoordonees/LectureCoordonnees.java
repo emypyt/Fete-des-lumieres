@@ -32,10 +32,13 @@ public class LectureCoordonnees {
             System.out.println(liste.get(i));
         }
         */
-           
-        MaFenetre mf = new MaFenetre(liste);
+        
+ 
        
-     
+        GestionnaireDistances.MettreAJourDistance();
+        Algorithmes.Insertion();
+        ArrayList<PointCoordonnee> parcours = SolutionGlobale.GetListeParcours();
+         MaFenetre mf = new MaFenetre(liste, parcours);
         /* Affiche la matrice d'adjacence
        for(int i=0; i<liste.size(); i++){
            System.out.println("P"+(i+1)+":");

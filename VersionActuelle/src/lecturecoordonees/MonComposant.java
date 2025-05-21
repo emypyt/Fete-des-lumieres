@@ -18,22 +18,16 @@ import javax.swing.JComponent;
  */
 public class MonComposant extends JComponent {
     
-    private static ArrayList<PointCoordonnee> listeOriginale;
-    private static ArrayList<PointCoordonnee> listeEchelle; //Les tailles des points de coordonné sont ajustés
-    private static ArrayList<PointCoordonnee> listeParcours; //Tableau pour stocker l'ordre de parcour
+   
+    private ArrayList<PointCoordonnee> listeOriginale;
+    private ArrayList<PointCoordonnee> listeParcours;
+    private ArrayList<PointCoordonnee> listeEchelle;
     private double coeff;
     
-    public MonComposant(ArrayList<PointCoordonnee> liste) {
+    public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
         this.listeOriginale = liste;
-        this.listeParcours = new ArrayList<>();
-        Distances.MettreAJourDistance(); //Remplissage de la matrice d'adjacence avec les distances
-        
-      //  Algorithmes.glouton();
-     //   Algorithmes.aleatoire2();
-     //   Algorithmes.ChristofidesSimplifie();
-        Algorithmes.Insertion();
-        Algorithmes.threeOpt();
-        System.out.println(Distances.CalculDistanceTotale(listeParcours));
+        this.listeParcours = parcours;
+    
         this.listeEchelle = new ArrayList<>();
         
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();  
@@ -56,18 +50,18 @@ public class MonComposant extends JComponent {
     }
     
    
-    public static ArrayList<PointCoordonnee> GetListeOriginale(){
+    public  ArrayList<PointCoordonnee> GetListeOriginale(){
         return listeOriginale;
     }
     
-    public static ArrayList<PointCoordonnee> GetListeEchelle(){
+    public  ArrayList<PointCoordonnee> GetListeEchelle(){
         return listeEchelle;
     }
-     public static ArrayList<PointCoordonnee> GetListeParcours(){
+     public  ArrayList<PointCoordonnee> GetListeParcours(){
         return listeParcours;
     }
      
-    public static void setListeParcours(ArrayList<PointCoordonnee> parcours) {
+    public  void setListeParcours(ArrayList<PointCoordonnee> parcours) {
         listeParcours = parcours;
     }
 

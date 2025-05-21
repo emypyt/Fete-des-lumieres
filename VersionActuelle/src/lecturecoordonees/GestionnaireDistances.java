@@ -5,12 +5,14 @@
 package lecturecoordonees;
 
 import java.util.ArrayList;
+import lecturecoordonees.LectureCoordonnees;
+import lecturecoordonees.PointCoordonnee;
 
 /**
  *
  * @author Jordan
  */
-public class Distances {
+public class GestionnaireDistances {
     public static ArrayList<ArrayList<Double>>  matriceAdjacence = new ArrayList<>();; //Matrice de distances
        
 
@@ -51,7 +53,7 @@ public class Distances {
             p1 = liste.get(i);
             p2 = liste.get(i+1);
             
-            distance += Distances.calculDistance(p1, p2, "EUC_2D");
+            distance += GestionnaireDistances.calculDistance(p1, p2, "EUC_2D");
         }
         return distance;
     }
@@ -60,7 +62,7 @@ public class Distances {
         ArrayList<Double> ligne;
         for(PointCoordonnee p1 : LectureCoordonnees.GetListe()){
             ligne = new ArrayList<>();
-            for(PointCoordonnee p2 : MonComposant.GetListeOriginale()){
+            for(PointCoordonnee p2 : LectureCoordonnees.GetListe()){
                 if(p1.equals(p2)){  //si p1 = p2 alors il n'y a pas de distance donc +infini
                     ligne.add(Double.POSITIVE_INFINITY);
 

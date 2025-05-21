@@ -16,7 +16,7 @@ public class Arete {
     public Arete(PointCoordonnee p1, PointCoordonnee p2){
         this.p1 = p1;
         this.p2 = p2;
-        this.poids = Distances.GetDistance(p1, p2);
+        this.poids = GestionnaireDistances.GetDistance(p1, p2);
     }
    
    public PointCoordonnee GetP1(){

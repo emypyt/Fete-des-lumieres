@@ -17,14 +17,14 @@ import javax.swing.JPanel;
 public class MaFenetre extends JFrame{
     private MonComposant composant;
     
-    public MaFenetre (ArrayList<PointCoordonnee> liste) {
+    public MaFenetre (ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
         super("");
         
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         //this.setLocationRelativeTo(null); 
         this.setVisible(true); 
         
-        composant = new MonComposant(liste);
+        composant = new MonComposant(liste, parcours);
         JPanel panneau=new JPanel();
         panneau.setLayout(new FlowLayout());
         panneau.add(composant);

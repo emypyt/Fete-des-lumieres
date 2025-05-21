@@ -9,6 +9,10 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Stack;
+import lecturecoordonees.Arete;
+import lecturecoordonees.LectureCoordonnees;
+import lecturecoordonees.PointCoordonnee;
+import lecturecoordonees.SolutionGlobale;
 
 /**
  *
@@ -27,13 +31,13 @@ public class Algorithmes {
         for (int indiceDepart = 0; indiceDepart < liste.size(); indiceDepart++) { //On teste un parcours avec tous les points de départs possibles
             listeParcoursIntermediaire = new ArrayList<>();
             PointCoordonnee pointDepart = liste.get(indiceDepart);
-            double distanceMin = Distances.GetDistance(pointDepart, liste.get(0));
+            double distanceMin = GestionnaireDistances.GetDistance(pointDepart, liste.get(0));
             double distanceIntermediaire;
             int indexDuMin = 0;
             for (int i = 1; i < liste.size(); i++) { //On récupère le lieu le plus proche du point de départ
-                distanceIntermediaire = Distances.GetDistance(pointDepart, liste.get(i));
+                distanceIntermediaire = GestionnaireDistances.GetDistance(pointDepart, liste.get(i));
                 if (distanceIntermediaire < distanceMin) {
-                    distanceMin = Distances.GetDistance(pointDepart, liste.get(i));
+                    distanceMin = GestionnaireDistances.GetDistance(pointDepart, liste.get(i));
                     indexDuMin = i;
                 }
             }
@@ -44,12 +48,12 @@ public class Algorithmes {
                 if (!(listeParcoursIntermediaire.contains(p))) { //Il ne faut pas réinsérer le point de depart
                     indexDuMin = 1;
                     listeParcoursIntermediaire.add(1, p);
-                    distanceMin = Distances.CalculDistanceTotale(listeParcoursIntermediaire); //Distance de départ avec p inséré au début
+                    distanceMin = GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire); //Distance de départ avec p inséré au début
                     listeParcoursIntermediaire.remove(p);
                     for (int i = 1; i < listeParcoursIntermediaire.size(); i++) {  //Pour chaque point à insérer, on cherche l'endroit à insérer dans listeParcours pour laquelle la distance totale est minimale
-                        distancePrecedentNouv = Distances.GetDistance(listeParcoursIntermediaire.get(i - 1), p); //la distance A - Nouv
-                        distanceNouvSuivant = Distances.GetDistance(listeParcoursIntermediaire.get(i), p);  //la distance Nouv - B
-                        distanceActuelSuivant = Distances.GetDistance(listeParcoursIntermediaire.get(i - 1), listeParcoursIntermediaire.get(i)); //Stoke la distance originale A - B
+                        distancePrecedentNouv = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i - 1), p); //la distance A - Nouv
+                        distanceNouvSuivant = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i), p);  //la distance Nouv - B
+                        distanceActuelSuivant = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i - 1), listeParcoursIntermediaire.get(i)); //Stoke la distance originale A - B
                         distanceIntermediaire = (distancePrecedentNouv + distanceNouvSuivant) - distanceActuelSuivant; //Somme des 2 nouvelles distances - l'ancienne
                         if (distanceMin > distanceIntermediaire) {
                             indexDuMin = i;
@@ -60,11 +64,11 @@ public class Algorithmes {
                 }
             }
         }
-        if (MonComposant.GetListeParcours().isEmpty()) {
-            MonComposant.setListeParcours(listeParcoursIntermediaire);
-        } else if (Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(listeParcoursIntermediaire)) {
+        if (SolutionGlobale.GetListeParcours().isEmpty()) {
+            SolutionGlobale.setListeParcours(listeParcoursIntermediaire);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire)) {
             System.out.println("Algorithme Insertion");
-            MonComposant.setListeParcours(listeParcoursIntermediaire); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
+            SolutionGlobale.setListeParcours(listeParcoursIntermediaire); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
         }
 
     }
@@ -87,10 +91,10 @@ public class Algorithmes {
             while (nonVisites.size() > 0) { //tant qu'il reste des points à visiter
                 //on cherche le point le plus proche
                 PointCoordonnee pointPlusProche = nonVisites.get(0);
-                double distanceMin = Distances.GetDistance(pointDepart, pointPlusProche); //par defaut, la distance minimale est avec le 1er point
+                double distanceMin = GestionnaireDistances.GetDistance(pointDepart, pointPlusProche); //par defaut, la distance minimale est avec le 1er point
 
                 for (PointCoordonnee pointCourant : nonVisites) {
-                    double distancePointCourant = Distances.GetDistance(pointDepart, pointCourant);
+                    double distancePointCourant = GestionnaireDistances.GetDistance(pointDepart, pointCourant);
                     if (distancePointCourant < distanceMin) {
                         distanceMin = distancePointCourant;
                         pointPlusProche = pointCourant;
@@ -103,7 +107,7 @@ public class Algorithmes {
             }
 
             circuit.add(pointFin); //on ferme le circuit
-            double cout = Distances.CalculDistanceTotale(circuit);
+            double cout = GestionnaireDistances.CalculDistanceTotale(circuit);
 
             if (cout < meilleurCout) { //on regarde si le circuit qu'on vien de créer est meilleur que les autres
                 meilleurCircuit = circuit;
@@ -111,11 +115,11 @@ public class Algorithmes {
             }
         }
 
-        if (MonComposant.GetListeParcours().isEmpty()) {
-            MonComposant.setListeParcours(meilleurCircuit);
-        } else if (Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > meilleurCout) {
+        if (SolutionGlobale.GetListeParcours().isEmpty()) {
+            SolutionGlobale.setListeParcours(meilleurCircuit);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > meilleurCout) {
             System.out.println("Algorithme glouton");
-            MonComposant.setListeParcours(meilleurCircuit);
+            SolutionGlobale.setListeParcours(meilleurCircuit);
         }
 
         return meilleurCircuit;
@@ -155,11 +159,11 @@ public class Algorithmes {
         }
         circuitHamiltonien.add(circuitHamiltonien.get(0)); //On ajoute le sommet de départ à la fin pour faire un circuit
 
-        if (MonComposant.GetListeParcours().isEmpty()) {
-            MonComposant.setListeParcours(circuitHamiltonien);
-        } else if (Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(circuitHamiltonien)) {
+        if (SolutionGlobale.GetListeParcours().isEmpty()) {
+            SolutionGlobale.setListeParcours(circuitHamiltonien);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(circuitHamiltonien)) {
             System.out.println("Algorithme christophides");
-            MonComposant.setListeParcours(circuitHamiltonien); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
+            SolutionGlobale.setListeParcours(circuitHamiltonien); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
         }
 
     }
@@ -220,7 +224,7 @@ public class Algorithmes {
             // Trouver le plus proche
             for (int i = 1; i < sommetsImpairs.size(); i++) {
                 PointCoordonnee p2 = sommetsImpairs.get(i);
-                double dist = Distances.GetDistance(p1, p2);
+                double dist = GestionnaireDistances.GetDistance(p1, p2);
                 if (dist < distanceMin) {
                     distanceMin = dist;
                     pPlusProche = p2;
@@ -255,7 +259,7 @@ public class Algorithmes {
         for (int id : compteur.keySet()) {
             if (compteur.get(id) % 2 != 0) {
                 // Trouver le PointCoordonnee correspondant
-                for (PointCoordonnee p : MonComposant.GetListeOriginale()) {
+                for (PointCoordonnee p : LectureCoordonnees.GetListe()) {
                     if (p.getIndice() == id) {
                         sommetsImpairs.add(p);
                     }
@@ -268,10 +272,10 @@ public class Algorithmes {
 
     public static ArrayList<Arete> Prim() {
         //Initialisation
-        ArrayList<PointCoordonnee> liste = MonComposant.GetListeOriginale(); //Liste contenant tous les sommets
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe(); //Liste contenant tous les sommets
         ArrayList<Double> poidsMinSommet = new ArrayList<Double>(); //Liste contenant le poids de chaque sommet
         ArrayList<PointCoordonnee> predecesseurSommet = new ArrayList<PointCoordonnee>(); //Liste contenant le prédecesseur de chaque sommet
-        ArrayList<PointCoordonnee> sommetsATraiter = new ArrayList<PointCoordonnee>(MonComposant.GetListeOriginale()); //Liste contenant les sommets non traités
+        ArrayList<PointCoordonnee> sommetsATraiter = new ArrayList<PointCoordonnee>(LectureCoordonnees.GetListe()); //Liste contenant les sommets non traités
         ArrayList<Arete> arbreCouvrant = new ArrayList<>();
         for (PointCoordonnee p : liste) {
             poidsMinSommet.add(Double.POSITIVE_INFINITY);
@@ -293,7 +297,7 @@ public class Algorithmes {
             for (PointCoordonnee sommet : sommetsATraiter) {  //Pour chaque sommet non traité, on met à jour les distances si nécessaire  
                 indiceSommet = sommet.indice - 1;
                 poidsActuel = poidsMinSommet.get(indiceSommet);
-                poidsNouv = Distances.GetDistance(sommetTraite, sommet);
+                poidsNouv = GestionnaireDistances.GetDistance(sommetTraite, sommet);
                 if (poidsNouv < poidsActuel) { //Si le poids entre le sommet traité et le sommet parcouru est meilleur que l'ancien
                     predecesseurSommet.set(indiceSommet, sommetTraite);  //Le prédecesseur devient le sommet traité
                     poidsMinSommet.set(indiceSommet, poidsNouv);  //La distance devient le poids de l'arrête entre le sommet traité et le sommet parcouru
@@ -316,12 +320,12 @@ public class Algorithmes {
     
     
       /**
-     * Applique un 3-opt en place sur le circuit de MonComposant jusqu'à
+     * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
      */
     public static void threeOpt() {
         // Récupère la liste de points (le circuit) et sa taille
-        ArrayList<PointCoordonnee> circuit = MonComposant.GetListeParcours();
+        ArrayList<PointCoordonnee> circuit = SolutionGlobale.GetListeParcours();
         int n = circuit.size();
         boolean amelioration;
         int iterations = 0;
@@ -346,36 +350,36 @@ public class Algorithmes {
                         PointCoordonnee F = circuit.get((k + 1));
 
                         // Coût des 3 arêtes originales
-                        double ancien = Distances.GetDistance(A, B)
-                                      + Distances.GetDistance(C, D)
-                                      + Distances.GetDistance(E, F);
+                        double ancien = GestionnaireDistances.GetDistance(A, B)
+                                      + GestionnaireDistances.GetDistance(C, D)
+                                      + GestionnaireDistances.GetDistance(E, F);
 
                         // Calcul des 6 cas de reconnection
                         double[] couts = new double[6];
                         // Cas 1 : inverser B
-                        couts[0] = Distances.GetDistance(A, C)
-                                  + Distances.GetDistance(B, D)
-                                  + Distances.GetDistance(E, F);
+                        couts[0] = GestionnaireDistances.GetDistance(A, C)
+                                  + GestionnaireDistances.GetDistance(B, D)
+                                  + GestionnaireDistances.GetDistance(E, F);
                         // Cas 2 : inverser C
-                        couts[1] = Distances.GetDistance(A, B)
-                                  + Distances.GetDistance(C, E)
-                                  + Distances.GetDistance(D, F);
+                        couts[1] = GestionnaireDistances.GetDistance(A, B)
+                                  + GestionnaireDistances.GetDistance(C, E)
+                                  + GestionnaireDistances.GetDistance(D, F);
                         // Cas 3 : inverser D
-                        couts[2] = Distances.GetDistance(A, B)
-                                  + Distances.GetDistance(C, D)
-                                  + Distances.GetDistance(E, A);
+                        couts[2] = GestionnaireDistances.GetDistance(A, B)
+                                  + GestionnaireDistances.GetDistance(C, D)
+                                  + GestionnaireDistances.GetDistance(E, A);
                         // Cas 4 : inverser B et C
-                        couts[3] = Distances.GetDistance(A, C)
-                                  + Distances.GetDistance(B, E)
-                                  + Distances.GetDistance(D, F);
+                        couts[3] = GestionnaireDistances.GetDistance(A, C)
+                                  + GestionnaireDistances.GetDistance(B, E)
+                                  + GestionnaireDistances.GetDistance(D, F);
                         // Cas 5 : inverser B et D
-                        couts[4] = Distances.GetDistance(A, C)
-                                  + Distances.GetDistance(B, D)
-                                  + Distances.GetDistance(E, A);
+                        couts[4] = GestionnaireDistances.GetDistance(A, C)
+                                  + GestionnaireDistances.GetDistance(B, D)
+                                  + GestionnaireDistances.GetDistance(E, A);
                         // Cas 6 : inverser C et D
-                        couts[5] = Distances.GetDistance(A, B)
-                                  + Distances.GetDistance(C, E)
-                                  + Distances.GetDistance(D, A);
+                        couts[5] = GestionnaireDistances.GetDistance(A, B)
+                                  + GestionnaireDistances.GetDistance(C, E)
+                                  + GestionnaireDistances.GetDistance(D, A);
                         // Recherche du meilleur Δ (coût - ancien)
                         for (int casNum = 1; casNum <= 6; casNum++) {
                             double delta = couts[casNum - 1] - ancien;
@@ -397,21 +401,21 @@ public class Algorithmes {
               //  System.out.println(iterations);
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
                 
-                System.out.println("ApresApres:"+Distances.CalculDistanceTotale(circuit));
+                System.out.println("ApresApres:"+GestionnaireDistances.CalculDistanceTotale(circuit));
                 amelioration = true;
             }
 
         } while (amelioration);
 
         // Met à jour le composant avec le circuit optimisé
-        MonComposant.setListeParcours(circuit);
+        SolutionGlobale.setListeParcours(circuit);
     }
 
     /**
      * Applique in-place le move 3-opt spécifié par (i,j,k) et le numéro de cas 1..6.
      */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
-        System.out.println("Avant:"+Distances.CalculDistanceTotale(circuit));
+        System.out.println("Avant:"+GestionnaireDistances.CalculDistanceTotale(circuit));
         
         // Bornes des sous-listes (avec l'index du debut inclus et l'index de fin exclus)
         int b1 = i + 1, e1 = j + 1;
@@ -465,7 +469,7 @@ public class Algorithmes {
                 break;
         }
         
-        System.out.println("Après:"+Distances.CalculDistanceTotale(circuit));
+        System.out.println("Après:"+GestionnaireDistances.CalculDistanceTotale(circuit));
 
     }
     
@@ -473,7 +477,7 @@ public class Algorithmes {
     
     
     public static void twoOpt() {
-        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(MonComposant.GetListeParcours());
+        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(SolutionGlobale.GetListeParcours());
         boolean continuerAmeliorations = true;
         while (continuerAmeliorations) { //tant que des améliorations sont encore possibles
             continuerAmeliorations = false;
@@ -490,8 +494,8 @@ public class Algorithmes {
                     PointCoordonnee D = listeOptimale.get(j + 1);
                     
 
-                    double poidsAncienParcours = Distances.GetDistance(A, B) + Distances.GetDistance(C, D);
-                    double poidsNouvParcours = Distances.GetDistance(A, C) + Distances.GetDistance(B, D);
+                    double poidsAncienParcours = GestionnaireDistances.GetDistance(A, B) + GestionnaireDistances.GetDistance(C, D);
+                    double poidsNouvParcours = GestionnaireDistances.GetDistance(A, C) + GestionnaireDistances.GetDistance(B, D);
              
                     int debut = i + 1, fin = j;
 
@@ -508,10 +512,10 @@ public class Algorithmes {
                 i++;
             }
         }
-        if (MonComposant.GetListeParcours().isEmpty()) {
-            MonComposant.setListeParcours(listeOptimale);
-        } else if (Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(listeOptimale)) {
-            MonComposant.setListeParcours(listeOptimale);
+        if (SolutionGlobale.GetListeParcours().isEmpty()) {
+            SolutionGlobale.setListeParcours(listeOptimale);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(listeOptimale)) {
+            SolutionGlobale.setListeParcours(listeOptimale);
         }
     }
 
@@ -537,14 +541,14 @@ public class Algorithmes {
         
         
         
-        if(MonComposant.GetListeParcours().isEmpty()){
-        MonComposant.setListeParcours(circuitOptimal);
-        } else if(Distances.CalculDistanceTotale(MonComposant.GetListeParcours()) > Distances.CalculDistanceTotale(circuitOptimal)){
-            MonComposant.setListeParcours(circuitOptimal);
+        if(SolutionGlobale.GetListeParcours().isEmpty()){
+        SolutionGlobale.setListeParcours(circuitOptimal);
+        } else if(Distances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > Distances.CalculDistanceTotale(circuitOptimal)){
+            SolutionGlobale.setListeParcours(circuitOptimal);
         }
      */
     public static ArrayList<Arete> kruskal() {
-        ArrayList<PointCoordonnee> liste = MonComposant.GetListeOriginale(); //Liste contenant tous les sommets
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe(); //Liste contenant tous les sommets
         ArrayList<Arete> toutesLesAretes = new ArrayList<>();
         ArrayList<Arete> ACM = new ArrayList<>(); //resultat final
 
@@ -630,7 +634,7 @@ public class Algorithmes {
             nonVisites.remove(prochainLieu);
         }
         circuit.add(pointDepart); //refermer le circuit
-        MonComposant.setListeParcours(circuit);
+        SolutionGlobale.setListeParcours(circuit);
 
     }
 
