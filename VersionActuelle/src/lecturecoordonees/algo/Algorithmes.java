@@ -2,17 +2,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package lecturecoordonees;
+package lecturecoordonees.algo;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Stack;
-import lecturecoordonees.Arete;
-import lecturecoordonees.LectureCoordonnees;
-import lecturecoordonees.PointCoordonnee;
-import lecturecoordonees.SolutionGlobale;
+import lecturecoordonees.model.Arete;
+import lecturecoordonees.model.Arete;
+import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.model.PointCoordonnee;
+import lecturecoordonees.model.PointCoordonnee;
+import lecturecoordonees.core.SolutionGlobale;
+import lecturecoordonees.core.SolutionGlobale;
 
 /**
  *
@@ -295,7 +299,7 @@ public class Algorithmes {
         while (!(sommetsATraiter.isEmpty())) { //On fait n-1 étapes
             poidsMin = Double.POSITIVE_INFINITY;
             for (PointCoordonnee sommet : sommetsATraiter) {  //Pour chaque sommet non traité, on met à jour les distances si nécessaire  
-                indiceSommet = sommet.indice - 1;
+                indiceSommet = sommet.getIndice() - 1;
                 poidsActuel = poidsMinSommet.get(indiceSommet);
                 poidsNouv = GestionnaireDistances.GetDistance(sommetTraite, sommet);
                 if (poidsNouv < poidsActuel) { //Si le poids entre le sommet traité et le sommet parcouru est meilleur que l'ancien
@@ -304,7 +308,7 @@ public class Algorithmes {
                 }
                 if (poidsMin > poidsMinSommet.get(indiceSommet)) {  //On recherche en même temps l'indice du sommet avec le poids le plus petit
                     poidsMin = poidsMinSommet.get(indiceSommet);
-                    indiceSommetMin = sommet.indice - 1;
+                    indiceSommetMin = sommet.getIndice() - 1;
                 }
             }
             predecesseur = predecesseurSommet.get(indiceSommetMin);
@@ -585,8 +589,8 @@ public class Algorithmes {
         while (ACM.size() < liste.size() - 1 && i < toutesLesAretes.size()) { //tant que l'arbre n'est pas complet et qu'on a pas traité toutes les arêtes
             //on fait liste.size()-1 car c'est la liste des sommets et ACM la liste des arêtes et un graphe a n sommets a n-1 arêtes
             Arete areteCourante = toutesLesAretes.get(i);
-            int indiceP1 = areteCourante.GetP1().indice - 1; //-1 car dans le fichier les indices commencent à 1 et on est dans un tableau donc les indices commencent à 0
-            int indiceP2 = areteCourante.GetP2().indice - 1;
+            int indiceP1 = areteCourante.GetP1().getIndice() - 1; //-1 car dans le fichier les indices commencent à 1 et on est dans un tableau donc les indices commencent à 0
+            int indiceP2 = areteCourante.GetP2().getIndice() - 1;
 
             if (groupe[indiceP1] != groupe[indiceP2]) { //si les deux sommets n'appartiennent pas au même groupe
                 ACM.add(areteCourante);

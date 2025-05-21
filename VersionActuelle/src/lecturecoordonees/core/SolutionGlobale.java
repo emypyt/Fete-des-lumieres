@@ -1,8 +1,8 @@
-package lecturecoordonees;
+package lecturecoordonees.core;
 
 
 import java.util.ArrayList;
-import lecturecoordonees.PointCoordonnee;
+import lecturecoordonees.model.PointCoordonnee;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license

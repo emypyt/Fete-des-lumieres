@@ -2,11 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package lecturecoordonees;
+package lecturecoordonees.core;
 
+import lecturecoordonees.model.Fichier;
+import lecturecoordonees.model.PointCoordonnee;
+import lecturecoordonees.algo.GestionnaireDistances;
+import lecturecoordonees.algo.Algorithmes;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+import lecturecoordonees.vue.MaFenetre;
 
 /**
  *
@@ -78,15 +83,15 @@ public class LectureCoordonnees {
             String[] words = ligne.split(": ");
             
             if (words[0].equals("NAME")) {
-                fic.name = words[1];
+                fic.setName(words[1]);
             } else if (words[0].equals("TYPE")) {
-                fic.type = words[1];
+                fic.setType(words[1]);
             } else if (words[0].equals("COMMENT")) {
-                fic.comment = words[1];
+                fic.setComment(words[1]);
             } else if (words[0].equals("DIMENSION")) {
-                fic.dimension = Integer.parseInt(words[1]);
+                fic.setDimension(Integer.parseInt(words[1]));
             } else if (words[0].equals("EDGE_WEIGHT_TYPE")) {
-                fic.edgeWeightType = words[1];
+                fic.setEdgeWeightType(words[1]); 
             } else if (words[0].equals("NODE_COORD_SECTION")) {
                 coord = true;
             }
@@ -102,13 +107,13 @@ public class LectureCoordonnees {
                     PointCoordonnee p = new PointCoordonnee();
 
                     if (words[0].equals("")) { // certains fichiers peuvent contenir des espaces au début de la ligne
-                        p.indice = Integer.parseInt(words[1]);
-                        p.latitude = Double.parseDouble(words[2]);
-                        p.longitude = Double.parseDouble(words[3]);
+                        p.setIndice(Integer.parseInt(words[1]));
+                        p.setLatitude(Double.parseDouble(words[2])); 
+                        p.setLongitude(Double.parseDouble(words[3])); 
                     } else {
-                        p.indice = Integer.parseInt(words[0]);
-                        p.latitude = Double.parseDouble(words[1]);
-                        p.longitude = Double.parseDouble(words[2]);
+                        p.setIndice(Integer.parseInt(words[0])); 
+                        p.setLatitude(Double.parseDouble(words[1])); 
+                        p.setLongitude(Double.parseDouble(words[2])); 
                     }
                     listePoints.add(p);
                     
@@ -138,9 +143,9 @@ public class LectureCoordonnees {
         ArrayList<PointCoordonnee> pointsAleatoires = new ArrayList<>();
         for(int i = 1; i <= nbPoints; i++){
             PointCoordonnee point = new PointCoordonnee();
-            point.indice = i;
-            point.latitude = Math.round((Math.random() * range + min) * 100) / 100; //on arrondi au centième
-            point.longitude = Math.round((Math.random() * range + min) * 100) / 100;
+            point.setIndice(i); 
+            point.setLatitude(Math.round((Math.random() * range + min) * 100) / 100);  //on arrondi au centième
+            point.setLongitude(Math.round((Math.random() * range + min) * 100) / 100);
             pointsAleatoires.add(point);
         }
         

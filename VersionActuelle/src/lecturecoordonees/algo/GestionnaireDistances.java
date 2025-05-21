@@ -2,11 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package lecturecoordonees;
+package lecturecoordonees.algo;
 
 import java.util.ArrayList;
-import lecturecoordonees.LectureCoordonnees;
-import lecturecoordonees.PointCoordonnee;
+import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.model.PointCoordonnee;
+import lecturecoordonees.model.PointCoordonnee;
 
 /**
  *
@@ -19,7 +21,7 @@ public class GestionnaireDistances {
   
     
     public static double GetDistance(PointCoordonnee p1, PointCoordonnee p2){ //Retourne la distance netre 2 points à partir de la matrice d'adjacence
-        double distance = matriceAdjacence.get(p1.indice-1).get(p2.indice-1);
+        double distance = matriceAdjacence.get(p1.getIndice()-1).get(p2.getIndice()-1);
         return distance;
     }
                
@@ -28,10 +30,10 @@ public class GestionnaireDistances {
        //Type indique si ce sont des coordonnées euclidiennes ou géométriques
         double distance = -1;
         if(type.equals("EUC_2D")){ //Calcul de la distance euclidienne
-            double x1 = p1.longitude;
-            double x2 = p2.longitude;
-            double y1 = p1.latitude;
-            double y2 = p2.latitude;
+            double x1 = p1.getLongitude();
+            double x2 = p2.getLongitude();
+            double y1 = p1.getLatitude();
+            double y2 = p2.getLatitude();
             distance = Math.sqrt(Math.pow((x1-x2), 2) + Math.pow((y1-y2), 2));  
             distance = Math.round(distance*10)/10;
             return distance;
