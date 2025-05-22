@@ -55,12 +55,13 @@ public class GestionnaireDistances {
             p1 = liste.get(i);
             p2 = liste.get(i+1);
             
-            distance += GestionnaireDistances.calculDistance(p1, p2, "EUC_2D");
+            distance += GetDistance(p1, p2); // 
         }
         return distance;
     }
        
     public static void MettreAJourDistance() {
+        matriceAdjacence.clear();
         ArrayList<Double> ligne;
         for(PointCoordonnee p1 : LectureCoordonnees.GetListe()){
             ligne = new ArrayList<>();

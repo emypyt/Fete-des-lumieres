@@ -23,8 +23,30 @@ import lecturecoordonees.core.SolutionGlobale;
  * @author Jordan
  */
 public class Algorithmes {
+    
+    public static void ExecuterAlgorithme(int choix){
+        ArrayList<PointCoordonnee> parcours = null;
+        if(choix == 1){
+            parcours = Insertion();
+        }
+        else if(choix == 2){
+            parcours = glouton();
+        }
+        else if(choix == 3){
+            parcours = ChristofidesSimplifie();
+        }
+        else if(choix == 4){
+            parcours = aleatoire2();
+        }
+        
+        if (SolutionGlobale.GetListeParcours().isEmpty()) {
+            SolutionGlobale.setListeParcours(parcours);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
+            SolutionGlobale.setListeParcours(parcours); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
+        }
+    }
 
-    public static void Insertion() {
+    public static ArrayList<PointCoordonnee> Insertion() {
         ArrayList<PointCoordonnee> liste;
         liste = LectureCoordonnees.GetListe();
         ArrayList<PointCoordonnee> listeParcoursIntermediaire = new ArrayList<>();
@@ -68,13 +90,7 @@ public class Algorithmes {
                 }
             }
         }
-        if (SolutionGlobale.GetListeParcours().isEmpty()) {
-            SolutionGlobale.setListeParcours(listeParcoursIntermediaire);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire)) {
-            System.out.println("Algorithme Insertion");
-            SolutionGlobale.setListeParcours(listeParcoursIntermediaire); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
-        }
-
+        return listeParcoursIntermediaire;
     }
 
     public static ArrayList<PointCoordonnee> glouton() {
@@ -119,17 +135,10 @@ public class Algorithmes {
             }
         }
 
-        if (SolutionGlobale.GetListeParcours().isEmpty()) {
-            SolutionGlobale.setListeParcours(meilleurCircuit);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > meilleurCout) {
-            System.out.println("Algorithme glouton");
-            SolutionGlobale.setListeParcours(meilleurCircuit);
-        }
-
         return meilleurCircuit;
     }
 
-    public static void ChristofidesSimplifie() {
+    public static ArrayList<PointCoordonnee> ChristofidesSimplifie() {
         ArrayList<Arete> arbreCouvrantMin = new ArrayList<>();
         ArrayList<Arete> multigraphe = new ArrayList<>();
         ArrayList<PointCoordonnee> sommetsImpairs = new ArrayList<>();
@@ -161,14 +170,9 @@ public class Algorithmes {
             }
             actuel = suivant; // Avancer au prochain sommet
         }
-        circuitHamiltonien.add(circuitHamiltonien.get(0)); //On ajoute le sommet de départ à la fin pour faire un circuit
+        circuitHamiltonien.add(circuitHamiltonien.get(0)); //On ajoute le sommet de départ à la fin pour faire un circuit hamiltonien
 
-        if (SolutionGlobale.GetListeParcours().isEmpty()) {
-            SolutionGlobale.setListeParcours(circuitHamiltonien);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(circuitHamiltonien)) {
-            System.out.println("Algorithme christophides");
-            SolutionGlobale.setListeParcours(circuitHamiltonien); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
-        }
+        return circuitHamiltonien;
 
     }
 
@@ -621,7 +625,7 @@ public class Algorithmes {
         return circuitAleatoire;
     }
 
-    public static void aleatoire2() { //si le shuffle n'est pas autorisé
+    public static ArrayList<PointCoordonnee> aleatoire2() { //si le shuffle n'est pas autorisé
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         PointCoordonnee pointDepart = liste.get((int) (Math.random() * liste.size()));
 
@@ -638,7 +642,7 @@ public class Algorithmes {
             nonVisites.remove(prochainLieu);
         }
         circuit.add(pointDepart); //refermer le circuit
-        SolutionGlobale.setListeParcours(circuit);
+        return circuit;
 
     }
 

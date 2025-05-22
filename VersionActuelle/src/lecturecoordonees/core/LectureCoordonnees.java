@@ -24,7 +24,7 @@ public class LectureCoordonnees {
     public static void main(String[] args) {
         Fichier fic = new Fichier();
 
-        liste = lectureFichier(fic);
+        liste = lectureFichier(fic, "data/eval5.txt");
        
 
         //liste = genererLieuxAleatoires();
@@ -41,8 +41,11 @@ public class LectureCoordonnees {
  
        
         GestionnaireDistances.MettreAJourDistance();
-        Algorithmes.Insertion();
+        Algorithmes.ExecuterAlgorithme(1);
+            
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.GetListeParcours();
+   
+    System.out.println(GestionnaireDistances.CalculDistanceTotale(parcours));
          MaFenetre mf = new MaFenetre(liste, parcours);
         /* Affiche la matrice d'adjacence
        for(int i=0; i<liste.size(); i++){
@@ -69,11 +72,11 @@ public class LectureCoordonnees {
         return liste;
     }
  
-    public static ArrayList<PointCoordonnee> lectureFichier(Fichier fic) {
+    public static ArrayList<PointCoordonnee> lectureFichier(Fichier fic, String cheminFichier) {
     ArrayList<PointCoordonnee> listePoints = new ArrayList<PointCoordonnee>();
     
     try {
-        FileInputStream file = new FileInputStream("test2bisbis.txt");
+        FileInputStream file = new FileInputStream( cheminFichier);
         Scanner scanner = new Scanner(file);
         boolean coord = false;
         
@@ -151,4 +154,9 @@ public class LectureCoordonnees {
         
         return pointsAleatoires;
     }
+    
+    public static void setListe(ArrayList<PointCoordonnee> listCoord) {
+    liste = listCoord;
+    }
+
 }
