@@ -5,24 +5,26 @@
 package lecturecoordonees.model;
 
 /**
+ * Cette classe représente les données associées à un fichier de coordonnées
  *
  * @author p2400407
  */
 public class Fichier {
+
     String name;
     String type;
     String comment;
-    int dimension; 
+    int dimension;
     String edgeWeightType; //GEO ou EUC_2D
 
-    public Fichier(){
+    public Fichier() {
         this.name = null;
         this.type = null;
         this.comment = null;
         this.dimension = 0;
         this.edgeWeightType = null;
     }
-    
+
     public Fichier(String name, String type, String comment, int dimension, String edgeWeightType) {
         this.name = name;
         this.type = type;
@@ -70,8 +72,9 @@ public class Fichier {
     public void setEdgeWeightType(String edgeWeightType) {
         this.edgeWeightType = edgeWeightType;
     }
-    
-    public String toString(){
+
+    @Override
+    public String toString() {
         return (name + " " + type + " " + comment + " " + dimension + " " + edgeWeightType);
     }
 }

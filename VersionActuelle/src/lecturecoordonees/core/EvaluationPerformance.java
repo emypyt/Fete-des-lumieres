@@ -14,8 +14,9 @@ import lecturecoordonees.model.Fichier;
 import lecturecoordonees.model.PointCoordonnee;
 
 /**
+ * Cette classe évalue les performances des différents algorithmes.
  *
- * @author jorda
+ * @author Jordan
  */
 public class EvaluationPerformance {
 
@@ -30,7 +31,7 @@ public class EvaluationPerformance {
 
     public static void main(String[] args) {
         try {
-            
+
             File dossierVoyages = new File("Fichiers");
             if (!dossierVoyages.exists()) {
                 dossierVoyages.mkdir();
@@ -49,19 +50,23 @@ public class EvaluationPerformance {
                         + longueurChistofides + ";"
                         + longueurAleatoire + ";"
                         + meilleureLongueur + "\n");
-                
-                 exporterParcours(fichier.getName(), meilleurCircuit);
+
+                exporterParcours(fichier.getName(), meilleurCircuit);
 
             }
             writer.close(); // n'oublie pas de fermer
-           
-
 
         } catch (Exception e) {
             System.out.println("test");
         }
     }
 
+    /**
+     * Liste tous les fichiers d'évaluation dans le dossier donné.
+     *
+     * @param dossier dossier ou se trouvent les fichiers
+     * @return fichiersEval, la liste des fichiers à traiter
+     */
     public static List<File> listerFichiersEvaluation(String dossier) {
         File repertoire = new File(dossier);
         File[] fichiers = repertoire.listFiles();
@@ -79,12 +84,19 @@ public class EvaluationPerformance {
         return fichiersEval;
     }
 
+    /**
+     * Applique les algorithmes de la classe Algorithmes sur un fichier et
+     * détermine le plus efficace.
+     *
+     * @param fichier le fichier dont on veut traiter les données
+     * @param chemin chemin pour accéder au fichier
+     */
     private static void traiterUnFichier(Fichier fichier, String chemin) {
         ArrayList<PointCoordonnee> points = LectureCoordonnees.lectureFichier(fichier, chemin);
         LectureCoordonnees.setListe(points); //  initialise la variable statique "liste"
         System.out.println(fichier.getName());
         SolutionGlobale.setListeParcours(new ArrayList<>()); // Réinitialise l'etat global si besoin
-        if(fichier.getName().equals("kroB100")){
+        if (fichier.getName().equals("kroB100")) {
             System.out.println("true");
         }
         GestionnaireDistances.MettreAJourDistance();
@@ -136,17 +148,24 @@ public class EvaluationPerformance {
         meilleurAlgorithme = meilleurAlgo;
         meilleurCircuit = meilleur;
     }
-    
+
+    /**
+     * Exporte un parcours dans un fichier texte. Chaque ligne contindra
+     * l'indice d'un point dans l'ordre du parcours
+     *
+     * @param nomFichier nom du fichier d'entrée
+     * @param parcours parcours à insérer dans le fichier
+     */
     public static void exporterParcours(String nomFichier, ArrayList<PointCoordonnee> parcours) {
-    try {
-        String nom = nomFichier.replace("eval", "voyage"); // voyage1.txt
-        FileWriter fw = new FileWriter("Fichiers/" + nom); 
-        for (PointCoordonnee p : parcours) {
-            fw.write(p.getIndice() + "\n");
+        try {
+            String nom = nomFichier.replace("eval", "voyage"); // voyage1.txt
+            FileWriter fw = new FileWriter("Fichiers/" + nom);
+            for (PointCoordonnee p : parcours) {
+                fw.write(p.getIndice() + "\n");
+            }
+            fw.close();
+        } catch (Exception e) {
+            System.out.println(e);
         }
-        fw.close();
-    } catch (Exception e) {
-        System.out.println(e);
-    } 
     }
 }

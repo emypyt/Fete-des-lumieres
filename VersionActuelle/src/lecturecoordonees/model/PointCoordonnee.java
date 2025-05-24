@@ -5,12 +5,14 @@
 package lecturecoordonees.model;
 
 /**
+ * Cette classe représente un points avec ses coordonnées
  *
  * @author p2400407
  */
 public class PointCoordonnee {
+
     int indice;
-    double latitude; 
+    double latitude;
     double longitude;
 
     public PointCoordonnee() {
@@ -18,6 +20,7 @@ public class PointCoordonnee {
         this.latitude = 0.0;
         this.longitude = 0.0;
     }
+
     public PointCoordonnee(int indice, double latitude, double longitude) {
         this.indice = indice;
         this.latitude = latitude;
@@ -47,10 +50,10 @@ public class PointCoordonnee {
     public void setLongitude(double longitude) {
         this.longitude = longitude;
     }
-    
+
     @Override
-    public String toString(){
-        return (indice + " " +  latitude + " " + longitude);
+    public String toString() {
+        return (indice + " " + latitude + " " + longitude);
     }
-    
+
 }

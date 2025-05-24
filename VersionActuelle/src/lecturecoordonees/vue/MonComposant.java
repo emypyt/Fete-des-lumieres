@@ -14,7 +14,8 @@ import java.util.ArrayList;
 import javax.swing.JComponent;
 
 /**
- *
+ * Cette classe crée un composant qui affiche une parcours avec des points 
+ * reliés entre eux
  * @author leiaquilichini
  */
 public class MonComposant extends JComponent {
@@ -38,7 +39,7 @@ public class MonComposant extends JComponent {
         double coeffHauteur = (double) ecran.height * 0.8 / max.height;        
         
         coeff = Math.min(coeffLargeur, coeffHauteur);
-        System.out.println("COEwFFICIENT : " + coeff);
+        System.out.println("COEFFICIENT : " + coeff);
         
         for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
@@ -66,7 +67,11 @@ public class MonComposant extends JComponent {
         listeParcours = parcours;
     }
 
-    
+    /**
+     * Redéfinit le rendu du composant en tracant les cercles rouges/noirs, les 
+     * indices des points et les lignes bleues entre eux.
+     * @param g objet graphique
+     */
     @Override
     protected void paintComponent(Graphics g) { 
         int diametre_cercle = 10;
@@ -104,6 +109,12 @@ public class MonComposant extends JComponent {
         }
     }
     
+    /**
+     * Calcule la largeur et la longueur maximale d'une liste de points pour 
+     * adapter le composant à l'échelle.
+     * @param liste liste de points
+     * @return objet de type Dimension, contenant les dimensions
+     */
     public static Dimension max_xy (ArrayList<PointCoordonnee> liste){
         double max_x = 0; 
         double max_y = 0; 

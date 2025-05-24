@@ -7,38 +7,49 @@ package lecturecoordonees.algo;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Stack;
 import lecturecoordonees.model.Arete;
-import lecturecoordonees.model.Arete;
-import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
-import lecturecoordonees.model.PointCoordonnee;
-import lecturecoordonees.core.SolutionGlobale;
 import lecturecoordonees.core.SolutionGlobale;
 
 /**
+ * Cette classe contient plusieurs algorithmes (et des méthodes intermédiaires)
+ * de construction de parcours optimisés sur un ensemble de points pour
+ * rechercher le meilleur voyage.
  *
  * @author Jordan
+ * @author Emy
+ * @author Leia
  */
 public class Algorithmes {
-    
-    public static void ExecuterAlgorithme(int choix){
+
+    /**
+     * Exécute l'un des algorithmes en fonction des algorithmes de construction
+     * de parcours selon le numéro fourni et met à jour la solution globale si
+     * une meilleure solution est trouvée.
+     *
+     * @param choix le numero correspondant a l'algorithme souhaité
+     */
+    public static void ExecuterAlgorithme(int choix) {
         ArrayList<PointCoordonnee> parcours = null;
-        if(choix == 1){
-            parcours = Insertion();
+        switch (choix) {
+            case 1:
+                parcours = Insertion();
+                break;
+            case 2:
+                parcours = glouton();
+                break;
+            case 3:
+                parcours = ChristofidesSimplifie();
+                break;
+            case 4:
+                parcours = aleatoire2();
+                break;
+            default:
+                break;
         }
-        else if(choix == 2){
-            parcours = glouton();
-        }
-        else if(choix == 3){
-            parcours = ChristofidesSimplifie();
-        }
-        else if(choix == 4){
-            parcours = aleatoire2();
-        }
-        
+
         if (SolutionGlobale.GetListeParcours().isEmpty()) {
             SolutionGlobale.setListeParcours(parcours);
         } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
@@ -46,6 +57,12 @@ public class Algorithmes {
         }
     }
 
+    /**
+     * Génère un circuit en appliquant une méthode par insertion.
+     *
+     * @return listeParcoursIntermediaire, une liste de points formant le
+     * circuit le plus optimal
+     */
     public static ArrayList<PointCoordonnee> Insertion() {
         ArrayList<PointCoordonnee> liste;
         liste = LectureCoordonnees.GetListe();
@@ -93,6 +110,12 @@ public class Algorithmes {
         return listeParcoursIntermediaire;
     }
 
+    /**
+     * Génère un circuit en appliquant une méthode gloutonne.
+     *
+     * @return meilleurCircuit, une liste de points formant le circuit le plus
+     * optimal
+     */
     public static ArrayList<PointCoordonnee> glouton() {
         //tester si la liste est pas vide
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
@@ -149,7 +172,7 @@ public class Algorithmes {
         sommetsImpairs = trouverSommetsImpairs(arbreCouvrantMin);
 
         //System.out.println("Taille:" + sommetsImpairs.size());
-        sommetsImpairsAppariés = apparierSommetsImpairs(sommetsImpairs);
+        sommetsImpairsAppariés = appairerSommetsImpairs(sommetsImpairs);
         multigraphe.addAll(arbreCouvrantMin);
         multigraphe.addAll(sommetsImpairsAppariés); //Nous obtenons un graphe eulérien à 0 sommets impairs
         //System.out.println("Taille:" + sommetsImpairs.size()); 
@@ -212,6 +235,14 @@ public class Algorithmes {
         return cycleEulerien;
     }
 
+    /**
+     * Recherche la première arête dans une liste donnée qui est connectée à un
+     * point spécifié.
+     *
+     * @param aretes liste d'aretes
+     * @param actuel point dont on cherche l'arete qui le contient
+     * @return
+     */
     private static Arete trouverProchaineArete(ArrayList<Arete> aretes, PointCoordonnee actuel) {
         for (Arete arete : aretes) {
             if (arete.GetP1().equals(actuel) || arete.GetP2().equals(actuel)) {
@@ -221,7 +252,13 @@ public class Algorithmes {
         return null; // Si aucune arête ne contient actuel
     }
 
-    private static ArrayList<Arete> apparierSommetsImpairs(ArrayList<PointCoordonnee> sommetsImpairs) { //ArrayListe de sommets impairs
+    /**
+     * Appaire les sommets de degrés impair en créant des arêtes entre les 
+     * sommets les plus proches.
+     * @param sommetsImpairs liste de sommets de degré impair
+     * @return aretes, une liste d'arêtes
+     */
+    private static ArrayList<Arete> appairerSommetsImpairs(ArrayList<PointCoordonnee> sommetsImpairs) { //ArrayList de sommets impairs
         ArrayList<Arete> aretes = new ArrayList<>();
 
         while (sommetsImpairs.size() > 1) {
@@ -250,6 +287,13 @@ public class Algorithmes {
         return aretes;
     }
 
+    /**
+     * Retourne les sommets de degré impair.
+     *
+     * @param arbre une liste d'arêtes
+     * @return sommetsImpairs, une liste contenant tous les sommets de degré
+     * impair de l'arbre
+     */
     public static ArrayList<PointCoordonnee> trouverSommetsImpairs(ArrayList<Arete> arbre) {
         HashMap<Integer, Integer> compteur = new HashMap<>();
 
@@ -278,6 +322,13 @@ public class Algorithmes {
         return sommetsImpairs;
     }
 
+    /**
+     * Crée un parcours d'une liste de sommets en appliquandt l'algorithme de
+     * Prim.
+     *
+     * @return arbreCouvrant, une liste d'arêtes modélisant le parcours optimal
+     * selon l'algorithme
+     */
     public static ArrayList<Arete> Prim() {
         //Initialisation
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe(); //Liste contenant tous les sommets
@@ -324,10 +375,8 @@ public class Algorithmes {
 
         return arbreCouvrant;
     }
-    
-    
-    
-      /**
+
+    /**
      * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
      */
@@ -353,51 +402,51 @@ public class Algorithmes {
                     PointCoordonnee C = circuit.get(j);
                     PointCoordonnee D = circuit.get(j + 1);
 
-                    for (int k = j + 2; k < n-1; k++) {
+                    for (int k = j + 2; k < n - 1; k++) {
                         PointCoordonnee E = circuit.get(k);
                         PointCoordonnee F = circuit.get((k + 1));
 
                         // Coût des 3 arêtes originales
                         double ancien = GestionnaireDistances.GetDistance(A, B)
-                                      + GestionnaireDistances.GetDistance(C, D)
-                                      + GestionnaireDistances.GetDistance(E, F);
+                                + GestionnaireDistances.GetDistance(C, D)
+                                + GestionnaireDistances.GetDistance(E, F);
 
                         // Calcul des 6 cas de reconnection
                         double[] couts = new double[6];
                         // Cas 1 : inverser B
                         couts[0] = GestionnaireDistances.GetDistance(A, C)
-                                  + GestionnaireDistances.GetDistance(B, D)
-                                  + GestionnaireDistances.GetDistance(E, F);
+                                + GestionnaireDistances.GetDistance(B, D)
+                                + GestionnaireDistances.GetDistance(E, F);
                         // Cas 2 : inverser C
                         couts[1] = GestionnaireDistances.GetDistance(A, B)
-                                  + GestionnaireDistances.GetDistance(C, E)
-                                  + GestionnaireDistances.GetDistance(D, F);
+                                + GestionnaireDistances.GetDistance(C, E)
+                                + GestionnaireDistances.GetDistance(D, F);
                         // Cas 3 : inverser D
                         couts[2] = GestionnaireDistances.GetDistance(A, B)
-                                  + GestionnaireDistances.GetDistance(C, D)
-                                  + GestionnaireDistances.GetDistance(E, A);
+                                + GestionnaireDistances.GetDistance(C, D)
+                                + GestionnaireDistances.GetDistance(E, A);
                         // Cas 4 : inverser B et C
                         couts[3] = GestionnaireDistances.GetDistance(A, C)
-                                  + GestionnaireDistances.GetDistance(B, E)
-                                  + GestionnaireDistances.GetDistance(D, F);
+                                + GestionnaireDistances.GetDistance(B, E)
+                                + GestionnaireDistances.GetDistance(D, F);
                         // Cas 5 : inverser B et D
                         couts[4] = GestionnaireDistances.GetDistance(A, C)
-                                  + GestionnaireDistances.GetDistance(B, D)
-                                  + GestionnaireDistances.GetDistance(E, A);
+                                + GestionnaireDistances.GetDistance(B, D)
+                                + GestionnaireDistances.GetDistance(E, A);
                         // Cas 6 : inverser C et D
                         couts[5] = GestionnaireDistances.GetDistance(A, B)
-                                  + GestionnaireDistances.GetDistance(C, E)
-                                  + GestionnaireDistances.GetDistance(D, A);
+                                + GestionnaireDistances.GetDistance(C, E)
+                                + GestionnaireDistances.GetDistance(D, A);
                         // Recherche du meilleur Δ (coût - ancien)
                         for (int casNum = 1; casNum <= 6; casNum++) {
                             double delta = couts[casNum - 1] - ancien;
                             if (delta < meilleurDelta) {
                                 meilleurDelta = delta;
-                                meilleurI     = i;
-                                meilleurJ     = j;
-                                meilleurK     = k;
-                                meilleurCas   = casNum;
-                        
+                                meilleurI = i;
+                                meilleurJ = j;
+                                meilleurK = k;
+                                meilleurCas = casNum;
+
                             }
                         }
                     }
@@ -405,11 +454,11 @@ public class Algorithmes {
             }
 
             // Si on a trouvé une amélioration (delta négatif), on l'applique
-            if (meilleurI >= 0) {   
-              //  System.out.println(iterations);
+            if (meilleurI >= 0) {
+                //  System.out.println(iterations);
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
-                
-                System.out.println("ApresApres:"+GestionnaireDistances.CalculDistanceTotale(circuit));
+
+                System.out.println("ApresApres:" + GestionnaireDistances.CalculDistanceTotale(circuit));
                 amelioration = true;
             }
 
@@ -420,17 +469,17 @@ public class Algorithmes {
     }
 
     /**
-     * Applique in-place le move 3-opt spécifié par (i,j,k) et le numéro de cas 1..6.
+     * Applique in-place le move 3-opt spécifié par (i,j,k) et le numéro de cas
+     * 1..6.
      */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
-        System.out.println("Avant:"+GestionnaireDistances.CalculDistanceTotale(circuit));
-        
+        System.out.println("Avant:" + GestionnaireDistances.CalculDistanceTotale(circuit));
+
         // Bornes des sous-listes (avec l'index du debut inclus et l'index de fin exclus)
         int b1 = i + 1, e1 = j + 1;
         int b2 = j + 1, e2 = k + 1;
         int b3 = k + 1, e3 = circuit.size();
 
-        
         switch (numCas) {
             case 1:
                 // inverser B
@@ -443,11 +492,10 @@ public class Algorithmes {
             case 3:
                 // inverser D
                 Collections.reverse(circuit.subList(b3, e3));
-                ArrayList<PointCoordonnee> temp = new ArrayList<>(circuit.subList(b3+1, e3));
-                circuit.subList(b3+1, e3).clear();
+                ArrayList<PointCoordonnee> temp = new ArrayList<>(circuit.subList(b3 + 1, e3));
+                circuit.subList(b3 + 1, e3).clear();
                 circuit.addAll(1, temp);
-                
-                
+
                 break;
             case 4:
                 // inverser B et C
@@ -458,32 +506,33 @@ public class Algorithmes {
                 // inverser B et D
                 Collections.reverse(circuit.subList(b1, e1));
                 Collections.reverse(circuit.subList(b3, e3));
-                ArrayList<PointCoordonnee> temp1 = new ArrayList<>(circuit.subList(b3+1, e3));
-                circuit.subList(b3+1, e3).clear();
+                ArrayList<PointCoordonnee> temp1 = new ArrayList<>(circuit.subList(b3 + 1, e3));
+                circuit.subList(b3 + 1, e3).clear();
                 circuit.addAll(1, temp1);
                 break;
             case 6:
                 // inverser C et D
                 Collections.reverse(circuit.subList(b2, e2));
-                
+
                 Collections.reverse(circuit.subList(b3, e3));
-                ArrayList<PointCoordonnee> temp2 = new ArrayList<>(circuit.subList(b3+1, e3));
-                circuit.subList(b3+1, e3).clear();
-           //     System.out.println(circuit.get(e3));
+                ArrayList<PointCoordonnee> temp2 = new ArrayList<>(circuit.subList(b3 + 1, e3));
+                circuit.subList(b3 + 1, e3).clear();
+                //     System.out.println(circuit.get(e3));
                 circuit.addAll(1, temp2);
                 break;
             default:
                 // ne rien faire si casNum invalide
                 break;
         }
-        
-        System.out.println("Après:"+GestionnaireDistances.CalculDistanceTotale(circuit));
+
+        System.out.println("Après:" + GestionnaireDistances.CalculDistanceTotale(circuit));
 
     }
-    
-   
-    
-    
+
+    /**
+     * Algorithme améliorant un circuit déjà construit pour le rendre plus
+     * optimal
+     */
     public static void twoOpt() {
         ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(SolutionGlobale.GetListeParcours());
         boolean continuerAmeliorations = true;
@@ -500,20 +549,14 @@ public class Algorithmes {
                 while (j < taille - 1) {//j+2 car on commence après la 1e arete formee par les points de i (donc (i, i+1))
                     PointCoordonnee C = listeOptimale.get(j);
                     PointCoordonnee D = listeOptimale.get(j + 1);
-                    
-
                     double poidsAncienParcours = GestionnaireDistances.GetDistance(A, B) + GestionnaireDistances.GetDistance(C, D);
                     double poidsNouvParcours = GestionnaireDistances.GetDistance(A, C) + GestionnaireDistances.GetDistance(B, D);
-             
                     int debut = i + 1, fin = j;
-
-       
-
                     if (poidsNouvParcours < poidsAncienParcours) { //si c'est intéressant = si le coût est plus faible
                         //on inverse la sous-liste entre i+1 et j
                         listeOptimale = renverserSegment(debut, fin, listeOptimale); //On crée un parcours inversé entre les segments A et B
                         continuerAmeliorations = true;
-                    
+
                     }
                     j++;
                 }
@@ -527,6 +570,15 @@ public class Algorithmes {
         }
     }
 
+    /**
+     * Renvoie la liste de points passée en paramètre en ayant inversé les
+     * segments compris entre debut et fin
+     *
+     * @param debut indice du début du segment à inverser
+     * @param fin indice du fin du segment à inverser
+     * @param liste liste avant l'échange des segments
+     * @return copie, la liste de points avec les segments inversés
+     */
     private static ArrayList<PointCoordonnee> renverserSegment(int debut, int fin, ArrayList<PointCoordonnee> liste) {
         ArrayList<PointCoordonnee> copie = new ArrayList<>(liste);
         // Inversion in-place sur la copie
@@ -554,6 +606,14 @@ public class Algorithmes {
         } else if(Distances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > Distances.CalculDistanceTotale(circuitOptimal)){
             SolutionGlobale.setListeParcours(circuitOptimal);
         }
+     */
+    
+    /**
+     * Crée un parcours d'une liste de sommets en appliquandt l'algorithme de
+     * Kruskal.
+     *
+     * @return ACM, une liste d'arêtes modélisant le parcours optimal selon
+     * l'algorithme
      */
     public static ArrayList<Arete> kruskal() {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe(); //Liste contenant tous les sommets
@@ -612,6 +672,12 @@ public class Algorithmes {
         return ACM;
     }
 
+    /**
+     * Génère un circuit aléatoire à partir d'une liste de points en les
+     * mélangeant.
+     *
+     * @return circuitAleatoire, une liste de points formant le circuit
+     */
     public static ArrayList<PointCoordonnee> aleatoire() {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         ArrayList<PointCoordonnee> circuitAleatoire = new ArrayList<>(liste);
@@ -625,6 +691,12 @@ public class Algorithmes {
         return circuitAleatoire;
     }
 
+    /**
+     * Génère un circuit aléatoire à partir d'une liste de points en les
+     * mélangeant.
+     *
+     * @return circuit, une liste de points formant le circuit
+     */
     public static ArrayList<PointCoordonnee> aleatoire2() { //si le shuffle n'est pas autorisé
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         PointCoordonnee pointDepart = liste.get((int) (Math.random() * liste.size()));
@@ -647,5 +719,3 @@ public class Algorithmes {
     }
 
 }
-
-

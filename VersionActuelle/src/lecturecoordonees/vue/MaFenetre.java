@@ -13,25 +13,27 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 /**
+ * Cette classe permet de construire une fenêtre formée par un composant.
  *
  * @author leiaquilichini
  */
-public class MaFenetre extends JFrame{
+public class MaFenetre extends JFrame {
+
     private MonComposant composant;
-    
-    public MaFenetre (ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
+
+    public MaFenetre(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
         super("");
-        
+
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         //this.setLocationRelativeTo(null); 
-        this.setVisible(true); 
-        
+        this.setVisible(true);
+
         composant = new MonComposant(liste, parcours);
-        JPanel panneau=new JPanel();
+        JPanel panneau = new JPanel();
         panneau.setLayout(new FlowLayout());
         panneau.add(composant);
-        
+
         this.setContentPane(panneau);
         this.pack();
-    } 
+    }
 }
