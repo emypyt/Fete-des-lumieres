@@ -11,6 +11,7 @@ import lecturecoordonees.algo.Algorithmes;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+import lecturecoordonees.vue.FenetreAccueil;
 import lecturecoordonees.vue.MaFenetre;
 
 /**
@@ -24,6 +25,11 @@ public class LectureCoordonnees {
     private static ArrayList<PointCoordonnee> liste;
 
     public static void main(String[] args) {
+        
+        //fenetre IHM
+        FenetreAccueil fen1 = new FenetreAccueil();
+        
+        
         Fichier fic = new Fichier();
 
         liste = lectureFichier(fic, "data/eval5.txt");
