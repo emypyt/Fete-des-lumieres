@@ -185,23 +185,23 @@ public class FenetreAccueil extends JFrame {
 
         int largeurContenu = sizeScreen.width - 300;
 
-        RoundedLabel info = new RoundedLabel("<html>24H DE L'INSA : ACCÈS À PRIVILÉGIER<br>Du 23 au 25 mai 2025</html>", 50, "FFBEBB");
+        RoundedLabel info = new RoundedLabel("<html>24H DE L'INSA : ACCÈS À PRIVILÉGIER<br>Du 23 au 25 mai 2025</html>", 50, Color.decode("#FFBEBB"));
         info.setBackground(Color.decode("#FFBEBB"));
         info.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 0;
         informationsPanel.add(info, gc);
 
-        RoundedLabel info1 = new RoundedLabel("<html>Participez à l'édition 2025 de Mai à vélo<br>Actualité<br>Du 1 au 31 mai 2025</html>", 50, "WHITE");
+        RoundedLabel info1 = new RoundedLabel("<html>Participez à l'édition 2025 de Mai à vélo<br>Actualité<br>Du 1 au 31 mai 2025</html>", 50, Color.WHITE);
         info1.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
-        RoundedLabel info2 = new RoundedLabel("<html>Mes alertes<br>Des alertes SMS / mail gratuites et personnalisées pour rester informé en direct en cas de perturbation majeure du trafic.<br>Se connecter à Mes alertes</html>", 50, "WHITE");
+        RoundedLabel info2 = new RoundedLabel("<html>Mes alertes<br>Des alertes SMS / mail gratuites et personnalisées pour rester informé en direct en cas de perturbation majeure du trafic.<br>Se connecter à Mes alertes</html>", 50, Color.WHITE);
         info2.setPreferredSize(new Dimension(largeurContenu, 100));
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
-        RoundedLabel info3 = new RoundedLabel("<html>Venez rencontrer nos experts<br>Conseils et solutions personnalisés pour tous vos déplacements au quotidien dans la Métropole de Lyon.<br>Découvrir l'agence</html>", 50, "WHITE");
+        RoundedLabel info3 = new RoundedLabel("<html>Venez rencontrer nos experts<br>Conseils et solutions personnalisés pour tous vos déplacements au quotidien dans la Métropole de Lyon.<br>Découvrir l'agence</html>", 50, Color.WHITE);
         info3.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 3;
         informationsPanel.add(info3, gc);

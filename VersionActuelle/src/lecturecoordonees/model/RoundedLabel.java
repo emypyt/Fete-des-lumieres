@@ -18,22 +18,13 @@ public class RoundedLabel extends JLabel {
     private Color backgroundColor;
     private Color borderColor;
 
-    public RoundedLabel(String text, int radius, String color) {
-    Color bgColor;
-    if (color.equals("FFBEBB")) {
-        bgColor = Color.decode("#FFBEBB");
-    } else {
-        bgColor = Color.WHITE;
-    }
-    this(text, radius, bgColor, Color.LIGHT_GRAY);
-}
+    
 
-    public RoundedLabel(String text, int radius, Color backgroundColor, Color borderColor) {
+    public RoundedLabel(String text, int radius, Color backgroundColor) {
         super(text);
         this.radius = radius;
         this.backgroundColor = backgroundColor;
-        this.borderColor = borderColor;
-
+        
         setOpaque(false); // désactiver le fond par défaut
         setHorizontalAlignment(CENTER); // centrer le texte par défaut (optionnel)
         setVerticalAlignment(CENTER);
