@@ -31,7 +31,7 @@ public class FenetreLieux extends JFrame {
     private JMenuItem itemParcours = new JMenuItem("Créer un parcours");
 
     private ImageIcon imageFond;
-    private JButton parcours;
+    private JButton parcours, genererPoints;
 
     private Dimension sizeScreen;
 
@@ -114,11 +114,18 @@ public class FenetreLieux extends JFrame {
 
         content.add(new JLabel("  "), gc); // espace
 
+        gc.gridx = 0;
         gc.gridy = i + 1;
+        gc.gridwidth = 1;
+        genererPoints = new RoundedButton("Générer des lieux aléatoirement", 25, "D637A9");
+        content.add(genererPoints, gc);
+        
+        
+        gc.gridx = 1;
         parcours = new RoundedButton("Créer un parcours", 25, "D637A9");
         content.add(parcours, gc);
 
-        initEcouteur();
+        initEcouteurs();
 
         setContentPane(creerFondAvecScroll(scrollPane));
         pack();
@@ -194,7 +201,7 @@ public class FenetreLieux extends JFrame {
         return card;
     }
 
-    private void initEcouteur() {
+    private void initEcouteurs() {
         parcours.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 new FenetreCarte();
@@ -206,6 +213,12 @@ public class FenetreLieux extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 new FenetreAccueil();
                 FenetreLieux.this.dispose();
+            }
+        });
+        genererPoints.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreLieux.this);
             }
         });
 

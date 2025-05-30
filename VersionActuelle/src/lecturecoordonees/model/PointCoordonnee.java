@@ -53,7 +53,7 @@ public class PointCoordonnee {
 
     @Override
     public String toString() {
-        return (indice + " " + latitude + " " + longitude);
+        return ("n°" + indice + " : " + latitude + ", " + longitude);
     }
 
 }

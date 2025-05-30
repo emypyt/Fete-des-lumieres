@@ -147,12 +147,37 @@ public class LectureCoordonnees {
 
         return listePoints;
     }
-
+    
+    /**
+     * Génère des lieux aléatoires
+     * @param nbPoints nombre de points à générer
+     * @return pointsAleatoires, une liste de points
+     */
+    public static ArrayList<PointCoordonnee> genererLieuxAleatoires(int nbPoints){
+        
+        //intervalle
+        int min = 0, max = 1000;
+        int range = max - min + 1;
+        
+        ArrayList<PointCoordonnee> pointsAleatoires = new ArrayList<>();
+        for(int i = 1; i <= nbPoints; i++){
+            PointCoordonnee point = new PointCoordonnee();
+            point.setIndice(i);
+            point.setLatitude(Math.round((Math.random() * range + min) * 100) / 100); //on arrondi au centième
+            point.setLongitude(Math.round((Math.random() * range + min) * 100) / 100);
+            pointsAleatoires.add(point);
+        }
+        
+        return pointsAleatoires;
+    }
+    
+    
     /**
      * Génère des lieux aléatoires
      *
      * @return pointsAleatoires, une liste de points
      */
+    /*
     public static ArrayList<PointCoordonnee> genererLieuxAleatoires() {
         Scanner ent = new Scanner(System.in);
         System.out.println("Combien de points voulez-vous générer ? ");
@@ -173,5 +198,6 @@ public class LectureCoordonnees {
 
         return pointsAleatoires;
     }
+    */
 
 }

@@ -50,7 +50,7 @@ public class FenetreCarte extends JFrame {
 
     private JPanel sidebar;
     private JTextField adDepart;
-    private JButton calculer;
+    private JButton calculer, pointsAleatoires;
 
     private JPanel mainContent;
 
@@ -113,11 +113,17 @@ public class FenetreCarte extends JFrame {
 
         calculer = new RoundedButton("Partir maintenant", 25, "D44239");
         calculer.setAlignmentX(Component.CENTER_ALIGNMENT);
+        
+        pointsAleatoires = new RoundedButton("générer des points aléatoires", 25, "D44239");
+        pointsAleatoires.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         sidebar.add(Box.createRigidArea(new Dimension(0, 50))); // marge en haut
         sidebar.add(adDepart);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(calculer);
+        sidebar.add(Box.createRigidArea(new Dimension(0, 550)));
+        sidebar.add(pointsAleatoires);
+        
         
         initEcouteur();
         
