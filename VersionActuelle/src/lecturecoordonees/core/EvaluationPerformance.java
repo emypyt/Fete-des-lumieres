@@ -37,10 +37,14 @@ public class EvaluationPerformance {
                 dossierVoyages.mkdir();
             }
             List<File> fichiersPhysiques = listerFichiersEvaluation("data/");
+
+            
             FileWriter writer = new FileWriter("Fichiers/resultats_X_Y.csv", false);
             writer.write("nomFichier.txt;longueurGlouton;longueurInsertion;longueurChristofides;longueurAleatoire;meilleureLongueur\n");
             int compteur = 1; // Pour numéroter voyageX.txt
             for (File fichier : fichiersPhysiques) {
+       
+  
                 Fichier metaFichier = new Fichier();
 
                 traiterUnFichier(metaFichier, fichier.getAbsolutePath());
@@ -57,7 +61,7 @@ public class EvaluationPerformance {
             writer.close(); // n'oublie pas de fermer
 
         } catch (Exception e) {
-            System.out.println("test");
+            System.out.println(e);
         }
     }
 
@@ -94,11 +98,12 @@ public class EvaluationPerformance {
     private static void traiterUnFichier(Fichier fichier, String chemin) {
         ArrayList<PointCoordonnee> points = LectureCoordonnees.lectureFichier(fichier, chemin);
         LectureCoordonnees.setListe(points); //  initialise la variable statique "liste"
-        System.out.println(fichier.getName());
+        LectureCoordonnees.setType(fichier.getEdgeWeightType());
+   
+     
         SolutionGlobale.setListeParcours(new ArrayList<>()); // Réinitialise l'etat global si besoin
-        if (fichier.getName().equals("kroB100")) {
-            System.out.println("true");
-        }
+        
+        
         GestionnaireDistances.MettreAJourDistance();
 
         // Application algorithme glouton
@@ -108,6 +113,7 @@ public class EvaluationPerformance {
         // Application algorithme insertion
         ArrayList<PointCoordonnee> parcoursInsertion = Algorithmes.Insertion();
         double distInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertion);
+        System.out.println(distInsertion);
 
         // Application algorithme de Christofides
         ArrayList<PointCoordonnee> parcoursChristofides = Algorithmes.ChristofidesSimplifie();

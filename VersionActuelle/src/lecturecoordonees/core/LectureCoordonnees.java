@@ -23,7 +23,9 @@ import lecturecoordonees.vue.MaFenetre;
 public class LectureCoordonnees {
 
     private static ArrayList<PointCoordonnee> liste;
+    private static String typeCoordonnee;
 
+   
     public static void main(String[] args) {
         
         //fenetre IHM
@@ -32,7 +34,10 @@ public class LectureCoordonnees {
         
         Fichier fic = new Fichier();
 
-        liste = lectureFichier(fic, "data/eval5.txt");
+        liste = lectureFichier(fic, "data/eval1.txt");
+       
+        typeCoordonnee = fic.getEdgeWeightType();
+   
 
         //liste = genererLieuxAleatoires();
         //affichage des points 
@@ -46,9 +51,8 @@ public class LectureCoordonnees {
 
         GestionnaireDistances.MettreAJourDistance();
         Algorithmes.ExecuterAlgorithme(1);
-
+//        Algorithmes.threeOpt();
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.GetListeParcours();
-
         System.out.println(GestionnaireDistances.CalculDistanceTotale(parcours));
         MaFenetre mf = new MaFenetre(liste, parcours);
         /* Affiche la matrice d'adjacence
@@ -69,6 +73,22 @@ public class LectureCoordonnees {
             System.out.println(point);
         }
          */
+      
+           ArrayList<ArrayList<Double>> matrice = GestionnaireDistances.matriceAdjacence;
+        
+        // 4) Afficher la matrice dans la console : chaque ligne sur une ligne Java
+        System.out.println("Matrice d’adjacence (" + matrice.size() + "×" + matrice.size() + ") :");
+        for (int i = 0; i < matrice.size(); i++) {
+            ArrayList<Double> ligne = matrice.get(i);
+            for (int j = 0; j < ligne.size(); j++) {
+                // Affiche la distance arrondie (facultatif) ou brute
+                System.out.print(ligne.get(j));
+                if (j < ligne.size() - 1) {
+                    System.out.print("  "); // deux espaces comme séparateur
+                }
+            }
+            System.out.println();
+        }
     }
 
     public static ArrayList<PointCoordonnee> GetListe() {
@@ -77,6 +97,9 @@ public class LectureCoordonnees {
     
     public static void setListe(ArrayList<PointCoordonnee> listCoord) {
         liste = listCoord;
+    }
+      public static void setType(String typeCoord) {
+        typeCoordonnee = typeCoord;
     }
 
     /**
@@ -170,6 +193,11 @@ public class LectureCoordonnees {
         
         return pointsAleatoires;
     }
+    
+     public static String getTypeCoordonnee() {
+        return typeCoordonnee;
+    }
+
     
     
     /**
