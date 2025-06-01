@@ -51,7 +51,7 @@ public class LectureCoordonnees {
 
         GestionnaireDistances.MettreAJourDistance();
         Algorithmes.ExecuterAlgorithme(1);
-        Algorithmes.twoOpt();
+       // Algorithmes.twoOpt();
         Algorithmes.threeOpt();
         System.out.println("TTT: "+GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()));
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.GetListeParcours();

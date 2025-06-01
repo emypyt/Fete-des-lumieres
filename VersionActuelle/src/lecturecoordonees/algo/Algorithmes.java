@@ -458,8 +458,6 @@ public class Algorithmes {
             if (meilleurI >= 0) {
                 //  System.out.println(iterations);
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
-
-                System.out.println("Apres:" + GestionnaireDistances.CalculDistanceTotale(circuit));
                 amelioration = true;
             }
 
@@ -470,11 +468,19 @@ public class Algorithmes {
     }
 
     /**
-     * Applique in-place le move 3-opt spécifié par (i,j,k) et le numéro de cas
-     * 1..6.
-     */
+    * Applique une opération Three-Opt sur le circuit courant, en découpant le circuit
+    * en trois sous-listes puis en les reconnectant (avec possibilité d’inversion) selon
+    * le cas spécifié.
+    *
+    * @param circuit  Liste des PointCoordonnee qui décrivent l’ordre actuel du circuit.
+    *                 La position 0 (premier élément) est considérée comme « début » 
+    *                 contient le sommet de départ.
+    * @param i        Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
+    * @param j        Indice du deuxième point de coupure (i < j < circuit.size()-2).
+    * @param k        Indice du troisième point de coupure (j < k < circuit.size()-1).
+    * @param numCas   Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront inversées :
+    */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
-        System.out.println("Avant:" + GestionnaireDistances.CalculDistanceTotale(circuit));
 
         // Bornes des sous-listes (avec l'index du debut inclus et l'index de fin exclus)
         int b1 = i + 1, e1 = j + 1;  //i, j, k représente l'indice de la coupure
@@ -528,39 +534,33 @@ public class Algorithmes {
                 // ne rien faire si casNum invalide
                 break;
         }
-        int y = 0;
-        int indice = 0;
+        // On a déjà extrait partieB, partieC, partieD, et vidé 'circuit'
+        // On ajoute d’abord le sommet fixe « debut » :
         circuit.add(debut);
-        while(!(partieD.get(y).equals(debut)) ) {
-            y++;
-        }
-        y++;
-        
-         while(y < partieD.size()){
-            circuit.add(partieD.get(y));
-            y++;
-        }
-        
-        
-        while(indice < partieB.size()){
-            circuit.add(partieB.get(indice));
-            indice ++;
-        }
-        indice = 0;
-        
-        while(indice < partieC.size()){
-            circuit.add(partieC.get(indice));
-            indice++;
-            
-        }
-        y = 0;
-         while(!(partieD.get(y).equals(debut)) ) {
-            circuit.add(partieD.get(y));
-            y++;
-        }
-         circuit.add(partieD.get(y));
 
-    }
+        // On cherche la position de « debut » dans partieD :
+        int debutIndex = partieD.indexOf(debut);
+
+        // On ajoute tous les points de D situés après « debut » dans partieD
+        for (int idx = debutIndex + 1; idx < partieD.size(); idx++) {
+            circuit.add(partieD.get(idx));
+        }
+
+        // On colle ensuite toute la sous-liste B (dans l’ordre éventuel inversé)
+        for (PointCoordonnee p : partieB) {
+            circuit.add(p);
+        }
+
+        // Puis on colle toute la sous-liste C
+        for (PointCoordonnee p : partieC) {
+            circuit.add(p);
+        }
+
+        // Enfin, on boucle sur D depuis le début jusqu’à « debut » (inclus) pour refermer le circuit
+        for (int idx = 0; idx <= debutIndex; idx++) {
+            circuit.add(partieD.get(idx));
+        }
+            }
 
     /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
