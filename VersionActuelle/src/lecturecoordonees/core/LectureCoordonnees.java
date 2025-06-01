@@ -34,8 +34,8 @@ public class LectureCoordonnees {
         
         Fichier fic = new Fichier();
 
-        liste = lectureFichier(fic, "data/eval1.txt");
-       
+        liste = lectureFichier(fic, "test2.txt");
+      
         typeCoordonnee = fic.getEdgeWeightType();
    
 
@@ -51,7 +51,9 @@ public class LectureCoordonnees {
 
         GestionnaireDistances.MettreAJourDistance();
         Algorithmes.ExecuterAlgorithme(1);
-//        Algorithmes.threeOpt();
+        Algorithmes.twoOpt();
+        Algorithmes.threeOpt();
+        System.out.println("TTT: "+GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()));
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.GetListeParcours();
         System.out.println(GestionnaireDistances.CalculDistanceTotale(parcours));
         MaFenetre mf = new MaFenetre(liste, parcours);

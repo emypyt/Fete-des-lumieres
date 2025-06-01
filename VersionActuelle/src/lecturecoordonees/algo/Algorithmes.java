@@ -403,7 +403,7 @@ public class Algorithmes {
                     PointCoordonnee C = circuit.get(j);
                     PointCoordonnee D = circuit.get(j + 1);
 
-                    for (int k = j + 2; k < n - 1; k++) {
+                    for (int k = j + 2; k < n-1 ; k++) {
                         PointCoordonnee E = circuit.get(k);
                         PointCoordonnee F = circuit.get((k + 1));
 
@@ -441,7 +441,7 @@ public class Algorithmes {
                         // Recherche du meilleur Δ (coût - ancien)
                         for (int casNum = 1; casNum <= 6; casNum++) {
                             double delta = couts[casNum - 1] - ancien;
-                            if (delta < meilleurDelta) {
+                            if ((delta < meilleurDelta) && (delta < 0)) {
                                 meilleurDelta = delta;
                                 meilleurI = i;
                                 meilleurJ = j;
@@ -459,7 +459,7 @@ public class Algorithmes {
                 //  System.out.println(iterations);
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
 
-                System.out.println("ApresApres:" + GestionnaireDistances.CalculDistanceTotale(circuit));
+                System.out.println("Apres:" + GestionnaireDistances.CalculDistanceTotale(circuit));
                 amelioration = true;
             }
 
@@ -480,117 +480,85 @@ public class Algorithmes {
         int b1 = i + 1, e1 = j + 1;  //i, j, k représente l'indice de la coupure
         int b2 = j + 1, e2 = k + 1;
         int b3 = k + 1, e3 = i+1;
-        int deb = b3;
-        int iDebutTab = 1;
-        int ii = 1;
-           List<PointCoordonnee> sousListeVue = circuit.subList(deb, circuit.size());
-                ArrayList<PointCoordonnee> temp = new ArrayList<>(sousListeVue);
+        
+        PointCoordonnee debut = circuit.get(0);
+        
+        ArrayList<PointCoordonnee> partieB = new ArrayList<>(circuit.subList(b1, e1));
+        ArrayList<PointCoordonnee> partieC = new ArrayList<>(circuit.subList(b2, e2));
+         ArrayList<PointCoordonnee> partieD = new ArrayList<>(circuit.subList(b3, circuit.size()));
+         partieD.addAll(circuit.subList(1, b1));
+         circuit.clear();
+
+   
+        
         switch (numCas) {
             case 1:
                 // inverser B
-                Collections.reverse(circuit.subList(b1, e1));
+                Collections.reverse(partieB);
                 break;
             case 2:
                 // inverser C
-                Collections.reverse(circuit.subList(b2, e2));
+                Collections.reverse(partieC);
                 break;
             case 3:
                 // inverser D
                
-                sousListeVue.clear();
-                sousListeVue = circuit.subList(iDebutTab, e3);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();   
-               
-                sousListeVue.clear();
-                sousListeVue = circuit.subList(1, b1);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();
-                
-                Collections.reverse(temp);
-                for(PointCoordonnee p : temp){
-                    if(!(p != circuit.get(circuit.size()-1))){
-                        circuit.add(p);
-                    }
-                    else{
-                        
-                        circuit.add(1, p);
-                        i++;
-                    }
-                }
+               Collections.reverse(partieD);
                 
            
 
                 break;
             case 4:
                 // inverser B et C
-                Collections.reverse(circuit.subList(b1, e1));
-                Collections.reverse(circuit.subList(b2, e2));
+                Collections.reverse(partieB);
+                Collections.reverse(partieC);
                 break;
             case 5:
                 // inverser B et D
-                Collections.reverse(circuit.subList(b1, e1));
+                 Collections.reverse(partieB);
+                Collections.reverse(partieD);
                 
-                
-               
-               
-             
-                sousListeVue.clear();
-                sousListeVue = circuit.subList(iDebutTab, e3);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();   
-               
-                sousListeVue.clear();
-                sousListeVue = circuit.subList(1, b1);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();
-                
-                Collections.reverse(temp);
-                
-                for(PointCoordonnee p : temp){
-                    if(!(p != circuit.get(circuit.size()-1))){
-                        circuit.add(p);
-                    }
-                    else{
-                        
-                        circuit.add(1, p);
-                        i++;
-                    }
-                }
                 break;
             case 6:
                 // inverser C et D
-                Collections.reverse(circuit.subList(b2, e2));
-
-                   sousListeVue.clear();
-                sousListeVue = circuit.subList(iDebutTab, e3);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();   
-               
-                sousListeVue.clear();
-                sousListeVue = circuit.subList(1, b1);
-                temp.addAll(sousListeVue);
-                sousListeVue.clear();
-                
-                Collections.reverse(temp);
-                
-                for(PointCoordonnee p : temp){
-                    if(!(p != circuit.get(circuit.size()-1))){
-                        circuit.add(p);
-                    }
-                    else{
-                        
-                        circuit.add(1, p);
-                        i++;
-                    }
-                }
+                Collections.reverse(partieC);
+                Collections.reverse(partieD);
                 break;
             default:
                 // ne rien faire si casNum invalide
                 break;
         }
-
-        System.out.println("Après:" + GestionnaireDistances.CalculDistanceTotale(circuit));
+        int y = 0;
+        int indice = 0;
+        circuit.add(debut);
+        while(!(partieD.get(y).equals(debut)) ) {
+            y++;
+        }
+        y++;
+        
+         while(y < partieD.size()){
+            circuit.add(partieD.get(y));
+            y++;
+        }
+        
+        
+        while(indice < partieB.size()){
+            circuit.add(partieB.get(indice));
+            indice ++;
+        }
+        indice = 0;
+        
+        while(indice < partieC.size()){
+            circuit.add(partieC.get(indice));
+            indice++;
+            
+        }
+        y = 0;
+         while(!(partieD.get(y).equals(debut)) ) {
+            circuit.add(partieD.get(y));
+            y++;
+        }
+         circuit.add(partieD.get(y));
 
     }
 
