@@ -150,7 +150,7 @@ public class GestionnaireDistances {
     // On construit la nouvelle ligne pour pNew
     ArrayList<Double> ligneNew = new ArrayList<>();
     for (PointCoordonnee pAncien : liste) {
-        double d = calculDistance(pNew, pAncien, "EUC_2D");
+        double d = calculDistance(pNew, pAncien, LectureCoordonnees.getTypeCoordonnee());
         ligneNew.add(d);
     }
     // On ajoute la ligne du nouveau point
@@ -159,7 +159,7 @@ public class GestionnaireDistances {
     // Pour chaque ligne existante 0..(n-1), on ajoute la distance vers pNew
     for (int i = 0; i < nouveauIdx; i++) {
         PointCoordonnee pAnc = liste.get(i);
-        double d = calculDistance(pAnc, pNew, "EUC_2D");
+        double d = calculDistance(pAnc, pNew, LectureCoordonnees.getTypeCoordonnee());
         matriceAdjacence.get(i).add(d);
     }
     
