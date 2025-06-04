@@ -242,15 +242,15 @@ public class Algorithmes {
      *
      * @param aretes liste d'aretes
      * @param actuel point dont on cherche l'arete qui le contient
-     * @return
+     * @return arete, la première arête qui contient actuel. null si aucune arête ne contient actuel
      */
     private static Arete trouverProchaineArete(ArrayList<Arete> aretes, PointCoordonnee actuel) {
         for (Arete arete : aretes) {
             if (arete.GetP1().equals(actuel) || arete.GetP2().equals(actuel)) {
-                return arete; // Retourne la première arête qui contient actuel
+                return arete;
             }
         }
-        return null; // Si aucune arête ne contient actuel
+        return null; 
     }
 
     /**
@@ -510,9 +510,6 @@ public class Algorithmes {
                 // inverser D
                
                Collections.reverse(partieD);
-                
-           
-
                 break;
             case 4:
                 // inverser B et C

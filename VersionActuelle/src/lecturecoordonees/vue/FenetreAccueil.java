@@ -38,8 +38,11 @@ import javax.swing.border.EmptyBorder;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 /**
- *
- * @author p2400407
+ * Cette classe implémente l'interface de la page d'accueil de l'IHM
+ * 
+ * @author Leia
+ * @author Emy
+ * @author Jordan
  */
 public class FenetreAccueil extends JFrame {
 
@@ -83,6 +86,9 @@ public class FenetreAccueil extends JFrame {
         this.setVisible(true);
     }
 
+    /**
+     * Initialise les composants du menu
+     */
     private void initMenu() {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
@@ -130,6 +136,9 @@ public class FenetreAccueil extends JFrame {
         barreMenu.add(logoMetropole);
     }
 
+    /**
+     * Initialise les composants de la page
+     */
     private void initComposants() {
 
         //image de fond
@@ -162,13 +171,13 @@ public class FenetreAccueil extends JFrame {
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         btnPanel.setOpaque(false);
         btnPanel.add(parcours);
-        gbc.gridx = 1;
+        gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridheight = 1;
         gbc.weighty = 0;
         gbc.weightx = 1.0;
         gbc.fill = GridBagConstraints.NONE;
-        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.anchor = GridBagConstraints.PAGE_END;
         topPanel.add(btnPanel, gbc);
 
         JPanel mainPanel = new JPanel(new BorderLayout());
@@ -228,8 +237,14 @@ public class FenetreAccueil extends JFrame {
         this.setContentPane(scrollPane);
     }
 
+    /**
+     * Initialise les écouteurs
+     */
     private void initEcouteur() {
         parcours.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreCarte() quand le bouton parcours est cliqué
+             */
             public void actionPerformed(ActionEvent e) {
                 new FenetreCarte();
                 FenetreAccueil.this.dispose();
@@ -237,6 +252,9 @@ public class FenetreAccueil extends JFrame {
         });
 
         itemLieux.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreLieux() quand le bouton "voir les lieux" est cliqué
+             */
             public void actionPerformed(ActionEvent e) {
                 new FenetreLieux();
                 FenetreAccueil.this.dispose();
@@ -244,6 +262,9 @@ public class FenetreAccueil extends JFrame {
         });
 
         itemParcours.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreCarte() quand le bouton "créer un parcours" du menu est cliqué
+             */
             public void actionPerformed(ActionEvent e) {
                 new FenetreCarte();
                 FenetreAccueil.this.dispose();

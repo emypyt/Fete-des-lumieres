@@ -1,6 +1,5 @@
 package lecturecoordonees.vue;
 
-
 import lecturecoordonees.model.CartePanel;
 import lecturecoordonees.vue.FenetreAccueil;
 import lecturecoordonees.model.RoundedButton;
@@ -34,8 +33,11 @@ import javax.swing.SwingUtilities;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 /**
+ * Cette classe implémente l'interface de la page contenant la carte
  *
- * @author p2400407
+ * @author Leia
+ * @author Emy
+ * @author Jordan
  */
 public class FenetreCarte extends JFrame {
 
@@ -47,13 +49,10 @@ public class FenetreCarte extends JFrame {
     private JMenu professionnels = new JMenu("Professionnels");
     private JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private JMenuItem itemLieux = new JMenuItem("Voir les lieux");
-
     private JPanel sidebar;
     private JTextField adDepart;
     private JButton calculer, pointsAleatoires;
-
     private JPanel mainContent;
-
     private Dimension sizeScreen;
 
     public FenetreCarte() {
@@ -68,10 +67,13 @@ public class FenetreCarte extends JFrame {
         this.setVisible(true);
     }
 
+    /**
+     * Initialise les composants du menu
+     */
     private void initMenu() {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
-        
+
         JMenu[] menus = {carte, travaux, professionnels, feteDesLumieres};
         for (JMenu menu : menus) {
             menu.setForeground(Color.WHITE);
@@ -95,6 +97,9 @@ public class FenetreCarte extends JFrame {
         barreMenu.add(professionnels);
     }
 
+    /**
+     * Initialise les composants de la page
+     */
     private void initComposants() {
         JPanel mainPanel = new JPanel(new BorderLayout());
 
@@ -113,7 +118,7 @@ public class FenetreCarte extends JFrame {
 
         calculer = new RoundedButton("Partir maintenant", 25, "D44239");
         calculer.setAlignmentX(Component.CENTER_ALIGNMENT);
-        
+
         pointsAleatoires = new RoundedButton("générer des points aléatoires", 25, "D44239");
         pointsAleatoires.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -123,10 +128,9 @@ public class FenetreCarte extends JFrame {
         sidebar.add(calculer);
         sidebar.add(Box.createRigidArea(new Dimension(0, 550)));
         sidebar.add(pointsAleatoires);
-        
-        
+
         initEcouteur();
-        
+
         mainContent = new CartePanel();
 
         mainPanel.add(mainContent, BorderLayout.WEST);
@@ -135,15 +139,25 @@ public class FenetreCarte extends JFrame {
         this.setContentPane(mainPanel);
     }
 
+    /**
+     * Initialise les écouteurs
+     */
     private void initEcouteur() {
         adDepart.addFocusListener(new FocusAdapter() {
             @Override
+            /**
+             * Réinitialise la zone de texte lorsqu'il reçoit le focus
+             */
             public void focusGained(FocusEvent e) {
                 if (adDepart.getText().equals("Lieu de départ")) {
                     adDepart.setText("");
                 }
             }
-
+            
+            /**
+             * Rétablit le texte par défaut si le champ est vide lorsqu'il perd 
+             * le focus
+             */
             public void focusLoosed(FocusEvent e) {
                 if (adDepart.getText().equals("")) {
                     adDepart.setText("Lieu de départ");
@@ -152,6 +166,10 @@ public class FenetreCarte extends JFrame {
         });
 
         itemLieux.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreLieux() quand le bouton "Voir les lieux" du menu
+             * est cliqué
+             */
             public void actionPerformed(ActionEvent e) {
                 new FenetreLieux();
                 FenetreCarte.this.dispose();
@@ -159,9 +177,22 @@ public class FenetreCarte extends JFrame {
         });
 
         logoMenu.addActionListener(new ActionListener() {
+            /**
+             * Retourne à la FenetreAccueil() lorsque le logo est cliqué
+             */
             public void actionPerformed(ActionEvent e) {
                 new FenetreAccueil();
                 FenetreCarte.this.dispose();
+            }
+        });
+        pointsAleatoires.addActionListener(new ActionListener() {
+            @Override
+            /**
+             * Ouvre la fenêtre de génération de points aléatoires lorsque le 
+             * bouton est cliqué
+             */
+            public void actionPerformed(ActionEvent e) {
+                FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreCarte.this);
             }
         });
     }

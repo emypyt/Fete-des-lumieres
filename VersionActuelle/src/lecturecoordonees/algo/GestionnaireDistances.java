@@ -13,6 +13,8 @@ import lecturecoordonees.model.PointCoordonnee;
  * en calculant ces distances et en générant une matrice d'adjacence.
  *
  * @author Jordan
+ * @author Emy
+ * @author Leia
  */
 public class GestionnaireDistances {
 
@@ -141,7 +143,10 @@ public class GestionnaireDistances {
     }
     
     
-    
+    /**
+     * 
+     * @param pNew 
+     */
     public static void ajouterPointEtMettreAJour(PointCoordonnee pNew) {
     ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
     liste.add(pNew);

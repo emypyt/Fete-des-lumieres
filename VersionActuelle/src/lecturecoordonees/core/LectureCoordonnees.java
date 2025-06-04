@@ -18,7 +18,9 @@ import lecturecoordonees.vue.MaFenetre;
  * Cette classe permet de lire les coordonnées des points contenus dans un
  * fichier et de générer des points aléatoires.
  *
- * @author Jordan, Emy, Leia
+ * @author Jordan
+ * @author Emy
+ * @author Leia
  */
 public class LectureCoordonnees {
 

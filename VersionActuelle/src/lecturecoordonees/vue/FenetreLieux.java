@@ -10,9 +10,13 @@ import javax.swing.JFrame;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+
 /**
+ * Cette classe implémente l'interface de la page contenant la liste des lieux
  *
- * @author leiaquilichini
+ * @author Leia
+ * @author Emy
+ * @author Jordan
  */
 import javax.swing.*;
 import java.awt.*;
@@ -132,6 +136,9 @@ public class FenetreLieux extends JFrame {
         setVisible(true);
     }
 
+    /**
+     * Initialise les composants du menu
+     */
     private void initMenu() {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
@@ -159,6 +166,11 @@ public class FenetreLieux extends JFrame {
         barreMenu.add(professionnels);
     }
 
+    /**
+     * Crée un panneau contenant un lieu
+     * @param lieu
+     * @return card, le panneau terminé
+     */
     private JPanel createCard(LieuFete lieu) {
         JPanel card = new JPanel();
         card.setLayout(new BorderLayout());
@@ -201,6 +213,9 @@ public class FenetreLieux extends JFrame {
         return card;
     }
 
+    /**
+     * Initialise les écouteurs
+     */
     private void initEcouteurs() {
         parcours.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -223,12 +238,13 @@ public class FenetreLieux extends JFrame {
         });
 
     }
-
+     /**
+      * Cette classe représente un lieu où un évènement a lieu
+      */
     private static class LieuFete {
         String nom;
         String description;
         java.net.URL imageUrl;
-
         public LieuFete(String nom, String description, java.net.URL imageUrl) {
             this.nom = nom;
             this.description = description;
@@ -236,6 +252,12 @@ public class FenetreLieux extends JFrame {
         }
     }
 
+    /**
+     * Met une image de fond avec un effet de scroll
+     * @param contenu, ce qui sera sur l'image de fond soit le contenu de la 
+     * page
+     * @return wrapper, un panneau contenant l'image de fond et le contenu 
+     */
     private JPanel creerFondAvecScroll(JComponent contenu) {
         Image image = new ImageIcon(getClass().getResource("/imagesFond/fondLieux.jpeg")).getImage();
         JLabel background = new JLabel(new ImageIcon(image.getScaledInstance(sizeScreen.width, sizeScreen.height, Image.SCALE_SMOOTH)));

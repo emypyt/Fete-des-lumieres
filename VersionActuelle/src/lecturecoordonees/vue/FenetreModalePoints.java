@@ -23,8 +23,12 @@ import lecturecoordonees.model.PointCoordonnee;
 import lecturecoordonees.model.RoundedButton;
 
 /**
+ * Cette classe implémente l'interface d'une fenêtre modale pour la génération 
+ * de points aléatoires
  *
+ * @author Leia
  * @author Emy
+ * @author Jordan
  */
 public class FenetreModalePoints extends JDialog {
 
@@ -45,6 +49,9 @@ public class FenetreModalePoints extends JDialog {
         this.setVisible(true);
     }
 
+    /**
+     * Initialise les composants de la page
+     */
     private void initComposants() {
         lPointsAleatoires = new JLabel("Choisissez un nombre de points à générer : ");
         tfNbPoints = new JTextField(3);
@@ -93,6 +100,9 @@ public class FenetreModalePoints extends JDialog {
 
     }
 
+    /**
+     * Initialise les écouteurs
+     */
     private void initEcouteurs() {
         bSoumettre.addActionListener(new ActionListener() {
             @Override
