@@ -586,6 +586,7 @@ public class Algorithmes {
     /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
      * optimal
+     * @param parcours, liste de points représentant un parcour déjà généré
      */
     public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
         ArrayList<PointCoordonnee> listeOptimale = parcours;

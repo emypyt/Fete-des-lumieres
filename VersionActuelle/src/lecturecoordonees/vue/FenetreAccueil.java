@@ -18,6 +18,7 @@ import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.BorderFactory;
 import static javax.swing.BorderFactory.createEmptyBorder;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -30,6 +31,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.UIManager;
 
@@ -102,7 +104,7 @@ public class FenetreAccueil extends JFrame {
      * Initialise les composants du menu
      */
     private void initMenu() {
-        
+
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
 
@@ -169,7 +171,7 @@ public class FenetreAccueil extends JFrame {
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
         itemParcours.setFont(policeMenu);
-        
+
     }
 
     /**
@@ -228,10 +230,16 @@ public class FenetreAccueil extends JFrame {
         gc.anchor = GridBagConstraints.CENTER;
         gc.insets = new Insets(10, 0, 10, 0);
 
+        //int largeurContenu = Math.min(sizeScreen.width - 300, 800);
         int largeurContenu = sizeScreen.width - 300;
 
         RoundedLabel info = new RoundedLabel("<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>", 50, Color.decode("#FFBEBB"));
         info.setBackground(Color.decode("#FFBEBB"));
+        /*
+        //aligne à gauche
+        info.setHorizontalAlignment(SwingConstants.LEFT);
+        info.setVerticalAlignment(SwingConstants.CENTER);
+        */
         info.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 0;
         informationsPanel.add(info, gc);
@@ -241,12 +249,12 @@ public class FenetreAccueil extends JFrame {
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
-        RoundedLabel info2 = new RoundedLabel("<html><strong>Mes alertes</strong><br>Des alertes SMS / mail gratuites et personnalisées pour rester informé en direct en cas de perturbation majeure du trafic.<br><u>Se connecter à Mes Alertes</u></html>", 50, Color.WHITE);
+        RoundedLabel info2 = new RoundedLabel("<html><strong>Mes alertes</strong><br>Des alertes pour rester informé en direct en cas de perturbation du trafic.<br><u>Se connecter à Mes Alertes</u></html>", 50, Color.WHITE);
         info2.setPreferredSize(new Dimension(largeurContenu, 100));
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
-        RoundedLabel info3 = new RoundedLabel("<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour tous vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>", 50, Color.WHITE);
+        RoundedLabel info3 = new RoundedLabel("<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>", 50, Color.WHITE);
         info3.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 3;
         informationsPanel.add(info3, gc);
