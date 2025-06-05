@@ -14,13 +14,20 @@ import lecturecoordonees.model.PointCoordonnee;
  */
 public class SolutionGlobale {
 
-    private static ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+      private static ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursAleatoire = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursGlouton = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursInsertion = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursChristofides = new ArrayList<>();
 
-    public static ArrayList<PointCoordonnee> GetListeParcours() {
+    public static ArrayList<PointCoordonnee> getMeilleurParcours() {
         return meilleurParcours;
     }
 
-    public static void setListeParcours(ArrayList<PointCoordonnee> parcours) {
-        meilleurParcours = parcours;
+    public static void setMeilleurParcours(ArrayList<PointCoordonnee> meilleurParcours) {
+        SolutionGlobale.meilleurParcours = meilleurParcours;
     }
+
+    
+
 }

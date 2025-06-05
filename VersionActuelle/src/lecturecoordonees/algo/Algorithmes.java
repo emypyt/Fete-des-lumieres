@@ -51,10 +51,10 @@ public class Algorithmes {
                 break;
         }
 
-        if (SolutionGlobale.GetListeParcours().isEmpty()) {
-            SolutionGlobale.setListeParcours(parcours);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
-            SolutionGlobale.setListeParcours(parcours); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
+        if (SolutionGlobale.getMeilleurParcours().isEmpty()) {
+            SolutionGlobale.setMeilleurParcours(parcours);
+        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getMeilleurParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
+            SolutionGlobale.setMeilleurParcours(parcours); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
         }
     }
 
@@ -161,6 +161,29 @@ public class Algorithmes {
 
         return meilleurCircuit;
     }
+    
+    public static ArrayList<PointCoordonnee> optimisationAlternee(ArrayList<PointCoordonnee> parcours){
+
+       
+        
+        boolean amelioration = true;
+        double ancienCout = Double.POSITIVE_INFINITY;
+        double nouveauCout = Double.POSITIVE_INFINITY;
+        while(amelioration == true){
+            ancienCout = GestionnaireDistances.CalculDistanceTotale(parcours);
+            Algorithmes.twoOpt(parcours);
+            Algorithmes.threeOpt(parcours);
+            nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
+            if(ancienCout == nouveauCout){
+                amelioration = false;
+            }
+        
+         }
+        
+      
+        return parcours;
+    }
+
 
     public static ArrayList<PointCoordonnee> ChristofidesSimplifie() {
         ArrayList<Arete> arbreCouvrantMin = new ArrayList<>();
@@ -381,9 +404,9 @@ public class Algorithmes {
      * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
      */
-    public static void threeOpt() {
+    public static void threeOpt(ArrayList<PointCoordonnee> parcours) {
         // Récupère la liste de points (le circuit) et sa taille
-        ArrayList<PointCoordonnee> circuit = SolutionGlobale.GetListeParcours();
+        ArrayList<PointCoordonnee> circuit = parcours;
         int n = circuit.size();
         boolean amelioration;
         int iterations = 0;
@@ -464,8 +487,9 @@ public class Algorithmes {
         } while (amelioration);
 
         // Met à jour le composant avec le circuit optimisé
-        SolutionGlobale.setListeParcours(circuit);
+        SolutionGlobale.setMeilleurParcours(circuit);
     }
+
 
     /**
     * Applique une opération Three-Opt sur le circuit courant, en découpant le circuit
@@ -563,8 +587,8 @@ public class Algorithmes {
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
      * optimal
      */
-    public static void twoOpt() {
-        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(SolutionGlobale.GetListeParcours());
+    public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
+        ArrayList<PointCoordonnee> listeOptimale = parcours;
         boolean continuerAmeliorations = true;
         while (continuerAmeliorations) { //tant que des améliorations sont encore possibles
             continuerAmeliorations = false;
@@ -593,11 +617,7 @@ public class Algorithmes {
                 i++;
             }
         }
-        if (SolutionGlobale.GetListeParcours().isEmpty()) {
-            SolutionGlobale.setListeParcours(listeOptimale);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > GestionnaireDistances.CalculDistanceTotale(listeOptimale)) {
-            SolutionGlobale.setListeParcours(listeOptimale);
-        }
+        SolutionGlobale.setMeilleurParcours(listeOptimale);
     }
 
     /**
