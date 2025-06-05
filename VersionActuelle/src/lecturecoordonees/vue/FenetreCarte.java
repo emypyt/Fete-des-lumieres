@@ -9,6 +9,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -101,6 +102,16 @@ public class FenetreCarte extends JFrame {
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
         barreMenu.add(logoMetropole);
+        
+        
+        //police
+        Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
+        carte.setFont(policeMenu);
+        travaux.setFont(policeMenu);
+        professionnels.setFont(policeMenu);
+        feteDesLumieres.setFont(policeMenu);
+        itemLieux.setFont(policeMenu);
+        
     }
 
     /**

@@ -18,7 +18,7 @@ public class GradientLabel extends JLabel {
     public GradientLabel(String text) {
         super(text);
         setForeground(Color.WHITE);
-        setFont(new Font("Overpass", Font.PLAIN, 30));
+        setFont(new Font("Century Gothic", Font.BOLD, 40));
         setBorder(createEmptyBorder(20, 20, 20, 20));
         setOpaque(false);
     }

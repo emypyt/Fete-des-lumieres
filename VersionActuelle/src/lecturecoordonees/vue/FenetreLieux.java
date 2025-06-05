@@ -170,6 +170,14 @@ public class FenetreLieux extends JFrame {
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
         barreMenu.add(logoMetropole);
+        
+        //police
+        Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
+        carte.setFont(policeMenu);
+        travaux.setFont(policeMenu);
+        professionnels.setFont(policeMenu);
+        feteDesLumieres.setFont(policeMenu);
+        itemParcours.setFont(policeMenu);
     }
 
     /**

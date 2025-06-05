@@ -1,6 +1,5 @@
 package lecturecoordonees.vue;
 
-
 import lecturecoordonees.model.GradientLabel;
 import lecturecoordonees.model.RoundedButton;
 import lecturecoordonees.model.RoundedLabel;
@@ -32,6 +31,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+import javax.swing.UIManager;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -39,7 +39,7 @@ import javax.swing.border.EmptyBorder;
  */
 /**
  * Cette classe implémente l'interface de la page d'accueil de l'IHM
- * 
+ *
  * @author Leia
  * @author Emy
  * @author Jordan
@@ -78,6 +78,18 @@ public class FenetreAccueil extends JFrame {
         sizeScreen = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
         this.setPreferredSize(sizeScreen);
 
+        // Changer la police par défaut pour toute l'IHM
+        Font fontParDefaut = new Font("Segoe UI", Font.PLAIN, 16);
+        Font fontParDefautBouton = new Font("Segoe UI", Font.BOLD, 16);
+        UIManager.put("Label.font", fontParDefaut);
+        UIManager.put("Button.font", fontParDefautBouton);
+        UIManager.put("Menu.font", fontParDefaut);
+        UIManager.put("MenuItem.font", fontParDefaut);
+        UIManager.put("TextField.font", fontParDefaut);
+        UIManager.put("TextArea.font", fontParDefaut);
+        UIManager.put("CheckBox.font", fontParDefaut);
+        UIManager.put("RadioButton.font", fontParDefaut);
+
         initMenu();
         initComposants();
         initEcouteur();
@@ -90,6 +102,7 @@ public class FenetreAccueil extends JFrame {
      * Initialise les composants du menu
      */
     private void initMenu() {
+        
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
 
@@ -134,6 +147,29 @@ public class FenetreAccueil extends JFrame {
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
         barreMenu.add(logoMetropole);
+
+        //police
+        Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
+        menu1.setFont(policeMenu);
+        marche.setFont(policeMenu);
+        velo.setFont(policeMenu);
+        transports.setFont(policeMenu);
+        voiture.setFont(policeMenu);
+        perturbations.setFont(policeMenu);
+        actualites.setFont(policeMenu);
+        pollution.setFont(policeMenu);
+        stadium.setFont(policeMenu);
+        presquile.setFont(policeMenu);
+        zfe.setFont(policeMenu);
+        agence.setFont(policeMenu);
+        alertes.setFont(policeMenu);
+        carte.setFont(policeMenu);
+        travaux.setFont(policeMenu);
+        professionnels.setFont(policeMenu);
+        feteDesLumieres.setFont(policeMenu);
+        itemLieux.setFont(policeMenu);
+        itemParcours.setFont(policeMenu);
+        
     }
 
     /**
@@ -194,37 +230,37 @@ public class FenetreAccueil extends JFrame {
 
         int largeurContenu = sizeScreen.width - 300;
 
-        RoundedLabel info = new RoundedLabel("<html>24H DE L'INSA : ACCÈS À PRIVILÉGIER<br>Du 23 au 25 mai 2025</html>", 50, Color.decode("#FFBEBB"));
+        RoundedLabel info = new RoundedLabel("<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>", 50, Color.decode("#FFBEBB"));
         info.setBackground(Color.decode("#FFBEBB"));
         info.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 0;
         informationsPanel.add(info, gc);
 
-        RoundedLabel info1 = new RoundedLabel("<html>Participez à l'édition 2025 de Mai à vélo<br>Actualité<br>Du 1 au 31 mai 2025</html>", 50, Color.WHITE);
+        RoundedLabel info1 = new RoundedLabel("<html><strong>Participez à l'édition 2025 de Mai à vélo</strong><br><em>Du 1 au 31 mai 2025</em></html>", 50, Color.WHITE);
         info1.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
-        RoundedLabel info2 = new RoundedLabel("<html>Mes alertes<br>Des alertes SMS / mail gratuites et personnalisées pour rester informé en direct en cas de perturbation majeure du trafic.<br>Se connecter à Mes alertes</html>", 50, Color.WHITE);
+        RoundedLabel info2 = new RoundedLabel("<html><strong>Mes alertes</strong><br>Des alertes SMS / mail gratuites et personnalisées pour rester informé en direct en cas de perturbation majeure du trafic.<br><u>Se connecter à Mes Alertes</u></html>", 50, Color.WHITE);
         info2.setPreferredSize(new Dimension(largeurContenu, 100));
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
-        RoundedLabel info3 = new RoundedLabel("<html>Venez rencontrer nos experts<br>Conseils et solutions personnalisés pour tous vos déplacements au quotidien dans la Métropole de Lyon.<br>Découvrir l'agence</html>", 50, Color.WHITE);
+        RoundedLabel info3 = new RoundedLabel("<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour tous vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>", 50, Color.WHITE);
         info3.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 3;
         informationsPanel.add(info3, gc);
 
         mainPanel.add(informationsPanel, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new BorderLayout(0,20));
-        bottomPanel.setBorder(new EmptyBorder(20,20,20,20));
+        JPanel bottomPanel = new JPanel(new BorderLayout(0, 20));
+        bottomPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         bottomPanel.setBackground(Color.black);
-        
+
         JLabel auteurs = new JLabel("<html>Réalisé dans le cadre de la SAE 201-202-205 par :<br>Emy PAYET<br>Leia QUILICHINI<br>Jordan AMOUYAL</html>");
         auteurs.setForeground(Color.WHITE);
         bottomPanel.add(auteurs, BorderLayout.CENTER);
-        
+
         JLabel site = new JLabel("<html>inspiré du site : https://mobilites.grandlyon.com</html>");
         site.setForeground(Color.WHITE);
         bottomPanel.add(site, BorderLayout.NORTH);
@@ -253,7 +289,8 @@ public class FenetreAccueil extends JFrame {
 
         itemLieux.addActionListener(new ActionListener() {
             /**
-             * Ouvre la FenetreLieux() quand le bouton "voir les lieux" est cliqué
+             * Ouvre la FenetreLieux() quand le bouton "voir les lieux" est
+             * cliqué
              */
             public void actionPerformed(ActionEvent e) {
                 new FenetreLieux();
@@ -263,7 +300,8 @@ public class FenetreAccueil extends JFrame {
 
         itemParcours.addActionListener(new ActionListener() {
             /**
-             * Ouvre la FenetreCarte() quand le bouton "créer un parcours" du menu est cliqué
+             * Ouvre la FenetreCarte() quand le bouton "créer un parcours" du
+             * menu est cliqué
              */
             public void actionPerformed(ActionEvent e) {
                 new FenetreCarte();
