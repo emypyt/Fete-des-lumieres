@@ -164,6 +164,12 @@ public class FenetreLieux extends JFrame {
         barreMenu.add(carte);
         barreMenu.add(travaux);
         barreMenu.add(professionnels);
+        
+        JMenu logoMetropole = new JMenu();
+        Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
+        Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoMetropole.setIcon(new ImageIcon(scaledImg2));
+        barreMenu.add(logoMetropole);
     }
 
     /**
