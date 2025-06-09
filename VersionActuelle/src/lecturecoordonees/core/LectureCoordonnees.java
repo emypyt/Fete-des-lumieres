@@ -27,19 +27,16 @@ public class LectureCoordonnees {
     private static ArrayList<PointCoordonnee> liste;
     private static String typeCoordonnee;
 
-   
     public static void main(String[] args) {
-        
+
         //fenetre IHM
         FenetreAccueil fen1 = new FenetreAccueil();
-        
-        
+
         Fichier fic = new Fichier();
 
         liste = lectureFichier(fic, "test2.txt");
-      
+
         typeCoordonnee = fic.getEdgeWeightType();
-   
 
         //liste = genererLieuxAleatoires();
         //affichage des points 
@@ -52,57 +49,36 @@ public class LectureCoordonnees {
          */
 
         GestionnaireDistances.MettreAJourDistance();
-        Algorithmes.ExecuterAlgorithme(1);
-       // Algorithmes.twoOpt();
-      //  Algorithmes.threeOpt();
-        System.out.println("TTT: "+GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getMeilleurParcours()));
+        Algorithmes.ExecuterAlgorithme("Insertion");
+        SolutionGlobale.setMeilleurParcours(Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale());
+        // Algorithmes.iteratedLocalSearch(SolutionGlobale.getMeilleurParcours(), 59);
+        // Algorithmes.twoOpt(SolutionGlobale.getMeilleurParcours());
+        //  Algorithmes.threeOpt();
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.getMeilleurParcours();
         System.out.println(GestionnaireDistances.CalculDistanceTotale(parcours));
         MaFenetre mf = new MaFenetre(liste, parcours);
-        /* Affiche la matrice d'adjacence
-       for(int i=0; i<liste.size(); i++){
-           System.out.println("P"+(i+1)+":");
-           for(Double p : Distances.matriceAdjacence.get(i)){
-               System.out.print(p);
-               System.out.print("/");
-           }
-           System.out.println("");
-       }
-         */
 
- /*
+
+        /*
         //génère et affiche une liste de points aléatoires
         ArrayList<PointCoordonnee> pointsAleatoires = genererLieuxAleatoires();
         for (PointCoordonnee point : pointsAleatoires) {
             System.out.println(point);
         }
          */
-      
-           ArrayList<ArrayList<Double>> matrice = GestionnaireDistances.matriceAdjacence;
-        
-        // 4) Afficher la matrice dans la console : chaque ligne sur une ligne Java
-        System.out.println("Matrice d’adjacence (" + matrice.size() + "×" + matrice.size() + ") :");
-        for (int i = 0; i < matrice.size(); i++) {
-            ArrayList<Double> ligne = matrice.get(i);
-            for (int j = 0; j < ligne.size(); j++) {
-                // Affiche la distance arrondie (facultatif) ou brute
-                System.out.print(ligne.get(j));
-                if (j < ligne.size() - 1) {
-                    System.out.print("  "); // deux espaces comme séparateur
-                }
-            }
-            System.out.println();
-        }
+        ArrayList<ArrayList<Double>> matrice = GestionnaireDistances.matriceAdjacence;
+
     }
 
     public static ArrayList<PointCoordonnee> GetListe() {
         return liste;
     }
-    
+
     public static void setListe(ArrayList<PointCoordonnee> listCoord) {
         liste = listCoord;
     }
-      public static void setType(String typeCoord) {
+
+    public static void setType(String typeCoord) {
         typeCoordonnee = typeCoord;
     }
 
@@ -174,62 +150,33 @@ public class LectureCoordonnees {
 
         return listePoints;
     }
-    
-    /**
-     * Génère des lieux aléatoires
-     * @param nbPoints nombre de points à générer
-     * @return pointsAleatoires, une liste de points
-     */
-    public static ArrayList<PointCoordonnee> genererLieuxAleatoires(int nbPoints){
-        
-        //intervalle
-        int min = 0, max = 1000;
-        int range = max - min + 1;
-        
-        ArrayList<PointCoordonnee> pointsAleatoires = new ArrayList<>();
-        for(int i = 1; i <= nbPoints; i++){
-            PointCoordonnee point = new PointCoordonnee();
-            point.setIndice(i);
-            point.setLatitude(Math.round((Math.random() * range + min) * 100) / 100); //on arrondi au centième
-            point.setLongitude(Math.round((Math.random() * range + min) * 100) / 100);
-            pointsAleatoires.add(point);
-        }
-        
-        return pointsAleatoires;
-    }
-    
-     public static String getTypeCoordonnee() {
-        return typeCoordonnee;
-    }
 
-    
-    
     /**
      * Génère des lieux aléatoires
      *
+     * @param nbPoints nombre de points à générer
      * @return pointsAleatoires, une liste de points
      */
-    /*
-    public static ArrayList<PointCoordonnee> genererLieuxAleatoires() {
-        Scanner ent = new Scanner(System.in);
-        System.out.println("Combien de points voulez-vous générer ? ");
-        int nbPoints = ent.nextInt();
+    public static ArrayList<PointCoordonnee> genererLieuxAleatoires(int nbPoints) {
 
         //intervalle
-        int min = 0, max = 100;
+        int min = 0, max = 1000;
         int range = max - min + 1;
 
         ArrayList<PointCoordonnee> pointsAleatoires = new ArrayList<>();
         for (int i = 1; i <= nbPoints; i++) {
             PointCoordonnee point = new PointCoordonnee();
             point.setIndice(i);
-            point.setLatitude(Math.round((Math.random() * range + min) * 100) / 100);  //on arrondi au centième
+            point.setLatitude(Math.round((Math.random() * range + min) * 100) / 100); //on arrondi au centième
             point.setLongitude(Math.round((Math.random() * range + min) * 100) / 100);
             pointsAleatoires.add(point);
         }
 
         return pointsAleatoires;
     }
-    */
+
+    public static String getTypeCoordonnee() {
+        return typeCoordonnee;
+    }
 
 }

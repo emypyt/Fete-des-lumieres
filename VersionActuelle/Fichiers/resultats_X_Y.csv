@@ -1,6 +1,0 @@
-nomFichier.txt;longueurGlouton;longueurInsertion;longueurChristofides;longueurAleatoire;longueurOptimisation;meilleureLongueur
-eval1.txt;7139.0;6816.0;7196.0;43267.0;6160.0;6160.0
-eval2.txt;8164.0;8485.0;9410.0;29635.0;7581.0;7581.0
-eval3.txt;2372.0;2313.0;2372.0;2313.0;2313.0;2313.0
-eval4.txt;3253.0;2823.0;2911.0;6258.0;2823.0;2823.0
-eval5.txt;25838.0;23710.0;25834.0;161907.0;22634.0;22634.0

@@ -29,6 +29,11 @@ public class EvaluationPerformance {
     private static double meilleureLongueur = Double.POSITIVE_INFINITY;
     private static ArrayList<PointCoordonnee> meilleurCircuit;
     private static String meilleurAlgorithme;
+    private static ArrayList<PointCoordonnee> parcoursGlouton;
+    private static ArrayList<PointCoordonnee> parcoursInsertion;
+    private static ArrayList<PointCoordonnee> parcoursChristofides;
+    private static ArrayList<PointCoordonnee> parcoursAleatoire;
+    private static ArrayList<PointCoordonnee> parcoursOptimise;
 
     public static void main(String[] args) {
         try {
@@ -109,22 +114,29 @@ public class EvaluationPerformance {
         GestionnaireDistances.MettreAJourDistance();
 
         // Application algorithme glouton
-        ArrayList<PointCoordonnee> parcoursGlouton = Algorithmes.glouton();
+        Algorithmes.ExecuterAlgorithme("Glouton");
+        parcoursGlouton = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
         double distGlouton = GestionnaireDistances.CalculDistanceTotale(parcoursGlouton);
 
         // Application algorithme insertion
-        ArrayList<PointCoordonnee> parcoursInsertion = Algorithmes.Insertion();
+        Algorithmes.ExecuterAlgorithme("Insertion");
+        parcoursInsertion = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
         double distInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertion);
-        System.out.println(distInsertion);
+
 
         // Application algorithme de Christofides
-        ArrayList<PointCoordonnee> parcoursChristofides = Algorithmes.ChristofidesSimplifie();
+        Algorithmes.ExecuterAlgorithme("Christofides");
+        parcoursChristofides = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
         double distChristofides = GestionnaireDistances.CalculDistanceTotale(parcoursChristofides);
 
         // Application algorithme aléatoire
-        ArrayList<PointCoordonnee> parcoursAleatoire = Algorithmes.aleatoire2();
+        Algorithmes.ExecuterAlgorithme("Aleatoire");
+        parcoursAleatoire = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
         double distAleatoire = GestionnaireDistances.CalculDistanceTotale(parcoursAleatoire);
         
+        // Application algorithme optimisation
+        parcoursOptimise = Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale();
+        double distanceOptimise = GestionnaireDistances.CalculDistanceTotale(parcoursOptimise);
         
         // Déterminer le meilleur
         ArrayList<PointCoordonnee> meilleur = parcoursGlouton;
@@ -147,64 +159,14 @@ public class EvaluationPerformance {
             meilleurAlgo = "aleatoire";
         }
         
-
-
-       
-        //Application algorithme optimisation
-        
-        ArrayList<PointCoordonnee> parcoursAleatoireOpt = new ArrayList<>(parcoursAleatoire);
-        ArrayList<PointCoordonnee> parcoursGloutonOpt = new ArrayList<>(parcoursGlouton);
-        ArrayList<PointCoordonnee> parcoursInsertionOpt = new ArrayList<>(parcoursInsertion);
-        ArrayList<PointCoordonnee> parcoursChristofidesOpt = new ArrayList<>(parcoursChristofides);
-        ArrayList<PointCoordonnee> solution = new ArrayList<>();
-        ArrayList<PointCoordonnee> actuel = new ArrayList<>();
-        
-         
-        for(int i = 0; i < 4; i++){
-            
-            if(i == 0){
-                actuel = parcoursAleatoireOpt;
-            }
-            else if(i == 1){
-                actuel = parcoursGloutonOpt;
-            }
-            else if(i == 2){
-                actuel = parcoursInsertionOpt;
-            }
-            else{
-                actuel = parcoursChristofidesOpt;
-            }
-            
-           ArrayList<PointCoordonnee> parcoursOptimise = Algorithmes.optimisationAlternee(actuel);
-        }
-     
-        
-        double distanceOptimise = GestionnaireDistances.CalculDistanceTotale(parcoursAleatoireOpt);
-        double distanceGlouton = GestionnaireDistances.CalculDistanceTotale(parcoursGloutonOpt);
-        
-        if(  distanceGlouton < distanceOptimise ){
-            solution = parcoursGloutonOpt;
-            distanceOptimise = distanceGlouton;
-        }
-        
-        double distanceInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
-        if(  distanceInsertion < distanceOptimise ){
-            solution = parcoursInsertionOpt;
-            distanceOptimise = distanceInsertion;
-        }
-        double distanceChristofides = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
-        if(  distanceChristofides < distanceOptimise ){
-            solution = parcoursChristofidesOpt;
-            distanceOptimise = distanceChristofides;
-        }
-    
-        
-        
         if (distanceOptimise < meilleurDist) {
-            meilleur = solution;
+            meilleur = parcoursOptimise;
             meilleurDist = distanceOptimise;
             meilleurAlgo = "Optimisation";
+            
         }
+        
+        
         // Mettre à jour les champs statiques
         nomFichier = fichier.getName();
         longueurGlouton = distGlouton;
@@ -215,6 +177,7 @@ public class EvaluationPerformance {
         meilleureLongueur = meilleurDist;
         meilleurAlgorithme = meilleurAlgo;
         meilleurCircuit = meilleur;
+        
     }
 
     /**
@@ -236,4 +199,6 @@ public class EvaluationPerformance {
             System.out.println(e);
         }
     }
+    
+ 
 }

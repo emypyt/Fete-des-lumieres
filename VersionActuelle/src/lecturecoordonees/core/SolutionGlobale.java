@@ -15,6 +15,38 @@ import lecturecoordonees.model.PointCoordonnee;
 public class SolutionGlobale {
 
       private static ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+
+    public static ArrayList<PointCoordonnee> getParcoursAleatoire() {
+        return parcoursAleatoire;
+    }
+
+    public static void setParcoursAleatoire(ArrayList<PointCoordonnee> parcoursAleatoire) {
+        SolutionGlobale.parcoursAleatoire = parcoursAleatoire;
+    }
+
+    public static ArrayList<PointCoordonnee> getParcoursGlouton() {
+        return parcoursGlouton;
+    }
+
+    public static void setParcoursGlouton(ArrayList<PointCoordonnee> parcoursGlouton) {
+        SolutionGlobale.parcoursGlouton = parcoursGlouton;
+    }
+
+    public static ArrayList<PointCoordonnee> getParcoursInsertion() {
+        return parcoursInsertion;
+    }
+
+    public static void setParcoursInsertion(ArrayList<PointCoordonnee> parcoursInsertion) {
+        SolutionGlobale.parcoursInsertion = parcoursInsertion;
+    }
+
+    public static ArrayList<PointCoordonnee> getParcoursChristofides() {
+        return parcoursChristofides;
+    }
+
+    public static void setParcoursChristofides(ArrayList<PointCoordonnee> parcoursChristofides) {
+        SolutionGlobale.parcoursChristofides = parcoursChristofides;
+    }
     private static ArrayList<PointCoordonnee> parcoursAleatoire = new ArrayList<>();
     private static ArrayList<PointCoordonnee> parcoursGlouton = new ArrayList<>();
     private static ArrayList<PointCoordonnee> parcoursInsertion = new ArrayList<>();

@@ -32,20 +32,24 @@ public class Algorithmes {
      *
      * @param choix le numero correspondant a l'algorithme souhaité
      */
-    public static void ExecuterAlgorithme(int choix) {
+    public static void ExecuterAlgorithme(String choix) {
         ArrayList<PointCoordonnee> parcours = null;
         switch (choix) {
-            case 1:
+            case "Insertion":
                 parcours = Insertion();
+                SolutionGlobale.setParcoursInsertion(new ArrayList<>(parcours));
                 break;
-            case 2:
+            case "Glouton":
                 parcours = glouton();
+                SolutionGlobale.setParcoursGlouton(new ArrayList<>(parcours));
                 break;
-            case 3:
+            case "Christofides":
                 parcours = ChristofidesSimplifie();
+                SolutionGlobale.setParcoursChristofides(new ArrayList<>(parcours));
                 break;
-            case 4:
+            case "Aleatoire":
                 parcours = aleatoire2();
+                SolutionGlobale.setParcoursAleatoire(new ArrayList<>(parcours));
                 break;
             default:
                 break;
@@ -161,29 +165,95 @@ public class Algorithmes {
 
         return meilleurCircuit;
     }
-    
-    public static ArrayList<PointCoordonnee> optimisationAlternee(ArrayList<PointCoordonnee> parcours){
-
+       public static ArrayList<PointCoordonnee> AppliquerOptimisationAlterneEtRechercheLocale(){
+         
+        //Application algorithme optimisation
+        if(SolutionGlobale.getParcoursAleatoire().isEmpty()){
+            Algorithmes.ExecuterAlgorithme("Aleatoire");
+        }
+        if(SolutionGlobale.getParcoursChristofides().isEmpty()){
+            Algorithmes.ExecuterAlgorithme("Christofides");
+        }
+        if(SolutionGlobale.getParcoursGlouton().isEmpty()){
+            Algorithmes.ExecuterAlgorithme("Glouton");
+        }
+        if(SolutionGlobale.getParcoursInsertion().isEmpty()){
+            Algorithmes.ExecuterAlgorithme("Insertion");
+        }
+        ArrayList<PointCoordonnee> parcoursAleatoireOpt = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
+        ArrayList<PointCoordonnee> parcoursGloutonOpt = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
+        ArrayList<PointCoordonnee> parcoursInsertionOpt = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
+        ArrayList<PointCoordonnee> parcoursChristofidesOpt = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
        
+        ArrayList<PointCoordonnee> actuel = new ArrayList<>();
         
+         
+        for(int i = 0; i < 4; i++){
+            
+            if(i == 0){
+                actuel = parcoursAleatoireOpt; //parcoursAleatoireOpt est modifié par effet de bord
+            }
+            else if(i == 1){
+                actuel = parcoursGloutonOpt;
+            }
+            else if(i == 2){
+                actuel = parcoursInsertionOpt;
+            }
+            else{
+                actuel = parcoursChristofidesOpt;
+            }
+            
+            Algorithmes.optimisationAlternee(actuel);
+        }
+        
+           ArrayList<PointCoordonnee> solution = new ArrayList<>(parcoursAleatoireOpt);
+         
+        
+        double distanceOptimise = GestionnaireDistances.CalculDistanceTotale(parcoursAleatoireOpt);
+        double distanceGlouton = GestionnaireDistances.CalculDistanceTotale(parcoursGloutonOpt);
+       
+        if(  distanceGlouton < distanceOptimise ){
+            solution = parcoursGloutonOpt;
+            distanceOptimise = distanceGlouton;
+        }
+        
+        double distanceInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
+        if(  distanceInsertion < distanceOptimise ){
+            solution = parcoursInsertionOpt;
+            distanceOptimise = distanceInsertion;
+        }
+        double distanceChristofides = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
+        if(  distanceChristofides < distanceOptimise ){
+            solution = parcoursChristofidesOpt;
+            distanceOptimise = distanceChristofides;
+        }
+        
+        iteratedLocalSearch(solution, 5);
+        return solution;
+        
+    }
+    public static ArrayList<PointCoordonnee> optimisationAlternee(ArrayList<PointCoordonnee> parcours) {
+
         boolean amelioration = true;
         double ancienCout = Double.POSITIVE_INFINITY;
         double nouveauCout = Double.POSITIVE_INFINITY;
-        while(amelioration == true){
+        while (amelioration == true) {
             ancienCout = GestionnaireDistances.CalculDistanceTotale(parcours);
             Algorithmes.twoOpt(parcours);
+   
             Algorithmes.threeOpt(parcours);
+              
             nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
-            if(ancienCout == nouveauCout){
+            System.out.println(nouveauCout + "++");
+            
+            if (ancienCout == nouveauCout) {
                 amelioration = false;
             }
-        
-         }
-        
-      
+
+        }
+
         return parcours;
     }
-
 
     public static ArrayList<PointCoordonnee> ChristofidesSimplifie() {
         ArrayList<Arete> arbreCouvrantMin = new ArrayList<>();
@@ -195,11 +265,9 @@ public class Algorithmes {
         arbreCouvrantMin = Prim();
         sommetsImpairs = trouverSommetsImpairs(arbreCouvrantMin);
 
-        //System.out.println("Taille:" + sommetsImpairs.size());
         sommetsImpairsAppariés = appairerSommetsImpairs(sommetsImpairs);
         multigraphe.addAll(arbreCouvrantMin);
         multigraphe.addAll(sommetsImpairsAppariés); //Nous obtenons un graphe eulérien à 0 sommets impairs
-        //System.out.println("Taille:" + sommetsImpairs.size()); 
         cycleEulerien = Hierholzer(multigraphe);
         PointCoordonnee actuel = cycleEulerien.get(0).GetP1(); // Le point de départ
         circuitHamiltonien.add(actuel);
@@ -265,7 +333,8 @@ public class Algorithmes {
      *
      * @param aretes liste d'aretes
      * @param actuel point dont on cherche l'arete qui le contient
-     * @return arete, la première arête qui contient actuel. null si aucune arête ne contient actuel
+     * @return arete, la première arête qui contient actuel. null si aucune
+     * arête ne contient actuel
      */
     private static Arete trouverProchaineArete(ArrayList<Arete> aretes, PointCoordonnee actuel) {
         for (Arete arete : aretes) {
@@ -273,12 +342,13 @@ public class Algorithmes {
                 return arete;
             }
         }
-        return null; 
+        return null;
     }
 
     /**
-     * Appaire les sommets de degrés impair en créant des arêtes entre les 
+     * Appaire les sommets de degrés impair en créant des arêtes entre les
      * sommets les plus proches.
+     *
      * @param sommetsImpairs liste de sommets de degré impair
      * @return aretes, une liste d'arêtes
      */
@@ -401,8 +471,80 @@ public class Algorithmes {
     }
 
     /**
+     * Iterated Local Search: deuxOpt + double croisement (bridge).
+     *
+     * @param initTour Tour de départ (insertion, glouton…)
+     * @param maxIter Nombre d’itérations de perturbation
+     */
+    public static void iteratedLocalSearch(ArrayList<PointCoordonnee> initTour, int maxIter) {
+
+        ArrayList<PointCoordonnee> meilleur = initTour;
+        twoOpt(meilleur);
+
+        for (int iter = 0; iter < maxIter; iter++) {
+        
+            ArrayList<PointCoordonnee> candidat = new ArrayList<>(meilleur);
+            // on rend le circuit moins optimal
+            doubleBridge(candidat);
+          
+            // Re-optimiser localement
+           
+            twoOpt(candidat);
+            // 4. Accepter si meilleur
+            double coutCandidat = GestionnaireDistances.CalculDistanceTotale(candidat);
+            double coutMeilleur = GestionnaireDistances.CalculDistanceTotale(meilleur);
+     
+            if (coutCandidat < coutMeilleur) {
+                
+                meilleur = candidat;
+                System.out.println("Itération " + iter + " -> nouvel optimum: " + coutCandidat);
+            }
+        }
+        initTour = meilleur;
+     
+    }
+
+    /**
+ * Perturbe un parcours par un double croisement de points (double bridge),
+ * en modifiant la liste par effet de bord.
+ */
+public static void doubleBridge(ArrayList<PointCoordonnee> parcours) {
+    int taille = parcours.size();
+    if (taille < 8) {
+        // On a besoin d'au moins 8 points pour un vrai double-bridge
+        return;
+    }
+
+    // 1) Choix aléatoire des 4 coupures, bien espacées
+    int quart = taille / 4;
+    int coupure1 = 1 + (int)(Math.random() * quart);
+    int coupure2 = coupure1 + 1 + (int)(Math.random() * quart);
+    int coupure3 = coupure2 + 1 + (int)(Math.random() * quart);
+    int coupure4 = coupure3 + 1 + (int)(Math.random() * quart);
+
+    // 2) On copie chaque segment dans une liste temporaire
+    List<PointCoordonnee> segment1 = new ArrayList<>(parcours.subList(0,         coupure1));
+    List<PointCoordonnee> segment2 = new ArrayList<>(parcours.subList(coupure1,  coupure2));
+    List<PointCoordonnee> segment3 = new ArrayList<>(parcours.subList(coupure2,  coupure3));
+    List<PointCoordonnee> segment4 = new ArrayList<>(parcours.subList(coupure3,  coupure4));
+    List<PointCoordonnee> segment5 = new ArrayList<>(parcours.subList(coupure4,  taille));
+
+    // 3) On vide la liste d'origine et on y recolle dans l'ordre 1 → 4 → 3 → 2 → 5
+    parcours.clear();
+    parcours.addAll(segment1);
+    parcours.addAll(segment4);
+    parcours.addAll(segment3);
+    parcours.addAll(segment2);
+    parcours.addAll(segment5);
+}
+
+    /**
      * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
+     *
+     * @param parcours parcours, liste de points représentant un parcour déjà
+     * généré. Le programme optimise le parcours en réduisant la distance totale
+     * par effet de bord.
      */
     public static void threeOpt(ArrayList<PointCoordonnee> parcours) {
         // Récupère la liste de points (le circuit) et sa taille
@@ -426,7 +568,7 @@ public class Algorithmes {
                     PointCoordonnee C = circuit.get(j);
                     PointCoordonnee D = circuit.get(j + 1);
 
-                    for (int k = j + 2; k < n-1 ; k++) {
+                    for (int k = j + 2; k < n - 1; k++) {
                         PointCoordonnee E = circuit.get(k);
                         PointCoordonnee F = circuit.get((k + 1));
 
@@ -472,6 +614,7 @@ public class Algorithmes {
                                 meilleurCas = casNum;
 
                             }
+                          
                         }
                     }
                 }
@@ -479,48 +622,46 @@ public class Algorithmes {
 
             // Si on a trouvé une amélioration (delta négatif), on l'applique
             if (meilleurI >= 0) {
-                //  System.out.println(iterations);
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
+                 
                 amelioration = true;
             }
 
         } while (amelioration);
 
-        // Met à jour le composant avec le circuit optimisé
-        SolutionGlobale.setMeilleurParcours(circuit);
     }
 
-
     /**
-    * Applique une opération Three-Opt sur le circuit courant, en découpant le circuit
-    * en trois sous-listes puis en les reconnectant (avec possibilité d’inversion) selon
-    * le cas spécifié.
-    *
-    * @param circuit  Liste des PointCoordonnee qui décrivent l’ordre actuel du circuit.
-    *                 La position 0 (premier élément) est considérée comme « début » 
-    *                 contient le sommet de départ.
-    * @param i        Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
-    * @param j        Indice du deuxième point de coupure (i < j < circuit.size()-2).
-    * @param k        Indice du troisième point de coupure (j < k < circuit.size()-1).
-    * @param numCas   Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront inversées :
-    */
+     * Applique une opération Three-Opt sur le circuit courant, en découpant le
+     * circuit en trois sous-listes puis en les reconnectant (avec possibilité
+     * d’inversion) selon le cas spécifié.
+     *
+     * @param circuit Liste des PointCoordonnee qui décrivent l’ordre actuel du
+     * circuit. La position 0 (premier élément) est considérée comme « début »
+     * contient le sommet de départ.
+     * @param i Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
+     * @param j
+     * Indice du deuxième point de coupure (i < j < circuit.size()-2). @param k
+     * Indice du troisième point de coupure (j < k < circuit.size()-1). @param
+     * numCas
+     * Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
+     * inversées :
+     */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
 
         // Bornes des sous-listes (avec l'index du debut inclus et l'index de fin exclus)
         int b1 = i + 1, e1 = j + 1;  //i, j, k représente l'indice de la coupure
         int b2 = j + 1, e2 = k + 1;
-        int b3 = k + 1, e3 = i+1;
-        
+        int b3 = k + 1, e3 = i + 1;
+
         PointCoordonnee debut = circuit.get(0);
-        
+
         ArrayList<PointCoordonnee> partieB = new ArrayList<>(circuit.subList(b1, e1));
         ArrayList<PointCoordonnee> partieC = new ArrayList<>(circuit.subList(b2, e2));
-         ArrayList<PointCoordonnee> partieD = new ArrayList<>(circuit.subList(b3, circuit.size()));
-         partieD.addAll(circuit.subList(1, b1));
-         circuit.clear();
+        ArrayList<PointCoordonnee> partieD = new ArrayList<>(circuit.subList(b3, circuit.size()));
+        partieD.addAll(circuit.subList(1, b1));
+        circuit.clear();
 
-   
-        
         switch (numCas) {
             case 1:
                 // inverser B
@@ -532,8 +673,8 @@ public class Algorithmes {
                 break;
             case 3:
                 // inverser D
-               
-               Collections.reverse(partieD);
+
+                Collections.reverse(partieD);
                 break;
             case 4:
                 // inverser B et C
@@ -542,9 +683,9 @@ public class Algorithmes {
                 break;
             case 5:
                 // inverser B et D
-                 Collections.reverse(partieB);
+                Collections.reverse(partieB);
                 Collections.reverse(partieD);
-                
+
                 break;
             case 6:
                 // inverser C et D
@@ -581,15 +722,17 @@ public class Algorithmes {
         for (int idx = 0; idx <= debutIndex; idx++) {
             circuit.add(partieD.get(idx));
         }
-            }
+    }
 
-    /**
+  /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
      * optimal
-     * @param parcours, liste de points représentant un parcour déjà généré
+     * @param parcours parcours, liste de points représentant un parcour déjà
+     * généré. Le programme optimise le parcours en réduisant la distance totale
+     * par effet de bord.
      */
-    public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
-        ArrayList<PointCoordonnee> listeOptimale = parcours;
+   public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
+        ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(parcours);
         boolean continuerAmeliorations = true;
         while (continuerAmeliorations) { //tant que des améliorations sont encore possibles
             continuerAmeliorations = false;
@@ -602,26 +745,30 @@ public class Algorithmes {
                 PointCoordonnee B = listeOptimale.get(i + 1);
                 //i correspond à la 1e arete (avec i+1)
                 while (j < taille - 1) {//j+2 car on commence après la 1e arete formee par les points de i (donc (i, i+1))
+                    
                     PointCoordonnee C = listeOptimale.get(j);
                     PointCoordonnee D = listeOptimale.get(j + 1);
                     double poidsAncienParcours = GestionnaireDistances.GetDistance(A, B) + GestionnaireDistances.GetDistance(C, D);
                     double poidsNouvParcours = GestionnaireDistances.GetDistance(A, C) + GestionnaireDistances.GetDistance(B, D);
                     int debut = i + 1, fin = j;
+               
                     if (poidsNouvParcours < poidsAncienParcours) { //si c'est intéressant = si le coût est plus faible
                         //on inverse la sous-liste entre i+1 et j
                         listeOptimale = renverserSegment(debut, fin, listeOptimale); //On crée un parcours inversé entre les segments A et B
                         continuerAmeliorations = true;
-
+                        
                     }
                     j++;
+              
                 }
                 i++;
             }
         }
-        SolutionGlobale.setMeilleurParcours(listeOptimale);
+        parcours.clear();
+        parcours.addAll(listeOptimale);
     }
 
-    /**
+     /**
      * Renvoie la liste de points passée en paramètre en ayant inversé les
      * segments compris entre debut et fin
      *
@@ -643,22 +790,8 @@ public class Algorithmes {
         return copie;
     }
 
-    /*
-    ArrayList<PointCoordonnee> circuitGlouton = Algorithmes.glouton();
-        System.out.println("glouton : " + circuitGlouton);
-        ArrayList<PointCoordonnee> circuitOptimal = Algorithmes.twoOpt(circuitGlouton);
-       
-        System.out.println("twoopt : " + circuitOptimal);
-        
-        
-        
-        if(SolutionGlobale.GetListeParcours().isEmpty()){
-        SolutionGlobale.setListeParcours(circuitOptimal);
-        } else if(Distances.CalculDistanceTotale(SolutionGlobale.GetListeParcours()) > Distances.CalculDistanceTotale(circuitOptimal)){
-            SolutionGlobale.setListeParcours(circuitOptimal);
-        }
-     */
-    
+
+
     /**
      * Crée un parcours d'une liste de sommets en appliquandt l'algorithme de
      * Kruskal.
