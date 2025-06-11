@@ -22,16 +22,22 @@ import static org.junit.Assert.*;
 
 public class TestsAlgorithme {
     
-    @Before
-    public void setup(){
+     @Before
+    public void setup() {
         Fichier fichier = new Fichier();
         ArrayList<PointCoordonnee> points = LectureCoordonnees.lectureFichier(fichier, "test2.txt");
-        LectureCoordonnees.setListe(points); //  initialise la variable statique "liste"
+        LectureCoordonnees.setListe(points);
         LectureCoordonnees.setType(fichier.getEdgeWeightType());
         GestionnaireDistances.MettreAJourDistance();
+
+        // Réinitialise tous les parcours
+        SolutionGlobale.setParcoursAleatoire(new ArrayList<>());
+        SolutionGlobale.setParcoursGlouton(new ArrayList<>());
+        SolutionGlobale.setParcoursInsertion(new ArrayList<>());
+        SolutionGlobale.setParcoursChristofides(new ArrayList<>());
+        SolutionGlobale.setMeilleurParcours(new ArrayList<>());
     }
-    
-     //Compare les coordonnées pour éviter l'erreur de référence
+
     private boolean memePoint(PointCoordonnee p1, PointCoordonnee p2) {
         return p1.getIndice() == p2.getIndice()
             && Double.compare(p1.getLatitude(), p2.getLatitude()) == 0
@@ -48,7 +54,6 @@ public class TestsAlgorithme {
         assertTrue("Circuit non fermé pour " + nomAlgo, memePoint(depart, arrivee));
     }
 
-    
     @Test
     public void testInsertion() {
         Algorithmes.ExecuterAlgorithme("Insertion");
@@ -56,5 +61,45 @@ public class TestsAlgorithme {
         verifierCircuitFerme(parcours, "Insertion");
     }
 
+    @Test
+    public void testGlouton() {
+        Algorithmes.ExecuterAlgorithme("Glouton");
+        ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursGlouton();
+        verifierCircuitFerme(parcours, "Glouton");
+    }
+
+    @Test
+    public void testChristofides() {
+        Algorithmes.ExecuterAlgorithme("Christofides");
+        ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursChristofides();
+        verifierCircuitFerme(parcours, "Christofides");
+    }
+
+    @Test
+    public void testAleatoire() {
+        Algorithmes.ExecuterAlgorithme("Aleatoire");
+        ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursAleatoire();
+        verifierCircuitFerme(parcours, "Aleatoire");
+    }
+
+    @Test
+    public void testOptimisation() {
+        ArrayList<PointCoordonnee> parcours = Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale();
+        assertNotNull("Parcours optimisé null", parcours);
+        assertTrue("Parcours optimisé trop court", parcours.size() >= 2);
+        verifierCircuitFerme(parcours, "Optimisation");
+
+        // Vérifie si la distance est meilleure ou égale aux autres algorithmes
+        double distOpti = GestionnaireDistances.CalculDistanceTotale(parcours);
+
+        double d1 = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursGlouton());
+        double d2 = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursInsertion());
+        double d3 = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursChristofides());
+        double d4 = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursAleatoire());
+
+        double min = Math.min(Math.min(d1, d2), Math.min(d3, d4));
+
+        assertTrue("Optimisation moins bonne que les autres algorithmes", distOpti <= min);
+    }
  
 }
