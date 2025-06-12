@@ -42,12 +42,12 @@ import javax.swing.UIManager;
 /**
  * Cette classe implémente l'interface de la page d'accueil de l'IHM
  *
- * @author Leia
- * @author Emy
- * @author Jordan
+ * @author leiaquilichini
+ * @author emypayet
  */
 public class FenetreAccueil extends JFrame {
 
+    //menu
     private JMenuBar barreMenu = new JMenuBar();
     private JMenu menu1 = new JMenu("=");
     private JMenuItem marche = new JMenuItem("Marche");
@@ -71,17 +71,21 @@ public class FenetreAccueil extends JFrame {
 
     private Dimension sizeScreen;
 
+    //header
     private ImageIcon imageFond;
     private JButton parcours;
     private GradientLabel lbFete;
 
+    /**
+     * Constructeur
+     */
     public FenetreAccueil() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         sizeScreen = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
         this.setPreferredSize(sizeScreen);
 
         // Changer la police par défaut pour toute l'IHM
-        Font fontParDefaut = new Font("Segoe UI", Font.PLAIN, 16);
+        Font fontParDefaut = new Font("Segoe UI", Font.PLAIN, 20);
         Font fontParDefautBouton = new Font("Segoe UI", Font.BOLD, 16);
         UIManager.put("Label.font", fontParDefaut);
         UIManager.put("Button.font", fontParDefautBouton);
@@ -104,51 +108,47 @@ public class FenetreAccueil extends JFrame {
      * Initialise les composants du menu
      */
     private void initMenu() {
-
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
 
         barreMenu.add(menu1);
-        JMenuItem[] items1 = {marche, velo, transports, voiture, perturbations, actualites, pollution, stadium, presquile, zfe, agence, alertes};
-        for (JMenuItem item1 : items1) {
-            item1.setForeground(Color.WHITE);
-            item1.setBackground(Color.decode("#D44239"));
-            menu1.add(item1);
-        }
-
-        JMenu[] menus = {menu1, carte, travaux, professionnels, feteDesLumieres};
-        for (JMenu menu : menus) {
-            menu.setForeground(Color.WHITE);
-            menu.setBackground(Color.decode("#D44239"));
-            menu.setOpaque(true);
-            barreMenu.add(menu);
+        JMenuItem[] items = {marche, velo, transports, voiture, perturbations, actualites, pollution, stadium, presquile, zfe, agence, alertes};
+        for (JMenuItem i : items) {
+            i.setForeground(Color.WHITE);
+            i.setBackground(Color.decode("#D44239"));
+            menu1.add(i);
         }
 
         JMenu logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoAgence.setIcon(new ImageIcon(scaledImg));
-        barreMenu.add(logoAgence);
 
-        barreMenu.add(Box.createHorizontalGlue()); //placer les rubriques à droite
-
-        barreMenu.add(feteDesLumieres);
-        JMenuItem[] items2 = {itemLieux, itemParcours};
-        for (JMenuItem item2 : items2) {
-            item2.setForeground(Color.WHITE);
-            item2.setBackground(Color.decode("#D44239"));
-            feteDesLumieres.add(item2);
+        JMenuItem[] itemmsFete = {itemLieux, itemParcours};
+        for (JMenuItem item : itemmsFete) {
+            item.setForeground(Color.WHITE);
+            item.setBackground(Color.decode("#D44239"));
+            feteDesLumieres.add(item);
         }
-
-        barreMenu.add(carte);
-        barreMenu.add(travaux);
-        barreMenu.add(professionnels);
 
         JMenu logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
-        barreMenu.add(logoMetropole);
+
+        JMenu[] menusGauche = {menu1, logoAgence};
+        for (JMenu m : menusGauche) {
+            m.setForeground(Color.WHITE);
+            barreMenu.add(m);
+        }
+
+        barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
+
+        JMenu[] menusDroite = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
+        for (JMenu m : menusDroite) {
+            m.setForeground(Color.WHITE);
+            barreMenu.add(m);
+        }
 
         //police
         Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
@@ -171,14 +171,12 @@ public class FenetreAccueil extends JFrame {
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
         itemParcours.setFont(policeMenu);
-
     }
 
     /**
      * Initialise les composants de la page
      */
     private void initComposants() {
-
         //image de fond
         imageFond = new ImageIcon(getClass().getResource("/imagesFond/fond.jpg"));
         JPanel topPanel = new JPanel() {
@@ -193,14 +191,13 @@ public class FenetreAccueil extends JFrame {
         topPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
-        //label fête des lumières
+        //label "fête des lumières"
         lbFete = new GradientLabel("<html>FÊTE DES LUMIÈRES<br>2025</html>");
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridheight = 2;
         gbc.fill = GridBagConstraints.VERTICAL;
         gbc.weighty = 1.0;
-        gbc.weightx = 0.0;
         gbc.anchor = GridBagConstraints.LINE_START;
         topPanel.add(lbFete, gbc);
 
@@ -212,7 +209,6 @@ public class FenetreAccueil extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridheight = 1;
-        gbc.weighty = 0;
         gbc.weightx = 1.0;
         gbc.fill = GridBagConstraints.NONE;
         gbc.anchor = GridBagConstraints.PAGE_END;
@@ -230,16 +226,11 @@ public class FenetreAccueil extends JFrame {
         gc.anchor = GridBagConstraints.CENTER;
         gc.insets = new Insets(10, 0, 10, 0);
 
-        //int largeurContenu = Math.min(sizeScreen.width - 300, 800);
         int largeurContenu = sizeScreen.width - 300;
 
         RoundedLabel info = new RoundedLabel("<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>", 50, Color.decode("#FFBEBB"));
         info.setBackground(Color.decode("#FFBEBB"));
-        /*
-        //aligne à gauche
-        info.setHorizontalAlignment(SwingConstants.LEFT);
-        info.setVerticalAlignment(SwingConstants.CENTER);
-        */
+
         info.setPreferredSize(new Dimension(largeurContenu, 200));
         gc.gridy = 0;
         informationsPanel.add(info, gc);
@@ -261,8 +252,8 @@ public class FenetreAccueil extends JFrame {
 
         mainPanel.add(informationsPanel, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new BorderLayout(0, 20));
-        bottomPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.setBorder(new EmptyBorder(20, 20, 40, 20));
         bottomPanel.setBackground(Color.black);
 
         JLabel auteurs = new JLabel("<html>Réalisé dans le cadre de la SAE 201-202-205 par :<br>Emy PAYET<br>Leia QUILICHINI<br>Jordan AMOUYAL</html>");
@@ -276,7 +267,6 @@ public class FenetreAccueil extends JFrame {
         mainPanel.add(bottomPanel, BorderLayout.SOUTH);
 
         JScrollPane scrollPane = new JScrollPane(mainPanel);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         this.setContentPane(scrollPane);
     }

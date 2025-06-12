@@ -36,26 +36,32 @@ import javax.swing.SwingUtilities;
 /**
  * Cette classe implémente l'interface de la page contenant la carte
  *
- * @author Leia
- * @author Emy
- * @author Jordan
+ * @author leiaquilichini
+ * @author emypayet
  */
 public class FenetreCarte extends JFrame {
 
+    //menu
     private JMenuBar barreMenu = new JMenuBar();
-
-    private JMenuItem logoMenu;
+    private JMenu logoAgence;
+    private JMenu logoMetropole;
     private JMenu carte = new JMenu("Carte");
     private JMenu travaux = new JMenu("Travaux");
     private JMenu professionnels = new JMenu("Professionnels");
     private JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private JMenuItem itemLieux = new JMenuItem("Voir les lieux");
+
+    //sidebar
     private JPanel sidebar;
     private JTextField adDepart;
     private JButton calculer, pointsAleatoires;
     private JPanel mainContent;
+
     private Dimension sizeScreen;
 
+    /**
+     * Constructeur
+     */
     public FenetreCarte() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         sizeScreen = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
@@ -75,35 +81,31 @@ public class FenetreCarte extends JFrame {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
 
-        JMenu[] menus = {carte, travaux, professionnels, feteDesLumieres};
-        for (JMenu menu : menus) {
-            menu.setForeground(Color.WHITE);
-            menu.setBackground(Color.decode("#D44239"));
-            barreMenu.add(menu);
-        }
-
-        logoMenu = new JMenuItem();
+        logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
-        logoMenu.setIcon(new ImageIcon(scaledImg));
-        //logoMenu.setBackground(Color.decode("#D44239")); // facultatif, pour style cohérent
-        barreMenu.add(logoMenu);
+        logoAgence.setIcon(new ImageIcon(scaledImg));
+        barreMenu.add(logoAgence);
 
         barreMenu.add(feteDesLumieres);
         itemLieux.setForeground(Color.WHITE);
         itemLieux.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemLieux);
-        barreMenu.add(carte);
-        barreMenu.add(travaux);
-        barreMenu.add(professionnels);
+
         
-        JMenu logoMetropole = new JMenu();
+        logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
-        barreMenu.add(logoMetropole);
-        
-        
+
+        barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
+
+        JMenu[] menus = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
+        for (JMenu menu : menus) {
+            menu.setForeground(Color.WHITE);
+            barreMenu.add(menu);
+        }
+
         //police
         Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
         carte.setFont(policeMenu);
@@ -111,7 +113,6 @@ public class FenetreCarte extends JFrame {
         professionnels.setFont(policeMenu);
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
-        
     }
 
     /**
@@ -126,10 +127,9 @@ public class FenetreCarte extends JFrame {
         sidebar.setBackground(Color.decode("#D44239"));
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
-        Dimension fieldSize = new Dimension(280, 30);
+        Dimension fieldSize = new Dimension(270, 30);
 
         adDepart = new RoundedTextField("Lieu de départ", 30);
-        adDepart.setPreferredSize(fieldSize);
         adDepart.setMaximumSize(fieldSize);
         adDepart.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -167,12 +167,12 @@ public class FenetreCarte extends JFrame {
              */
             public void focusGained(FocusEvent e) {
                 if (adDepart.getText().equals("Lieu de départ")) {
-                    adDepart.setText("");
+                    adDepart.setText(""); //lors de l'ouverture de la page, le focus est donné directement donc "Lieu de départ" n'est jamais affiché
                 }
             }
-            
+
             /**
-             * Rétablit le texte par défaut si le champ est vide lorsqu'il perd 
+             * Rétablit le texte par défaut si le champ est vide lorsqu'il perd
              * le focus
              */
             public void focusLoosed(FocusEvent e) {
@@ -193,7 +193,7 @@ public class FenetreCarte extends JFrame {
             }
         });
 
-        logoMenu.addActionListener(new ActionListener() {
+        logoAgence.addActionListener(new ActionListener() {
             /**
              * Retourne à la FenetreAccueil() lorsque le logo est cliqué
              */
@@ -205,7 +205,7 @@ public class FenetreCarte extends JFrame {
         pointsAleatoires.addActionListener(new ActionListener() {
             @Override
             /**
-             * Ouvre la fenêtre de génération de points aléatoires lorsque le 
+             * Ouvre la fenêtre de génération de points aléatoires lorsque le
              * bouton est cliqué
              */
             public void actionPerformed(ActionEvent e) {

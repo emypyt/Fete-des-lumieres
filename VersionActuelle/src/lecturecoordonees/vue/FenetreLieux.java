@@ -14,9 +14,8 @@ import javax.swing.JFrame;
 /**
  * Cette classe implémente l'interface de la page contenant la liste des lieux
  *
- * @author Leia
- * @author Emy
- * @author Jordan
+ * @author leiaquilichini
+ * @author emypayet
  */
 import javax.swing.*;
 import java.awt.*;
@@ -26,8 +25,10 @@ import java.util.ArrayList;
 
 public class FenetreLieux extends JFrame {
 
+    //menu
     private JMenuBar barreMenu = new JMenuBar();
-    private JMenuItem logoMenu;
+    private JMenu logoAgence;
+    private JMenu logoMetropole;
     private JMenu carte = new JMenu("Carte");
     private JMenu travaux = new JMenu("Travaux");
     private JMenu professionnels = new JMenu("Professionnels");
@@ -60,8 +61,6 @@ public class FenetreLieux extends JFrame {
         // Conteneur vertical
         content.setLayout(new GridBagLayout());
         GridBagConstraints gc = new GridBagConstraints();
-
-        content.setBackground(Color.WHITE);
         content.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         // Liste des lieux
@@ -82,18 +81,16 @@ public class FenetreLieux extends JFrame {
         lieux.add(new LieuFete("Parvis de la Gare Saint-Paul", "Une ambiance sonore et lumineuse accueille les visiteurs dès leur arrivée.", getClass().getResource("/imagesCartes/saintPaul.jpeg")));
 
         int i = 0;
-        int j = 0; // colonne (0 ou 1)
+        int j = 0;
 
         for (int index = 0; index < lieux.size(); index++) {
             LieuFete lieu = lieux.get(index);
 
             JPanel carteLieu = createCard(lieu);
-            gc.gridx = j;       // colonne 0 ou 1
-            gc.gridy = i;       // ligne
-
-            gc.insets = new Insets(10, 10, 10, 10); // marges entre les cartes
+            gc.gridx = j;       
+            gc.gridy = i;       
+            gc.insets = new Insets(10, 10, 10, 10);
             gc.fill = GridBagConstraints.BOTH;
-
             content.add(carteLieu, gc);
 
             j++; // on passe à la colonne suivante
@@ -105,25 +102,20 @@ public class FenetreLieux extends JFrame {
 
         // ScrollPane pour contenu
         JScrollPane scrollPane = new JScrollPane(content);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.setBorder(null);
 
         gc.gridx = 0;
         gc.gridy = i;
-        gc.gridwidth = 2; // occuper 2 colonnes
-        gc.insets = new Insets(20, 0, 20, 0); // marge verticale
-        gc.anchor = GridBagConstraints.CENTER; // centrage horizontal
+        gc.gridwidth = 2; 
+        gc.insets = new Insets(20, 0, 20, 0);
+        gc.anchor = GridBagConstraints.CENTER; 
         gc.fill = GridBagConstraints.NONE;
 
-        content.add(new JLabel("  "), gc); // espace
-
-        gc.gridx = 0;
         gc.gridy = i + 1;
         gc.gridwidth = 1;
         genererPoints = new RoundedButton("Générer des lieux aléatoirement", 25, "D637A9");
         content.add(genererPoints, gc);
-        
         
         gc.gridx = 1;
         parcours = new RoundedButton("Créer un parcours", 25, "D637A9");
@@ -131,7 +123,7 @@ public class FenetreLieux extends JFrame {
 
         initEcouteurs();
 
-        setContentPane(creerFondAvecScroll(scrollPane));
+        setContentPane(FondAvecScroll(scrollPane));
         pack();
         setVisible(true);
     }
@@ -142,34 +134,31 @@ public class FenetreLieux extends JFrame {
     private void initMenu() {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
-        JMenu[] menus = {carte, travaux, professionnels, feteDesLumieres};
-        for (JMenu menu : menus) {
-            menu.setForeground(Color.WHITE);
-            menu.setBackground(Color.decode("#D44239"));
-            barreMenu.add(menu);
-        }
 
-        logoMenu = new JMenuItem();
+        logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
-        logoMenu.setIcon(new ImageIcon(scaledImg));
-        //logoMenu.setBackground(Color.decode("#D44239")); // facultatif, pour style cohérent
-        barreMenu.add(logoMenu);
+        logoAgence.setIcon(new ImageIcon(scaledImg));
+        barreMenu.add(logoAgence);
 
-        barreMenu.add(logoMenu);
+        
         barreMenu.add(feteDesLumieres);
         itemParcours.setForeground(Color.WHITE);
         itemParcours.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemParcours);
-        barreMenu.add(carte);
-        barreMenu.add(travaux);
-        barreMenu.add(professionnels);
         
-        JMenu logoMetropole = new JMenu();
+        logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
-        barreMenu.add(logoMetropole);
+
+        barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
+        
+        JMenu[] menus = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
+        for (JMenu menu : menus) {
+            menu.setForeground(Color.WHITE);
+            barreMenu.add(menu);
+        }
         
         //police
         Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
@@ -196,7 +185,7 @@ public class FenetreLieux extends JFrame {
         card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
         card.setPreferredSize(new Dimension(550, 160));
 
-        // Image
+        // image
         JLabel imageLabel = new JLabel();
         if (lieu.imageUrl != null) {
             ImageIcon imageIcon = new ImageIcon(lieu.imageUrl);
@@ -205,7 +194,7 @@ public class FenetreLieux extends JFrame {
         }
         imageLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Texte
+        // texte
         JLabel nomLieu = new JLabel(lieu.nom);
         nomLieu.setFont(new Font("SansSerif", Font.BOLD, 18));
         nomLieu.setForeground(new Color(212, 66, 57));
@@ -223,7 +212,7 @@ public class FenetreLieux extends JFrame {
 
         card.add(imageLabel, BorderLayout.WEST);
         card.add(texte, BorderLayout.CENTER);
-        card.add(new RoundedButton("ajouter au parcours", 25, "D44239"), BorderLayout.SOUTH);
+        card.add(new RoundedButton("ajouter au parcours", 25, "D637A9"), BorderLayout.SOUTH);
         return card;
     }
 
@@ -238,7 +227,7 @@ public class FenetreLieux extends JFrame {
             }
         });
 
-        logoMenu.addActionListener(new ActionListener() {
+        logoAgence.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 new FenetreAccueil();
                 FenetreLieux.this.dispose();
@@ -272,7 +261,7 @@ public class FenetreLieux extends JFrame {
      * page
      * @return wrapper, un panneau contenant l'image de fond et le contenu 
      */
-    private JPanel creerFondAvecScroll(JComponent contenu) {
+    private JPanel FondAvecScroll(JComponent contenu) {
         Image image = new ImageIcon(getClass().getResource("/imagesFond/fondLieux.jpeg")).getImage();
         JLabel background = new JLabel(new ImageIcon(image.getScaledInstance(sizeScreen.width, sizeScreen.height, Image.SCALE_SMOOTH)));
         background.setLayout(new BorderLayout());
