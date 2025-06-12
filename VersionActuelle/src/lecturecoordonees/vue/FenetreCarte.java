@@ -54,7 +54,7 @@ public class FenetreCarte extends JFrame {
     //sidebar
     private JPanel sidebar;
     private JTextField adDepart;
-    private JButton calculer, pointsAleatoires;
+    private JButton calculer, choixAlgo, pointsAleatoires;
     private JPanel mainContent;
 
     private Dimension sizeScreen;
@@ -138,13 +138,20 @@ public class FenetreCarte extends JFrame {
 
         pointsAleatoires = new RoundedButton("générer des points aléatoires", 25, "D44239");
         pointsAleatoires.setAlignmentX(Component.CENTER_ALIGNMENT);
-
+        
+        choixAlgo = new RoundedButton("Choisir l'algorithme", 25, "D44239");
+        choixAlgo.setAlignmentX(Component.CENTER_ALIGNMENT);
+                
         sidebar.add(Box.createRigidArea(new Dimension(0, 50))); // marge en haut
         sidebar.add(adDepart);
+        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(choixAlgo);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(calculer);
         sidebar.add(Box.createRigidArea(new Dimension(0, 550)));
         sidebar.add(pointsAleatoires);
+
+
 
         initEcouteur();
 
@@ -210,6 +217,16 @@ public class FenetreCarte extends JFrame {
              */
             public void actionPerformed(ActionEvent e) {
                 FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreCarte.this);
+            }
+        });
+        choixAlgo.addActionListener(new ActionListener() {
+            @Override
+            /**
+             * Ouvre la fenêtre de choix d'algorithmes lorsque le bouton est 
+             * cliqué
+             */
+            public void actionPerformed(ActionEvent e) {
+                FenetreModaleChoixAlgo fenChoix = new FenetreModaleChoixAlgo(FenetreCarte.this);
             }
         });
     }
