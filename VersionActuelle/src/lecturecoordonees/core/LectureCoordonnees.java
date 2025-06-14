@@ -34,7 +34,7 @@ public class LectureCoordonnees {
 
         Fichier fic = new Fichier();
 
-        liste = lectureFichier(fic, "test2.txt");
+        liste = lectureFichier(fic, "test4.txt");
 
         typeCoordonnee = fic.getEdgeWeightType();
 
@@ -100,7 +100,13 @@ public class LectureCoordonnees {
             // Lecture de l'en-tête
             while (scanner.hasNext() && coord == false) {
                 String ligne = scanner.nextLine();
-                String[] words = ligne.split(": ");
+                String[] words = ligne.split(":", 2);
+                //Gestion des espaces et erreurs
+                if (words.length == 2) {
+                    words[0] = words[0].trim();
+                    words[1] = words[1].trim();
+
+                }
 
                 if (words[0].equals("NAME")) {
                     fic.setName(words[1]);

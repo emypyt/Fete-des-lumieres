@@ -731,10 +731,11 @@ public static void doubleBridge(ArrayList<PointCoordonnee> parcours) {
      * généré. Le programme optimise le parcours en réduisant la distance totale
      * par effet de bord.
      */
-   public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
+    public static void twoOpt(ArrayList<PointCoordonnee> parcours) {
         ArrayList<PointCoordonnee> listeOptimale = new ArrayList<>(parcours);
         boolean continuerAmeliorations = true;
-        while (continuerAmeliorations) { //tant que des améliorations sont encore possibles
+        int nbIterations = 0;
+        while (continuerAmeliorations && (nbIterations < 100000)) { //tant que des améliorations sont encore possibles
             continuerAmeliorations = false;
             int taille = listeOptimale.size();
             int i = 0;
@@ -751,7 +752,7 @@ public static void doubleBridge(ArrayList<PointCoordonnee> parcours) {
                     double poidsAncienParcours = GestionnaireDistances.GetDistance(A, B) + GestionnaireDistances.GetDistance(C, D);
                     double poidsNouvParcours = GestionnaireDistances.GetDistance(A, C) + GestionnaireDistances.GetDistance(B, D);
                     int debut = i + 1, fin = j;
-               
+                    nbIterations++;
                     if (poidsNouvParcours < poidsAncienParcours) { //si c'est intéressant = si le coût est plus faible
                         //on inverse la sous-liste entre i+1 et j
                         listeOptimale = renverserSegment(debut, fin, listeOptimale); //On crée un parcours inversé entre les segments A et B
