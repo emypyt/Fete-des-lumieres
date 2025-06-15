@@ -34,7 +34,7 @@ public class LectureCoordonnees {
 
         Fichier fic = new Fichier();
 
-        liste = lectureFichier(fic, "test4.txt");
+        liste = lectureFichier(fic, "test8.txt");
 
         typeCoordonnee = fic.getEdgeWeightType();
 
@@ -50,8 +50,8 @@ public class LectureCoordonnees {
 
         GestionnaireDistances.MettreAJourDistance();
         Algorithmes.ExecuterAlgorithme("Insertion");
-        SolutionGlobale.setMeilleurParcours(Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale());
-        // Algorithmes.iteratedLocalSearch(SolutionGlobale.getMeilleurParcours(), 59);
+        //SolutionGlobale.setMeilleurParcours(Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale());
+         Algorithmes.iteratedLocalSearch(SolutionGlobale.getMeilleurParcours(), 2000);
         // Algorithmes.twoOpt(SolutionGlobale.getMeilleurParcours());
         //  Algorithmes.threeOpt();
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.getMeilleurParcours();
@@ -67,6 +67,21 @@ public class LectureCoordonnees {
         }
          */
         ArrayList<ArrayList<Double>> matrice = GestionnaireDistances.matriceAdjacence;
+        
+          // 4) Afficher la matrice dans la console : chaque ligne sur une ligne Java
+        System.out.println("Matrice d’adjacence (" + matrice.size() + "×" + matrice.size() + ") :");
+        for (int i = 0; i < matrice.size(); i++) {
+            ArrayList<Double> ligne = matrice.get(i);
+            for (int j = 0; j < ligne.size(); j++) {
+                // Affiche la distance arrondie (facultatif) ou brute
+                System.out.print(ligne.get(j));
+                if (j < ligne.size() - 1) {
+                    System.out.print("  "); // deux espaces comme séparateur
+                }
+            }
+            System.out.println();
+        }
+   
 
     }
 

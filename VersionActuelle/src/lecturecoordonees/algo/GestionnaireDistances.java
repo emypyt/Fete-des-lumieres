@@ -20,11 +20,13 @@ public class GestionnaireDistances {
 
     public static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
 
-    
-    public GestionnaireDistances(String type){
+    public GestionnaireDistances(String type) {
     }
+
     /**
-     * Retourne la distance entre deux points à partir de la matrice d'adjacence.
+     * Retourne la distance entre deux points à partir de la matrice
+     * d'adjacence.
+     *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
      * @return distance, la distance entre les deux points passés en paramètre
@@ -47,53 +49,51 @@ public class GestionnaireDistances {
     private static double calculDistance(PointCoordonnee p1, PointCoordonnee p2, String type) {
         //Type indique si ce sont des coordonnées euclidiennes ou géographiques
         double distance = -1;
-        
+
         if (type.equals("EUC_2D")) { //Calcul de la distance euclidienne
-            
+
             double x1 = p1.getLongitude();
             double x2 = p2.getLongitude();
             double y1 = p1.getLatitude();
             double y2 = p2.getLatitude();
             distance = Math.sqrt(Math.pow((x1 - x2), 2) + Math.pow((y1 - y2), 2));
             distance = Math.round(distance * 10) / 10;
-         
+
             return distance;
 
         }
-        
+
         if (type.equals("GEO")) {
-        // Distance géographique en kilomètres via la formule de Haversine
-        // On convertit les latitudes/longitudes en radians
-        double lat1 = Math.toRadians(p1.getLatitude());
-        double lat2 = Math.toRadians(p2.getLatitude());
-        double lon1 = Math.toRadians(p1.getLongitude());
-        double lon2 = Math.toRadians(p2.getLongitude());
+            // Distance géographique en kilomètres via la formule de Haversine
+            // On convertit les latitudes/longitudes en radians
+            double lat1 = Math.toRadians(convertirGeoTSPLIB(p1.getLatitude()));
+            double lat2 = Math.toRadians(convertirGeoTSPLIB(p2.getLatitude()));
+            double lon1 = Math.toRadians(convertirGeoTSPLIB(p1.getLongitude()));
+            double lon2 = Math.toRadians(convertirGeoTSPLIB(p2.getLongitude()));
 
-        // On calcul les différences
-        double dLat = lat2 - lat1;
-        double dLon = lon2 - lon1;
+            // On calcul les différences
+            double dLat = lat2 - lat1;
+            double dLon = lon2 - lon1;
 
-        // Formule de Haversine
-        
-  
-        //   a = sin²(dLat/2) + cos(lat1)*cos(lat2)*sin²(dLon/2)
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-          + Math.cos(lat1) * Math.cos(lat2)
-          * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            // Formule de Haversine
+            //   a = sin²(dLat/2) + cos(lat1)*cos(lat2)*sin²(dLon/2)
+            double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                    + Math.cos(lat1) * Math.cos(lat2)
+                    * Math.sin(dLon / 2) * Math.sin(dLon / 2);
 
-        double c = 2 * Math.asin(Math.sqrt(a));
+            double c = 2 * Math.asin(Math.sqrt(a));
 
-        // Rayon moyen de la Terre en kilomètres (approx.)
-        double R = 6371.0;
+            // Rayon moyen de la Terre en kilomètres (approx.)
+            double R = 6371.0;
 
-        // Distance (en km)
-        distance = R * c;
+            // Distance (en km)
+            distance = R * c;
 
-        // On arrondi au dixième
-        distance = Math.round(distance * 10) / 10.0;
-        return distance;
+            // On arrondi au dixième
+            distance = Math.round(distance * 10) / 10.0;
+            return distance;
         }
-        
+
         // Si le type n’est ni "EUC_2D" ni "GEO", on retourne -1
         return distance;
     }
@@ -141,35 +141,40 @@ public class GestionnaireDistances {
             matriceAdjacence.add(ligne);
         }
     }
-    
-    
+
     /**
-     * 
-     * @param pNew 
+     *
+     * @param pNew
      */
     public static void ajouterPointEtMettreAJour(PointCoordonnee pNew) {
-    ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
-    liste.add(pNew);
-    int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
-    
-    // On construit la nouvelle ligne pour pNew
-    ArrayList<Double> ligneNew = new ArrayList<>();
-    for (PointCoordonnee pAncien : liste) {
-        double d = calculDistance(pNew, pAncien, LectureCoordonnees.getTypeCoordonnee());
-        ligneNew.add(d);
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
+        liste.add(pNew);
+        int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
+
+        // On construit la nouvelle ligne pour pNew
+        ArrayList<Double> ligneNew = new ArrayList<>();
+        for (PointCoordonnee pAncien : liste) {
+            double d = calculDistance(pNew, pAncien, LectureCoordonnees.getTypeCoordonnee());
+            ligneNew.add(d);
+        }
+        // On ajoute la ligne du nouveau point
+        matriceAdjacence.add(ligneNew);
+
+        // Pour chaque ligne existante 0..(n-1), on ajoute la distance vers pNew
+        for (int i = 0; i < nouveauIdx; i++) {
+            PointCoordonnee pAnc = liste.get(i);
+            double d = calculDistance(pAnc, pNew, LectureCoordonnees.getTypeCoordonnee());
+            matriceAdjacence.get(i).add(d);
+        }
+
+        // Normalisation de la diagonale pour que distance(p, p) = 0
+        matriceAdjacence.get(nouveauIdx).set(nouveauIdx, Double.POSITIVE_INFINITY);
     }
-    // On ajoute la ligne du nouveau point
-    matriceAdjacence.add(ligneNew);
-    
-    // Pour chaque ligne existante 0..(n-1), on ajoute la distance vers pNew
-    for (int i = 0; i < nouveauIdx; i++) {
-        PointCoordonnee pAnc = liste.get(i);
-        double d = calculDistance(pAnc, pNew, LectureCoordonnees.getTypeCoordonnee());
-        matriceAdjacence.get(i).add(d);
+
+    private static double convertirGeoTSPLIB(double coord) {
+        int degres = (int) coord;
+        double minutes = coord - degres;
+        return degres + (minutes * 100.0 / 60.0);
     }
-    
-    // Normalisation de la diagonale pour que distance(p, p) = 0
-    matriceAdjacence.get(nouveauIdx).set(nouveauIdx, Double.POSITIVE_INFINITY);
-}
 
 }

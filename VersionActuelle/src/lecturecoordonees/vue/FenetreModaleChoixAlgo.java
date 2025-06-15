@@ -32,6 +32,32 @@ public class FenetreModaleChoixAlgo extends JDialog {
     private JComboBox comboAlgos;
     private JButton btGenerer;
     private JRadioButton oui2, non2, oui3, non3;
+    private String choix;
+    private boolean twoOpt, threeOpt;
+
+    public String getChoix() {
+        return choix;
+    }
+
+    public void setChoix(String choix) {
+        this.choix = choix;
+    }
+
+    public boolean estDeuxOpt() {
+        return twoOpt;
+    }
+
+    public void setTwoOpt(boolean twoOpt) {
+        this.twoOpt = twoOpt;
+    }
+
+    public boolean estTroisOpt() {
+        return threeOpt;
+    }
+
+    public void setThreeOpt(boolean threeOpt) {
+        this.threeOpt = threeOpt;
+    }
 
     public FenetreModaleChoixAlgo(JFrame f) {
         super(f, "Choix de l'algorithme", true);
@@ -120,7 +146,6 @@ public class FenetreModaleChoixAlgo extends JDialog {
         btGenerer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String choix;
                 switch ((String) comboAlgos.getSelectedItem()) {
                     case "Insertion":
                         choix = "Insertion";
@@ -150,7 +175,9 @@ public class FenetreModaleChoixAlgo extends JDialog {
                 else{
                     
                 }
-                Algorithmes.ExecuterAlgorithme(choix);
+                
+                twoOpt = oui2.isSelected();
+                threeOpt = oui3.isSelected();
             }
             
         });

@@ -16,7 +16,7 @@ import javax.swing.JComponent;
 /**
  * Cette classe crée un composant qui affiche une parcours avec des points
  * reliés entre eux
- * à faire 
+ * 
  *
  * @author leiaquilichini
  */

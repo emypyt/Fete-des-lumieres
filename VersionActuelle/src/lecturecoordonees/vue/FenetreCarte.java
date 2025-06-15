@@ -15,19 +15,29 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.io.File;
+import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import lecturecoordonees.algo.Algorithmes;
+import lecturecoordonees.algo.GestionnaireDistances;
+import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.core.SolutionGlobale;
+import lecturecoordonees.model.Fichier;
+import lecturecoordonees.model.PointCoordonnee;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -54,10 +64,14 @@ public class FenetreCarte extends JFrame {
     //sidebar
     private JPanel sidebar;
     private JTextField adDepart;
-    private JButton calculer, choixAlgo, pointsAleatoires;
-    private JPanel mainContent;
+    private JButton calculer, choixAlgo, choixFichier, pointsAleatoires;
+    private CartePanel mainContent;
 
     private Dimension sizeScreen;
+
+    private String algoChoisi = null;
+    private boolean opt2 = false;
+    private boolean opt3 = false;
 
     /**
      * Constructeur
@@ -92,7 +106,6 @@ public class FenetreCarte extends JFrame {
         itemLieux.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemLieux);
 
-        
         logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
@@ -138,20 +151,24 @@ public class FenetreCarte extends JFrame {
 
         pointsAleatoires = new RoundedButton("générer des points aléatoires", 25, "D44239");
         pointsAleatoires.setAlignmentX(Component.CENTER_ALIGNMENT);
-        
+
         choixAlgo = new RoundedButton("Choisir l'algorithme", 25, "D44239");
         choixAlgo.setAlignmentX(Component.CENTER_ALIGNMENT);
-                
+
+        choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
+        choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         sidebar.add(Box.createRigidArea(new Dimension(0, 50))); // marge en haut
         sidebar.add(adDepart);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(choixFichier);
+        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(choixAlgo);
+
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(calculer);
         sidebar.add(Box.createRigidArea(new Dimension(0, 550)));
         sidebar.add(pointsAleatoires);
-
-
 
         initEcouteur();
 
@@ -219,15 +236,100 @@ public class FenetreCarte extends JFrame {
                 FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreCarte.this);
             }
         });
+
+        choixFichier.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JFileChooser selecteurFichier = new JFileChooser();
+                int result = selecteurFichier.showOpenDialog(FenetreCarte.this);
+
+                if (result == JFileChooser.APPROVE_OPTION) {
+                    File fichierChoisi = selecteurFichier.getSelectedFile();
+                    try {
+                        Fichier fic = new Fichier();
+                        ArrayList<PointCoordonnee> liste = LectureCoordonnees.lectureFichier(fic, fichierChoisi.getAbsolutePath());
+                        if (liste.isEmpty()) {
+                            throw new IllegalArgumentException("Le fichier ne contient aucun point valide.");
+                        }
+                        LectureCoordonnees.setListe(liste);
+                        LectureCoordonnees.setType(fic.getEdgeWeightType());
+
+                        GestionnaireDistances.MettreAJourDistance();
+
+                        JOptionPane.showMessageDialog(FenetreCarte.this,
+                                "Fichier importé avec succès.\nNombre de points : " + liste.size(),
+                                "Succès", JOptionPane.INFORMATION_MESSAGE);
+
+                    } catch (Exception ex) {
+                        JOptionPane.showMessageDialog(FenetreCarte.this,
+                                "Erreur lors de la lecture du fichier :\n" + ex.getMessage(),
+                                "Erreur", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
+        });
         choixAlgo.addActionListener(new ActionListener() {
             @Override
             /**
-             * Ouvre la fenêtre de choix d'algorithmes lorsque le bouton est 
-             * cliqué
+             * Ouvre la fenêtre de choix d'algorithmes lorsque le bouton est
+             * cliqué. Les choix de l'utilisateur sont ensuite stockés dans les
+             * variables estDeuxOpt, estTroisOpt, et algoChoisi.
              */
             public void actionPerformed(ActionEvent e) {
                 FenetreModaleChoixAlgo fenChoix = new FenetreModaleChoixAlgo(FenetreCarte.this);
+                algoChoisi = fenChoix.getChoix();
+                opt2 = fenChoix.estDeuxOpt();
+                opt3 = fenChoix.estTroisOpt();
             }
         });
+
+        calculer.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (algoChoisi == null || algoChoisi.isEmpty()) {
+            JOptionPane.showMessageDialog(FenetreCarte.this,
+                    "Veuillez d'abord sélectionner un algorithme.",
+                    "Algorithme manquant", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Exécute l’algorithme choisi, met à jour SolutionGlobale
+        Algorithmes.ExecuterAlgorithme(algoChoisi);
+        ArrayList<PointCoordonnee> parcoursChoisi = null;
+        // Récupère le parcours spécifique à l’algorithme choisi
+        switch (algoChoisi) {
+        case "Insertion":
+            parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
+            break;
+        case "Glouton":
+             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
+            break;
+        case "Christofides":
+             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
+            break;
+        case "Aleatoire":
+             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
+            break;
     }
+        if (opt2) {
+            Algorithmes.twoOpt(parcoursChoisi);
+        }
+        if (opt3) {
+            Algorithmes.threeOpt(parcoursChoisi);
+        }
+
+        if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
+            JOptionPane.showMessageDialog(FenetreCarte.this,
+                    "Aucun parcours généré.",
+                    "Erreur", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        mainContent.afficherParcours(parcoursChoisi);
+        
+    }
+});
+
+    }
+
 }

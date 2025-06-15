@@ -28,7 +28,7 @@ public class MaFenetre extends JFrame {
         //this.setLocationRelativeTo(null); 
         this.setVisible(true);
 
-        //composant = new MonComposant(liste, parcours);
+        composant = new MonComposant(liste, parcours);
         JPanel panneau = new JPanel();
         panneau.setLayout(new FlowLayout());
         panneau.add(composant);
