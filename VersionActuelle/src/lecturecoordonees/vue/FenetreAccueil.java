@@ -3,8 +3,6 @@ package lecturecoordonees.vue;
 import lecturecoordonees.model.GradientLabel;
 import lecturecoordonees.model.RoundedButton;
 import lecturecoordonees.model.RoundedLabel;
-import lecturecoordonees.vue.FenetreCarte;
-import lecturecoordonees.vue.FenetreLieux;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -13,15 +11,13 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 import javax.swing.BorderFactory;
-import static javax.swing.BorderFactory.createEmptyBorder;
 import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -228,25 +224,23 @@ public class FenetreAccueil extends JFrame {
 
         int largeurContenu = sizeScreen.width - 300;
 
-        RoundedLabel info = new RoundedLabel("<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>", 50, Color.decode("#FFBEBB"));
-        info.setBackground(Color.decode("#FFBEBB"));
-
-        info.setPreferredSize(new Dimension(largeurContenu, 200));
+        String html0 = "<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>";
+        RoundedLabel info0 = createInfoLabel("/imagesAccueil/insa.jpg", html0, Color.decode("#FFBEBB"), largeurContenu);
         gc.gridy = 0;
-        informationsPanel.add(info, gc);
+        informationsPanel.add(info0, gc);
 
-        RoundedLabel info1 = new RoundedLabel("<html><strong>Participez à l'édition 2025 de Mai à vélo</strong><br><em>Du 1 au 31 mai 2025</em></html>", 50, Color.WHITE);
-        info1.setPreferredSize(new Dimension(largeurContenu, 200));
+        String html1 = "<html><strong>Participez à l'édition 2025 de Mai à vélo</strong><br><em>Du 1 au 31 mai 2025</em></html>";
+        RoundedLabel info1 = createInfoLabel("/imagesAccueil/velo.jpg", html1, Color.WHITE, largeurContenu);
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
-        RoundedLabel info2 = new RoundedLabel("<html><strong>Mes alertes</strong><br>Des alertes pour rester informé en direct en cas de perturbation du trafic.<br><u>Se connecter à Mes Alertes</u></html>", 50, Color.WHITE);
-        info2.setPreferredSize(new Dimension(largeurContenu, 100));
+        String html2 = "<html><strong>Mes alertes</strong><br>Des alertes pour rester informé en direct en cas de perturbation du trafic.<br><u>Se connecter à Mes Alertes</u></html>";
+        RoundedLabel info2 = createInfoLabel("/imagesAccueil/imgAlertes.jpeg", html2, Color.WHITE, largeurContenu);
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
-        RoundedLabel info3 = new RoundedLabel("<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>", 50, Color.WHITE);
-        info3.setPreferredSize(new Dimension(largeurContenu, 200));
+        String html3 = "<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>";
+        RoundedLabel info3 = createInfoLabel("/imagesAccueil/imgAgence.jpeg", html3, Color.WHITE, largeurContenu);
         gc.gridy = 3;
         informationsPanel.add(info3, gc);
 
@@ -307,4 +301,36 @@ public class FenetreAccueil extends JFrame {
             }
         });
     }
+
+    private RoundedLabel createInfoLabel(String imagePath, String htmlText, Color bgColor, int largeurContenu) {
+        URL imageUrl = getClass().getResource(imagePath);
+        ImageIcon icon = new ImageIcon(imageUrl.getPath());
+        Image scaledImg = icon.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
+        ImageIcon scaledIcon = new ImageIcon(scaledImg);
+
+        JLabel imageLabel = new JLabel(scaledIcon);
+        JLabel textLabel = new JLabel(htmlText);
+        textLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 0));
+
+        JPanel contentPanel = new JPanel(new BorderLayout());
+        contentPanel.setMinimumSize(new Dimension(300, 600));
+        contentPanel.setOpaque(false);
+        contentPanel.add(imageLabel, BorderLayout.WEST);
+        contentPanel.add(textLabel, BorderLayout.CENTER);
+
+        JPanel paddedPanel = new JPanel(new BorderLayout());
+        paddedPanel.setOpaque(false);
+        paddedPanel.setBorder(BorderFactory.createEmptyBorder(0, 350, 0, 0)); 
+        paddedPanel.add(contentPanel, BorderLayout.CENTER);
+
+        RoundedLabel label = new RoundedLabel("", 50, bgColor);
+        label.setLayout(new BorderLayout());
+        label.add(paddedPanel, BorderLayout.CENTER);
+        label.setPreferredSize(new Dimension(largeurContenu, 270));
+        label.setBackground(bgColor);
+        label.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        return label;
+    }
+
 }
