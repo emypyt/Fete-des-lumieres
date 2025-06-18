@@ -22,10 +22,15 @@ import static org.junit.Assert.*;
 
 public class TestsAlgorithme {
     
+      /**
+     * Initialise l’environnement de test avant chaque méthode.
+     * Charge les points depuis un fichier, initialise les distances
+     * et réinitialise les parcours enregistrés dans la SolutionGlobale.
+     */
      @Before
     public void setup() {
         Fichier fichier = new Fichier();
-        ArrayList<PointCoordonnee> points = LectureCoordonnees.lectureFichier(fichier, "test2.txt");
+        ArrayList<PointCoordonnee> points = LectureCoordonnees.lectureFichier(fichier, "test8.txt");
         LectureCoordonnees.setListe(points);
         LectureCoordonnees.setType(fichier.getEdgeWeightType());
         GestionnaireDistances.MettreAJourDistance();
@@ -38,13 +43,58 @@ public class TestsAlgorithme {
         SolutionGlobale.setMeilleurParcours(new ArrayList<>());
     }
 
-    private boolean memePoint(PointCoordonnee p1, PointCoordonnee p2) {
+    
+    
+    
+     /**
+     * Compare deux points en tenant compte de leur indice, latitude et longitude.
+     * @param p1 premier point
+     * @param p2 second point
+     * @return true s'ils sont identiques, false sinon
+     */
+    public boolean memePoint(PointCoordonnee p1, PointCoordonnee p2) {
         return p1.getIndice() == p2.getIndice()
             && Double.compare(p1.getLatitude(), p2.getLatitude()) == 0
             && Double.compare(p1.getLongitude(), p2.getLongitude()) == 0;
     }
+    
+    
+     /**
+     * Teste que la sous-matrice 5×6 des distances calculées correspond
+     * à une version attendue, avec une tolérance de ±1.0 unité.
+     */
+    @Test
+    public void testSousMatriceDistances() {
+        double inf = Double.POSITIVE_INFINITY;
+        double[][] attendu = {
+        /*          1     2     3     4     5     6   */
+        /* 1 */ {   inf,  508,  500,  311, 1018,  735 },
+        /* 2 */ { 508,    inf,  125,  473, 1525, 1225 },
+        /* 3 */ { 500,  125,    inf,  540, 1515, 1183 },
+        /* 4 */ { 311,  473,  540,    inf, 1156,  979 },
+        /* 5 */ {1018, 1525, 1515, 1156,    inf,  477 }
+    };
 
-    private void verifierCircuitFerme(List<PointCoordonnee> parcours, String nomAlgo) {
+    ArrayList<ArrayList<Double>> mat = GestionnaireDistances.matriceAdjacence;
+
+    // Comparaison avec une tolérance de ±1
+    for (int i = 0; i < attendu.length; i++) {
+        for (int j = 0; j < attendu[i].length; j++) {
+            double calculée = mat.get(i).get(j);
+            assertEquals(attendu[i][j], calculée, 1.0 );
+        }
+    }
+    }
+    
+    /**
+     * Vérifie qu'un parcours est bien formé : non nul, non vide et fermé
+     * (le premier et dernier point doivent être identiques).
+     *
+     * @param parcours liste de points représentant le circuit
+     * @param nomAlgo nom de l’algorithme testé (pour affichage en cas d’erreur)
+     */
+    @Test
+    public void verifierCircuitFerme(List<PointCoordonnee> parcours, String nomAlgo) {
         assertNotNull("Parcours null pour : " + nomAlgo, parcours);
         assertTrue("Parcours vide pour : " + nomAlgo, parcours.size() >= 2);
 
@@ -53,14 +103,21 @@ public class TestsAlgorithme {
 
         assertTrue("Circuit non fermé pour " + nomAlgo, memePoint(depart, arrivee));
     }
-
+    
+    
+     /**
+     * Vérifie que l’algorithme par insertion génère un parcours valide.
+     */
     @Test
     public void testInsertion() {
         Algorithmes.ExecuterAlgorithme("Insertion");
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursInsertion();
         verifierCircuitFerme(parcours, "Insertion");
     }
-
+    
+     /**
+     * Vérifie que l’algorithme glouton génère un parcours valide.
+     */
     @Test
     public void testGlouton() {
         Algorithmes.ExecuterAlgorithme("Glouton");
@@ -68,20 +125,33 @@ public class TestsAlgorithme {
         verifierCircuitFerme(parcours, "Glouton");
     }
 
+     /**
+     * Vérifie que l’algorithme de Christofides simplifié génère un parcours valide.
+     */
     @Test
     public void testChristofides() {
         Algorithmes.ExecuterAlgorithme("Christofides");
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursChristofides();
         verifierCircuitFerme(parcours, "Christofides");
     }
-
+    
+     /**
+     * Vérifie que l’algorithme aléatoire génère un parcours valide.
+     */
     @Test
     public void testAleatoire() {
         Algorithmes.ExecuterAlgorithme("Aleatoire");
         ArrayList<PointCoordonnee> parcours = SolutionGlobale.getParcoursAleatoire();
         verifierCircuitFerme(parcours, "Aleatoire");
     }
-
+    
+    
+    
+     /**
+     * Vérifie que l’algorithme d’optimisation alterne et améliore les parcours
+     * générés par d’autres algorithmes. S’assure également qu’il génère un
+     * circuit valide et performant.
+     */
     @Test
     public void testOptimisation() {
         ArrayList<PointCoordonnee> parcours = Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale();
