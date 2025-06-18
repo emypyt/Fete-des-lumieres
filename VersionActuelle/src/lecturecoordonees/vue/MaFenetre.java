@@ -24,7 +24,7 @@ public class MaFenetre extends JFrame {
     public MaFenetre(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
         super("");
 
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         //this.setLocationRelativeTo(null); 
         this.setVisible(true);
 

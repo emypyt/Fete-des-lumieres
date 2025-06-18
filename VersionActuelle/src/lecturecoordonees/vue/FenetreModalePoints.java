@@ -10,14 +10,17 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import lecturecoordonees.algo.GestionnaireDistances;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 import lecturecoordonees.model.RoundedButton;
@@ -30,12 +33,13 @@ import lecturecoordonees.model.RoundedButton;
  */
 public class FenetreModalePoints extends JDialog {
 
-    private JLabel lPointsAleatoires, lListePoints;
+    private JLabel lPointsAleatoires, lListePoints, ltypepoints;
     private JButton bSoumettre, bParcours;
     private JTextField tfNbPoints;
     private ArrayList<PointCoordonnee> listePoints;
     private JTextArea taListePoints; //pour afficher la liste des points
     private JScrollPane barreNav;
+    private JRadioButton euc, geo;
 
     public FenetreModalePoints(JFrame f) {
         super(f, "Génération de lieux aléatoires", true);
@@ -52,14 +56,21 @@ public class FenetreModalePoints extends JDialog {
      */
     private void initComposants() {
         lPointsAleatoires = new JLabel("Choisissez un nombre de points à générer : ");
-        tfNbPoints = new JTextField(3);
+        ltypepoints = new JLabel("Quel type de points souhaitez-vous ?");
+        tfNbPoints = new JTextField(5);
         bSoumettre = new RoundedButton("Soumettre", 25, "D637A9");
         lListePoints = new JLabel("Liste des points : ");
         taListePoints = new JTextArea(5, 30); // 5 lignes visibles, 30 colonnes
         taListePoints.setEditable(false); //l'utilisateur ne peut pas modifier les pts à la main
         barreNav = new JScrollPane(taListePoints); //barre de scroll
         bParcours = new RoundedButton("Créer un parcours", 25, "D637A9");
-
+        euc = new JRadioButton("euclidien");
+        euc.setSelected(true);
+        geo = new JRadioButton("géographique");
+        ButtonGroup bg = new ButtonGroup();
+        bg.add(euc);
+        bg.add(geo);
+        
         JPanel panneauGlobal = new JPanel();
         panneauGlobal.setLayout(new GridBagLayout());
         GridBagConstraints gc = new GridBagConstraints();
@@ -77,21 +88,34 @@ public class FenetreModalePoints extends JDialog {
         gc.gridx = 2;
         gc.gridy = 0;
         panneauGlobal.add(bSoumettre, gc);
-
+        
         gc.gridx = 0;
         gc.gridy = 1;
+        gc.anchor = GridBagConstraints.WEST;  //pour le mettre bien à gauche
+        panneauGlobal.add(ltypepoints, gc);
+        
+        gc.gridx = 1;
+        gc.gridy = 1;
+        panneauGlobal.add(euc, gc);
+        
+        gc.gridx = 2;
+        gc.gridy = 1;
+        panneauGlobal.add(geo, gc);
+
+        gc.gridx = 0;
+        gc.gridy = 2;
         gc.anchor = GridBagConstraints.WEST;  //pour le mettre bien à gauche
         panneauGlobal.add(lListePoints, gc);
 
         gc.fill = GridBagConstraints.BOTH;
         gc.gridx = 0;
-        gc.gridy = 2;
+        gc.gridy = 3;
         gc.gridwidth = 3;
         panneauGlobal.add(barreNav, gc);
 
         gc.fill = GridBagConstraints.BOTH;
         gc.gridx = 0;
-        gc.gridy = 3;
+        gc.gridy = 4;
         panneauGlobal.add(bParcours, gc);
 
         this.setContentPane(panneauGlobal);
@@ -105,13 +129,26 @@ public class FenetreModalePoints extends JDialog {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int nbPoints = Integer.parseInt(tfNbPoints.getText()); //récupérer le nombre de points saisi par l'utilisateur
-                listePoints = LectureCoordonnees.genererLieuxAleatoires(nbPoints);
+                String type;
+                if(euc.isSelected()){
+                    type = "euc";
+                }else{
+                    type = "geo";
+                }
+                LectureCoordonnees.genererLieuxAleatoires(nbPoints, type);
+                listePoints = LectureCoordonnees.GetListe();
                 taListePoints.setText(""); // on vide avant de remplir
                 for (PointCoordonnee pt : listePoints) {
                     taListePoints.append(pt.toString() + "\n");
                 }
             }
         });
-        dispose();
+        bParcours.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+        
     }
 }

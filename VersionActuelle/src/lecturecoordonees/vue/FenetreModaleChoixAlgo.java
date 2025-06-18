@@ -30,7 +30,7 @@ public class FenetreModaleChoixAlgo extends JDialog {
 
     private JLabel lblChoix, lblOptimisation2, lblOptimisation3;
     private JComboBox comboAlgos;
-    private JButton btGenerer;
+    private JButton btConfirmer;
     private JRadioButton oui2, non2, oui3, non3;
     private String choix;
     private boolean twoOpt, threeOpt;
@@ -90,7 +90,7 @@ public class FenetreModaleChoixAlgo extends JDialog {
         ButtonGroup bg3 = new ButtonGroup(); //pour lier les boutons
         bg3.add(oui3);
         bg3.add(non3);
-        btGenerer = new RoundedButton("Générer", 25, "D637A9");
+        btConfirmer = new RoundedButton("Confirmer", 25, "D637A9");
 
         JPanel panneauGlobal = new JPanel();
         panneauGlobal.setLayout(new GridBagLayout());
@@ -137,13 +137,13 @@ public class FenetreModaleChoixAlgo extends JDialog {
         gc.gridx = 0;
         gc.gridy = 3;
         gc.gridwidth = 3;
-        panneauGlobal.add(btGenerer, gc);
+        panneauGlobal.add(btConfirmer, gc);
 
         this.setContentPane(panneauGlobal);
     }
 
     private void initEcouteurs() {
-        btGenerer.addActionListener(new ActionListener() {
+        btConfirmer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 switch ((String) comboAlgos.getSelectedItem()) {
@@ -175,11 +175,12 @@ public class FenetreModaleChoixAlgo extends JDialog {
                 else{
                     
                 }
-                
                 twoOpt = oui2.isSelected();
                 threeOpt = oui3.isSelected();
+                dispose();
             }
             
         });
+        
     }
 }

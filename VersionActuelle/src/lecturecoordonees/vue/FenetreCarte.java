@@ -284,51 +284,49 @@ public class FenetreCarte extends JFrame {
         });
 
         calculer.addActionListener(new ActionListener() {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (algoChoisi == null || algoChoisi.isEmpty()) {
-            JOptionPane.showMessageDialog(FenetreCarte.this,
-                    "Veuillez d'abord sélectionner un algorithme.",
-                    "Algorithme manquant", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (algoChoisi == null || algoChoisi.isEmpty()) {
+                    JOptionPane.showMessageDialog(FenetreCarte.this,
+                            "Veuillez d'abord sélectionner un algorithme.",
+                            "Algorithme manquant", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
 
-        // Exécute l’algorithme choisi, met à jour SolutionGlobale
-        Algorithmes.ExecuterAlgorithme(algoChoisi);
-        ArrayList<PointCoordonnee> parcoursChoisi = null;
-        // Récupère le parcours spécifique à l’algorithme choisi
-        switch (algoChoisi) {
-        case "Insertion":
-            parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
-            break;
-        case "Glouton":
-             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
-            break;
-        case "Christofides":
-             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
-            break;
-        case "Aleatoire":
-             parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
-            break;
-    }
-        if (opt2) {
-            Algorithmes.twoOpt(parcoursChoisi);
-        }
-        if (opt3) {
-            Algorithmes.threeOpt(parcoursChoisi);
-        }
+                // Exécute l’algorithme choisi, met à jour SolutionGlobale
+                Algorithmes.ExecuterAlgorithme(algoChoisi);
+                ArrayList<PointCoordonnee> parcoursChoisi = null;
+                // Récupère le parcours spécifique à l’algorithme choisi
+                switch (algoChoisi) {
+                    case "Insertion":
+                        parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
+                        break;
+                    case "Glouton":
+                        parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
+                        break;
+                    case "Christofides":
+                        parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
+                        break;
+                    case "Aleatoire":
+                        parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
+                        break;
+                }
+                if (opt2) {
+                    Algorithmes.twoOpt(parcoursChoisi);
+                }
+                if (opt3) {
+                    Algorithmes.threeOpt(parcoursChoisi);
+                }
 
-        if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
-            JOptionPane.showMessageDialog(FenetreCarte.this,
-                    "Aucun parcours généré.",
-                    "Erreur", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        mainContent.afficherParcours(parcoursChoisi);
-        
-    }
-});
+                if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
+                    JOptionPane.showMessageDialog(FenetreCarte.this,
+                            "Aucun parcours généré.",
+                            "Erreur", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                mainContent.afficherParcours(parcoursChoisi);
+            }
+        });
 
     }
 

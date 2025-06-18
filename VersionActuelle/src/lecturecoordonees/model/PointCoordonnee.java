@@ -5,7 +5,7 @@
 package lecturecoordonees.model;
 
 /**
- * Cette classe représente un points avec ses coordonnées
+ * Cette classe représente un point avec ses coordonnées
  *
  * @author p2400407
  */
