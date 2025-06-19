@@ -1,8 +1,6 @@
 package lecturecoordonees.vue;
 
 
-import lecturecoordonees.vue.FenetreCarte;
-import lecturecoordonees.vue.FenetreAccueil;
 import lecturecoordonees.model.RoundedButton;
 import javax.swing.JFrame;
 
@@ -236,6 +234,8 @@ public class FenetreLieux extends JFrame {
         genererPoints.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                new FenetreCarte();
+                FenetreLieux.this.dispose();
                 FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreLieux.this);
             }
         });

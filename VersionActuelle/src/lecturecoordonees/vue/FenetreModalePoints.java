@@ -20,7 +20,6 @@ import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import lecturecoordonees.algo.GestionnaireDistances;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 import lecturecoordonees.model.RoundedButton;

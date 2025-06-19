@@ -83,6 +83,8 @@ public class FenetreCarte extends JFrame {
         initComposants();
 
         this.pack();
+        // evite que le jtextfield ait le focus automatique au démarrage en mettant le focus sur rien
+        this.getRootPane().requestFocusInWindow();
         this.setVisible(true);
     }
 
@@ -156,17 +158,18 @@ public class FenetreCarte extends JFrame {
         choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        sidebar.add(Box.createRigidArea(new Dimension(0, 50))); // marge en haut
+        sidebar.add(Box.createRigidArea(new Dimension(0, 15))); // marge en haut
         sidebar.add(adDepart);
-        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(Box.createRigidArea(new Dimension(0, 30)));
         sidebar.add(choixFichier);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(pointsAleatoires);
+        sidebar.add(Box.createRigidArea(new Dimension(0, 170)));
         sidebar.add(choixAlgo);
 
-        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(Box.createRigidArea(new Dimension(0, 300)));
         sidebar.add(calculer);
-        sidebar.add(Box.createRigidArea(new Dimension(0, 550)));
-        sidebar.add(pointsAleatoires);
+        
 
         initEcouteur();
 

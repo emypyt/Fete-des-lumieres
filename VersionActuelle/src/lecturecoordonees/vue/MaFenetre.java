@@ -4,7 +4,6 @@
  */
 package lecturecoordonees.vue;
 
-import lecturecoordonees.vue.MonComposant;
 import lecturecoordonees.model.PointCoordonnee;
 import java.awt.FlowLayout;
 //import java.awt.Point;
