@@ -60,6 +60,13 @@ public class SolutionGlobale {
         SolutionGlobale.meilleurParcours = meilleurParcours;
     }
 
+    public static void resetParcours() {
+    parcoursAleatoire.clear();
+    parcoursGlouton.clear();
+    parcoursInsertion.clear();
+    parcoursChristofides.clear();
+    meilleurParcours.clear();
+}
     
 
 }

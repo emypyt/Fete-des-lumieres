@@ -56,7 +56,6 @@ public class RoundedLabel extends JLabel {
         g2.dispose();
     }
 
-    // Optionnel : setters pour changer la couleur dynamiquement
     public void setBackgroundColor(Color color) {
         this.backgroundColor = color;
         repaint();

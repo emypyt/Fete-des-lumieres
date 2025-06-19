@@ -254,10 +254,12 @@ public class FenetreCarte extends JFrame {
                         if (liste.isEmpty()) {
                             throw new IllegalArgumentException("Le fichier ne contient aucun point valide.");
                         }
-                        LectureCoordonnees.setListe(liste);
-                        LectureCoordonnees.setType(fic.getEdgeWeightType());
+                        LectureCoordonnees.setListe(liste);                // stocke la nouvelle liste
+                        LectureCoordonnees.setType(fic.getEdgeWeightType());// mémorise le type GEO / EUC_2D
+                        GestionnaireDistances.MettreAJourDistance();       //(re)génère la matrice
+                        SolutionGlobale.resetParcours(); // Réinitialise les parcours
 
-                        GestionnaireDistances.MettreAJourDistance();
+                        resetAffichageParDefaut();
 
                         JOptionPane.showMessageDialog(FenetreCarte.this,
                                 "Fichier importé avec succès.\nNombre de points : " + liste.size(),
@@ -295,11 +297,9 @@ public class FenetreCarte extends JFrame {
                             "Algorithme manquant", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
-
-                // Exécute l’algorithme choisi, met à jour SolutionGlobale
+                // Exécute l’algorithme choisi
                 Algorithmes.ExecuterAlgorithme(algoChoisi);
                 ArrayList<PointCoordonnee> parcoursChoisi = null;
-                // Récupère le parcours spécifique à l’algorithme choisi
                 switch (algoChoisi) {
                     case "Insertion":
                         parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
@@ -314,12 +314,6 @@ public class FenetreCarte extends JFrame {
                         parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
                         break;
                 }
-                if (opt2) {
-                    Algorithmes.twoOpt(parcoursChoisi);
-                }
-                if (opt3) {
-                    Algorithmes.threeOpt(parcoursChoisi);
-                }
 
                 if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
                     JOptionPane.showMessageDialog(FenetreCarte.this,
@@ -327,16 +321,67 @@ public class FenetreCarte extends JFrame {
                             "Erreur", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
-                //NE FONCTIONNE PAS
-                //la carte ne s'affiche pas
 
-                mainContent = new CartePanel();
-                mainPanel.add(mainContent, BorderLayout.CENTER);
+                // Optimisations
+                if (opt2) {
+                    Algorithmes.twoOpt(parcoursChoisi);
+                }
+                if (opt3) {
+                    Algorithmes.threeOpt(parcoursChoisi);
+                }
 
-                mainContent.afficherParcours(parcoursChoisi);
+                // 🔍 Choix d'affichage selon type
+                String typeCoord = LectureCoordonnees.getTypeCoordonnee();
+                ArrayList<PointCoordonnee> tousLesPoints = LectureCoordonnees.GetListe();
+                System.out.println(typeCoord);
+                if (typeCoord.equalsIgnoreCase("EUC_2D")) {
+                    afficherNouveauParcoursEuclidien(tousLesPoints, parcoursChoisi);  // Affichage 2D personnalisé
+                } else {
+                    afficherNouveauParcoursGeo(parcoursChoisi);       // Affichage cartographique
+                }
+
             }
         });
 
+    }
+
+    private void afficherNouveauParcoursGeo(ArrayList<PointCoordonnee> parcours) {
+        mainPanel.removeAll(); // Supprime tout (carte précédente + sidebar)
+        mainPanel.add(sidebar, BorderLayout.EAST);
+        mainContent = new CartePanel(); // Crée un nouveau panneau vide
+        mainPanel.add(mainContent, BorderLayout.CENTER);
+        mainContent.afficherParcours(parcours); // Affiche les nouvelles données
+        mainPanel.revalidate();
+        mainPanel.repaint();
+    }
+
+    private void afficherNouveauParcoursEuclidien(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
+        mainPanel.removeAll(); // Supprime carte précédente + sidebar
+        mainPanel.add(sidebar, BorderLayout.EAST);
+
+        MonComposant composant = new MonComposant(liste, parcours);
+        JPanel panneau2D = new JPanel(new FlowLayout());
+        panneau2D.add(composant);
+
+        mainPanel.add(panneau2D, BorderLayout.CENTER);
+        mainPanel.revalidate();
+        mainPanel.repaint();
+    }
+
+    /**
+     * Réinitialise le contenu central du mainPanel en supprimant tout sauf la
+     * sidebar, et affiche un message d’attente.
+     */
+    private void resetAffichageParDefaut() {
+        mainPanel.removeAll(); // Supprime tout (y compris ancienne carte)
+        mainPanel.add(sidebar, BorderLayout.EAST); // Réattache la sidebar
+
+        JPanel pano = new JPanel(new FlowLayout());
+        pano.add(new JLabel("Veuillez sélectionner un algorithme et calculer un parcours."));
+        mainPanel.add(pano, BorderLayout.CENTER);
+
+        mainPanel.revalidate();
+        mainPanel.repaint();
     }
 
 }
