@@ -27,7 +27,6 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.UIManager;
 
@@ -230,17 +229,17 @@ public class FenetreAccueil extends JFrame {
         informationsPanel.add(info0, gc);
 
         String html1 = "<html><strong>Participez à l'édition 2025 de Mai à vélo</strong><br><em>Du 1 au 31 mai 2025</em></html>";
-        RoundedLabel info1 = createInfoLabel("/imagesAccueil/velo.jpg", html1, Color.WHITE, largeurContenu);
+        RoundedLabel info1 = createInfoLabel("/imagesAccueil/velo.png", html1, Color.WHITE, largeurContenu);
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
         String html2 = "<html><strong>Mes alertes</strong><br>Des alertes pour rester informé en direct en cas de perturbation du trafic.<br><u>Se connecter à Mes Alertes</u></html>";
-        RoundedLabel info2 = createInfoLabel("/imagesAccueil/imgAlertes.jpeg", html2, Color.WHITE, largeurContenu);
+        RoundedLabel info2 = createInfoLabel("/imagesAccueil/alertes.png", html2, Color.WHITE, largeurContenu);
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
         String html3 = "<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>";
-        RoundedLabel info3 = createInfoLabel("/imagesAccueil/imgAgence.jpeg", html3, Color.WHITE, largeurContenu);
+        RoundedLabel info3 = createInfoLabel("/imagesAccueil/agence.png", html3, Color.WHITE, largeurContenu);
         gc.gridy = 3;
         informationsPanel.add(info3, gc);
 

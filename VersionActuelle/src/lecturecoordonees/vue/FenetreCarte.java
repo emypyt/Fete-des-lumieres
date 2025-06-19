@@ -1,14 +1,13 @@
 package lecturecoordonees.vue;
 
 import lecturecoordonees.model.CartePanel;
-import lecturecoordonees.vue.FenetreAccueil;
 import lecturecoordonees.model.RoundedButton;
 import lecturecoordonees.model.RoundedTextField;
-import lecturecoordonees.vue.FenetreLieux;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -17,7 +16,6 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.io.File;
 import java.util.ArrayList;
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -31,7 +29,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import lecturecoordonees.algo.Algorithmes;
 import lecturecoordonees.algo.GestionnaireDistances;
 import lecturecoordonees.core.LectureCoordonnees;
@@ -68,6 +65,7 @@ public class FenetreCarte extends JFrame {
     private CartePanel mainContent;
 
     private Dimension sizeScreen;
+    JPanel mainPanel;
 
     private String algoChoisi = null;
     private boolean opt2 = false;
@@ -132,7 +130,7 @@ public class FenetreCarte extends JFrame {
      * Initialise les composants de la page
      */
     private void initComposants() {
-        JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel = new JPanel(new BorderLayout());
 
         //barre latérale
         sidebar = new JPanel();
@@ -172,9 +170,14 @@ public class FenetreCarte extends JFrame {
 
         initEcouteur();
 
-        mainContent = new CartePanel();
+        JPanel pano = new JPanel();
+        pano.setLayout(new FlowLayout());
+        JLabel lb = new JLabel("Veuillez importer un fichier ou bien générer des points aléatoirement.");
+        pano.add(lb);
 
-        mainPanel.add(mainContent, BorderLayout.WEST);
+//        mainContent = new CartePanel();
+//        mainPanel.add(mainContent, BorderLayout.WEST);
+        mainPanel.add(pano, BorderLayout.CENTER);
         mainPanel.add(sidebar, BorderLayout.EAST);
 
         this.setContentPane(mainPanel);
@@ -324,6 +327,12 @@ public class FenetreCarte extends JFrame {
                             "Erreur", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
+                //NE FONCTIONNE PAS
+                //la carte ne s'affiche pas
+
+                mainContent = new CartePanel();
+                mainPanel.add(mainContent, BorderLayout.CENTER);
+
                 mainContent.afficherParcours(parcoursChoisi);
             }
         });
