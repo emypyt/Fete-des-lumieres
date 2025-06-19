@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package lecturecoordonees.model;
 
 import java.awt.BasicStroke;
@@ -17,48 +13,60 @@ import org.jxmapviewer.JXMapViewer;
 import org.jxmapviewer.viewer.GeoPosition;
 
 /**
- *
- * @author jorda
+ * Peintre personnalisé pour tracer un itinéraire et afficher les indices des
+ * points.
  */
 public class TraceurItineraire implements Painter<JXMapViewer> {
 
-    private final List<GeoPosition> positions;
+    private final List<PointCoordonnee> points; // On stocke les objets complets pour avoir accès à l'indice
 
-    public TraceurItineraire(List<GeoPosition> positions) {
-        this.positions = positions;
+    public TraceurItineraire(List<PointCoordonnee> points) {
+        this.points = points;
     }
 
     @Override
     public void paint(Graphics2D g2d, JXMapViewer carte, int largeur, int hauteur) {
         Graphics2D g = (Graphics2D) g2d.create();
+        g.setStroke(new BasicStroke(3));
+        g.setColor(Color.RED);
 
-        // Récupération des coordonnées du viewport (la zone visible)
         Rectangle viewport = carte.getViewportBounds();
-
-        // Conversion des positions géographiques en coordonnées pixels relatives au viewport
         List<Point2D> listePixels = new ArrayList<>();
-        for (GeoPosition position : positions) {
-            Point2D ptPixel = carte.getTileFactory().geoToPixel(position, carte.getZoom());
-            // Soustraction du coin supérieur gauche du viewport pour rester dans la zone visible
-            ptPixel.setLocation(ptPixel.getX() - viewport.getX(), ptPixel.getY() - viewport.getY());
-            listePixels.add(ptPixel);
+
+        // Conversion en coordonnée pixel
+        for (PointCoordonnee p : points) {
+            GeoPosition geo = new GeoPosition(p.getLatitude(), p.getLongitude());
+            Point2D pixel = carte.getTileFactory().geoToPixel(geo, carte.getZoom());
+            pixel.setLocation(pixel.getX() - viewport.getX(), pixel.getY() - viewport.getY());
+            listePixels.add(pixel);
         }
 
-        // Dessin du tracé et des points
-        g.setStroke(new BasicStroke(3));
+        // Dessin des traits et des points + indices
+        for (int i = 0; i < listePixels.size(); i++) {
+            Point2D pt = listePixels.get(i);
+            int x = (int) pt.getX();
+            int y = (int) pt.getY();
 
-        for (int i = 0; i < listePixels.size() - 1; i++) {
-            Point2D p1 = listePixels.get(i);
-            Point2D p2 = listePixels.get(i + 1);
+           
+            // Cercle
+             if (i == 0) {
+                g.setColor(Color.BLACK); // Premier point en noir
+            } else {
+                g.setColor(Color.BLUE);  // Les autres en bleu
+            }
+            g.fillOval(x - 5, y - 5, 10, 10);
 
-            // Tracer les cercles bleus aux points
-            g.setColor(Color.BLUE);
-            g.fillOval((int) p1.getX() - 5, (int) p1.getY() - 5, 10, 10);
-            g.fillOval((int) p2.getX() - 5, (int) p2.getY() - 5, 10, 10);
+            // Indice du point (venant de pointCoordonnee)
+            g.setColor(Color.BLACK);
+            int indice = points.get(i).getIndice();
+            g.drawString(String.valueOf(indice), x - 4, y - 7);
 
-            // Tracer la ligne rouge entre les points
-            g.setColor(Color.RED);
-            g.draw(new Line2D.Double(p1, p2));
+            // Ligne avec le suivant
+            if (i < listePixels.size() - 1) {
+                Point2D suivant = listePixels.get(i + 1);
+                g.setColor(Color.RED);
+                g.draw(new Line2D.Double(pt, suivant));
+            }
         }
 
         g.dispose();

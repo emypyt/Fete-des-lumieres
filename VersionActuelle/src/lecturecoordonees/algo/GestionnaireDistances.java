@@ -10,7 +10,7 @@ import lecturecoordonees.model.PointCoordonnee;
 
 /**
  * Cette classe fournit des méthodes pour gérer les distances entre les points
- * en calculant ces distances et en générant une matrice d'adjacence.
+ en calculant ces distances et en générant une matrice distance'adjacence.
  *
  * @author Jordan
  * @author Emy
@@ -25,7 +25,7 @@ public class GestionnaireDistances {
 
     /**
      * Retourne la distance entre deux points à partir de la matrice
-     * d'adjacence.
+ distance'adjacence.
      *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
@@ -38,7 +38,7 @@ public class GestionnaireDistances {
 
     /**
      * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir la
-     * matrice d'adjacence)
+ matrice distance'adjacence)
      *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
@@ -99,8 +99,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Calcule le poids total d'un parcours en faisant la somme des distances
-     * entre chaque point
+     * Calcule le poids total distance'un parcours en faisant la somme des distances
+ entre chaque point
      *
      * @param liste liste de points modélisant le parcours
      * @return distance, le poids total
@@ -122,8 +122,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Met à jour la matrice d'adjacence contenant les distances entre tous les
-     * points de la liste.
+     * Met à jour la matrice distance'adjacence contenant les distances entre tous les
+ points de la liste.
      */
     public static void MettreAJourDistance() {
         matriceAdjacence.clear();
@@ -144,27 +144,27 @@ public class GestionnaireDistances {
 
     /**
      *
-     * @param pNew
+     * @param pNouveau
      */
-    public static void ajouterPointEtMettreAJour(PointCoordonnee pNew) {
+    public static void ajouterPointEtMettreAJour(PointCoordonnee pNouveau) {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
-        liste.add(pNew);
+        liste.add(pNouveau);
         int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
 
-        // On construit la nouvelle ligne pour pNew
+        // On construit la nouvelle ligne pour pNouveau
         ArrayList<Double> ligneNew = new ArrayList<>();
         for (PointCoordonnee pAncien : liste) {
-            double d = calculDistance(pNew, pAncien, LectureCoordonnees.getTypeCoordonnee());
+            double d = calculDistance(pNouveau, pAncien, LectureCoordonnees.getTypeCoordonnee());
             ligneNew.add(d);
         }
         // On ajoute la ligne du nouveau point
         matriceAdjacence.add(ligneNew);
 
-        // Pour chaque ligne existante 0..(n-1), on ajoute la distance vers pNew
+        // Pour chaque ligne existante 0..(n-1), on ajoute la distance vers pNouveau
         for (int i = 0; i < nouveauIdx; i++) {
             PointCoordonnee pAnc = liste.get(i);
-            double d = calculDistance(pAnc, pNew, LectureCoordonnees.getTypeCoordonnee());
-            matriceAdjacence.get(i).add(d);
+            double distance = calculDistance(pAnc, pNouveau, LectureCoordonnees.getTypeCoordonnee());
+            matriceAdjacence.get(i).add(distance);
         }
 
         // Normalisation de la diagonale pour que distance(p, p) = 0

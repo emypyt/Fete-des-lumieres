@@ -10,13 +10,16 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 //import java.awt.Point;
 import java.awt.Toolkit;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import javax.swing.JComponent;
+import javax.swing.SwingUtilities;
 
 /**
  * Cette classe crée un composant qui affiche une parcours avec des points
  * reliés entre eux
- * 
+ *
  *
  * @author leiaquilichini
  */
@@ -25,6 +28,7 @@ public class MonComposant extends JComponent {
     private ArrayList<PointCoordonnee> listeOriginale;
     private ArrayList<PointCoordonnee> listeParcours;
     private ArrayList<PointCoordonnee> listeEchelle;
+    private ArrayList<PointCoordonnee> pointsAjoutesManuellement = new ArrayList<>();
     private double coeff;
 
     public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
@@ -40,7 +44,6 @@ public class MonComposant extends JComponent {
         double coeffHauteur = (double) ecran.height * 0.8 / max.height;
 
         coeff = Math.min(coeffLargeur, coeffHauteur);
-        System.out.println("COEFFICIENT : " + coeff);
 
         for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
@@ -49,7 +52,44 @@ public class MonComposant extends JComponent {
             listeEchelle.add(new PointCoordonnee(indice, x, y));
         }
 
-        this.setPreferredSize(new Dimension((int) (max.width * coeff), (int) (max.height * coeff)));
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (SwingUtilities.isRightMouseButton(e)) {
+                    int x = e.getX();
+                    int y = e.getY();
+
+                    // Conversion écran en coordonnées logiques (en divisant par le coefficient)
+                    double xOriginal = x / coeff;
+                    double yOriginal = y / coeff;
+
+                    int nouvelIndice = listeOriginale.size() + 1;
+                    PointCoordonnee nouveau = new PointCoordonnee(nouvelIndice, xOriginal, yOriginal);
+
+                    // Ajout à la liste des points ajoutés manuellement
+                    pointsAjoutesManuellement.add(new PointCoordonnee(nouvelIndice, x, y));
+                    // Ajout dans la matrice de distances
+
+                    lecturecoordonees.algo.GestionnaireDistances.ajouterPointEtMettreAJour(nouveau);
+
+                    repaint();
+
+                }
+            }
+        });
+
+        // Récupère la taille de l'ecran
+        Dimension tailleEcran = Toolkit.getDefaultToolkit().getScreenSize();
+
+        // Définit un facteur de mise à l’echelle (ex: 80% de la taille de l'ecran)
+        double facteurEchelle = 0.8;
+
+        // Calcule les dimensions à utiliser pour le composant
+        int largeurComposant = (int) (tailleEcran.width * facteurEchelle);
+        int hauteurComposant = (int) (tailleEcran.height * facteurEchelle);
+
+        // Applique la taille calculée comme taille préférée
+        this.setPreferredSize(new Dimension(largeurComposant, hauteurComposant));
     }
 
     public ArrayList<PointCoordonnee> GetListeOriginale() {
@@ -105,6 +145,17 @@ public class MonComposant extends JComponent {
 
             }
         }
+
+        // Affiche les points ajoutés à la volée (sans traits)
+        for (PointCoordonnee p : pointsAjoutesManuellement) {
+            int x = (int) p.getLatitude();  // ici déjà en pixels
+            int y = (int) p.getLongitude();
+
+            g.setColor(Color.RED);
+            g.fillOval(x - rayon, y - rayon, diametre_cercle, diametre_cercle);
+            g.setColor(Color.BLACK);
+            g.drawString(String.valueOf(p.getIndice()), x - 3, y + 4);
+        }
     }
 
     /**
@@ -129,4 +180,5 @@ public class MonComposant extends JComponent {
 
         return new Dimension((int) max_x + 1, (int) max_y + 1);
     }
+    
 }

@@ -187,6 +187,9 @@ public class FenetreCarte extends JFrame {
      * Initialise les écouteurs
      */
     private void initEcouteur() {
+        
+        
+        
         adDepart.addFocusListener(new FocusAdapter() {
             @Override
             /**
@@ -333,7 +336,6 @@ public class FenetreCarte extends JFrame {
                 // 🔍 Choix d'affichage selon type
                 String typeCoord = LectureCoordonnees.getTypeCoordonnee();
                 ArrayList<PointCoordonnee> tousLesPoints = LectureCoordonnees.GetListe();
-                System.out.println(typeCoord);
                 if (typeCoord.equalsIgnoreCase("EUC_2D")) {
                     afficherNouveauParcoursEuclidien(tousLesPoints, parcoursChoisi);  // Affichage 2D personnalisé
                 } else {
