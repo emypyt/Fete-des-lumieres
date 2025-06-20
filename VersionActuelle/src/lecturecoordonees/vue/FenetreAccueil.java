@@ -43,28 +43,30 @@ import javax.swing.UIManager;
 public class FenetreAccueil extends JFrame {
 
     //menu
-    private JMenuBar barreMenu = new JMenuBar();
-    private JMenu menu1 = new JMenu("=");
-    private JMenuItem marche = new JMenuItem("Marche");
-    private JMenuItem velo = new JMenuItem("Vélo");
-    private JMenuItem transports = new JMenuItem("Transports en commun");
-    private JMenuItem voiture = new JMenuItem("Voiture");
-    private JMenuItem perturbations = new JMenuItem("Perturbations");
-    private JMenuItem actualites = new JMenuItem("Toutes les actualités");
-    private JMenuItem pollution = new JMenuItem("Dispositif pic de pollution");
-    private JMenuItem stadium = new JMenuItem("Groupama Stadium : les accès");
-    private JMenuItem presquile = new JMenuItem("Presqu'île : les accès");
-    private JMenuItem zfe = new JMenuItem("Site ZFE");
-    private JMenuItem agence = new JMenuItem("L'Agence des Mobilités");
-    private JMenuItem alertes = new JMenuItem("Les alertes");
-    private JMenu carte = new JMenu("Carte");
-    private JMenu travaux = new JMenu("Travaux");
-    private JMenu professionnels = new JMenu("Professionnels");
-    private JMenu feteDesLumieres = new JMenu("Fête des Lumières");
-    private JMenuItem itemLieux = new JMenuItem("Voir les lieux");
-    private JMenuItem itemParcours = new JMenuItem("Créer un parcours");
+    private final JMenuBar barreMenu = new JMenuBar();
+    private final JMenu logoAgence = new JMenu();
+    private final JMenu logoMetropole = new JMenu();
+    private final JMenu menu1 = new JMenu("=");
+    private final JMenuItem marche = new JMenuItem("Marche");
+    private final JMenuItem velo = new JMenuItem("Vélo");
+    private final JMenuItem transports = new JMenuItem("Transports en commun");
+    private final JMenuItem voiture = new JMenuItem("Voiture");
+    private final JMenuItem perturbations = new JMenuItem("Perturbations");
+    private final JMenuItem actualites = new JMenuItem("Toutes les actualités");
+    private final JMenuItem pollution = new JMenuItem("Dispositif pic de pollution");
+    private final JMenuItem stadium = new JMenuItem("Groupama Stadium : les accès");
+    private final JMenuItem presquile = new JMenuItem("Presqu'île : les accès");
+    private final JMenuItem zfe = new JMenuItem("Site ZFE");
+    private final JMenuItem agence = new JMenuItem("L'Agence des Mobilités");
+    private final JMenuItem alertes = new JMenuItem("Les alertes");
+    private final JMenu carte = new JMenu("Carte");
+    private final JMenu travaux = new JMenu("Travaux");
+    private final JMenu professionnels = new JMenu("Professionnels");
+    private final JMenu feteDesLumieres = new JMenu("Fête des Lumières");
+    private final JMenuItem itemLieux = new JMenuItem("Voir les lieux");
+    private final JMenuItem itemParcours = new JMenuItem("Créer un parcours");
 
-    private Dimension sizeScreen;
+    private final Dimension sizeScreen;
 
     //header
     private ImageIcon imageFond;
@@ -114,9 +116,10 @@ public class FenetreAccueil extends JFrame {
             menu1.add(i);
         }
 
-        JMenu logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoAgence.setOpaque(true);
+        logoAgence.setBackground(Color.WHITE);
         logoAgence.setIcon(new ImageIcon(scaledImg));
 
         JMenuItem[] itemmsFete = {itemLieux, itemParcours};
@@ -126,9 +129,10 @@ public class FenetreAccueil extends JFrame {
             feteDesLumieres.add(item);
         }
 
-        JMenu logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoMetropole.setOpaque(true);
+        logoMetropole.setBackground(Color.WHITE);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
 
         JMenu[] menusGauche = {menu1, logoAgence};
@@ -319,7 +323,7 @@ public class FenetreAccueil extends JFrame {
 
         JPanel paddedPanel = new JPanel(new BorderLayout());
         paddedPanel.setOpaque(false);
-        paddedPanel.setBorder(BorderFactory.createEmptyBorder(0, 350, 0, 0)); 
+        paddedPanel.setBorder(BorderFactory.createEmptyBorder(0, 350, 0, 0));
         paddedPanel.add(contentPanel, BorderLayout.CENTER);
 
         RoundedLabel label = new RoundedLabel("", 50, bgColor);
@@ -331,5 +335,4 @@ public class FenetreAccueil extends JFrame {
 
         return label;
     }
-
 }

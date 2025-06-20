@@ -1,6 +1,5 @@
 package lecturecoordonees.vue;
 
-
 import lecturecoordonees.model.RoundedButton;
 import javax.swing.JFrame;
 
@@ -8,7 +7,6 @@ import javax.swing.JFrame;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 /**
  * Cette classe implémente l'interface de la page contenant la liste des lieux
  *
@@ -19,6 +17,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 public class FenetreLieux extends JFrame {
@@ -85,8 +85,8 @@ public class FenetreLieux extends JFrame {
             LieuFete lieu = lieux.get(index);
 
             JPanel carteLieu = createCard(lieu);
-            gc.gridx = j;       
-            gc.gridy = i;       
+            gc.gridx = j;
+            gc.gridy = i;
             gc.insets = new Insets(10, 10, 10, 10);
             gc.fill = GridBagConstraints.BOTH;
             content.add(carteLieu, gc);
@@ -105,16 +105,16 @@ public class FenetreLieux extends JFrame {
 
         gc.gridx = 0;
         gc.gridy = i;
-        gc.gridwidth = 2; 
+        gc.gridwidth = 2;
         gc.insets = new Insets(20, 0, 20, 0);
-        gc.anchor = GridBagConstraints.CENTER; 
+        gc.anchor = GridBagConstraints.CENTER;
         gc.fill = GridBagConstraints.NONE;
 
         gc.gridy = i + 1;
         gc.gridwidth = 1;
         genererPoints = new RoundedButton("Générer des lieux aléatoirement", 25, "D637A9");
         content.add(genererPoints, gc);
-        
+
         gc.gridx = 1;
         parcours = new RoundedButton("Créer un parcours", 25, "D637A9");
         content.add(parcours, gc);
@@ -136,28 +136,32 @@ public class FenetreLieux extends JFrame {
         logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
-        logoAgence.setIcon(new ImageIcon(scaledImg));
+        logoAgence.setOpaque(true);
+        logoAgence.setBackground(Color.WHITE);
         barreMenu.add(logoAgence);
 
-        
+        logoAgence.setIcon(new ImageIcon(scaledImg));
+
         barreMenu.add(feteDesLumieres);
         itemParcours.setForeground(Color.WHITE);
         itemParcours.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemParcours);
-        
+
         logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoMetropole.setOpaque(true);
+        logoMetropole.setBackground(Color.WHITE);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
 
         barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
-        
+
         JMenu[] menus = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
         for (JMenu menu : menus) {
             menu.setForeground(Color.WHITE);
             barreMenu.add(menu);
         }
-        
+
         //police
         Font policeMenu = new Font("Segoe UI", Font.BOLD, 16);
         carte.setFont(policeMenu);
@@ -169,6 +173,7 @@ public class FenetreLieux extends JFrame {
 
     /**
      * Crée un panneau contenant un lieu
+     *
      * @param lieu
      * @return card, le panneau terminé
      */
@@ -219,18 +224,36 @@ public class FenetreLieux extends JFrame {
      */
     private void initEcouteurs() {
         parcours.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 new FenetreCarte();
                 FenetreLieux.this.dispose();
             }
         });
 
-        logoAgence.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
+        logoAgence.addMouseListener(new MouseAdapter() {
+            /**
+             * Ouvre la FenetreAcceuil() quand le logo Agence est cliqué
+             */
+            @Override
+            public void mouseClicked(MouseEvent e) {
                 new FenetreAccueil();
                 FenetreLieux.this.dispose();
             }
         });
+
+        itemParcours.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreLieux() quand le bouton "Voir les lieux" du menu
+             * est cliqué
+             */
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new FenetreCarte();
+                FenetreLieux.this.dispose();
+            }
+        });
+
         genererPoints.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -239,15 +262,17 @@ public class FenetreLieux extends JFrame {
                 FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreLieux.this);
             }
         });
-
     }
-     /**
-      * Cette classe représente un lieu où un évènement a lieu
-      */
+
+    /**
+     * Cette classe représente un lieu où un évènement a lieu
+     */
     private static class LieuFete {
+
         String nom;
         String description;
         java.net.URL imageUrl;
+
         public LieuFete(String nom, String description, java.net.URL imageUrl) {
             this.nom = nom;
             this.description = description;
@@ -257,9 +282,10 @@ public class FenetreLieux extends JFrame {
 
     /**
      * Met une image de fond avec un effet de scroll
-     * @param contenu, ce qui sera sur l'image de fond soit le contenu de la 
+     *
+     * @param contenu, ce qui sera sur l'image de fond soit le contenu de la
      * page
-     * @return wrapper, un panneau contenant l'image de fond et le contenu 
+     * @return wrapper, un panneau contenant l'image de fond et le contenu
      */
     private JPanel FondAvecScroll(JComponent contenu) {
         Image image = new ImageIcon(getClass().getResource("/imagesFond/fondLieux.jpeg")).getImage();

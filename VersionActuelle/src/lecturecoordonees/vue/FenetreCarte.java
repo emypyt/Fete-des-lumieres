@@ -14,6 +14,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.ArrayList;
 import javax.swing.Box;
@@ -49,14 +51,14 @@ import lecturecoordonees.model.PointCoordonnee;
 public class FenetreCarte extends JFrame {
 
     //menu
-    private JMenuBar barreMenu = new JMenuBar();
-    private JMenu logoAgence;
-    private JMenu logoMetropole;
-    private JMenu carte = new JMenu("Carte");
-    private JMenu travaux = new JMenu("Travaux");
-    private JMenu professionnels = new JMenu("Professionnels");
-    private JMenu feteDesLumieres = new JMenu("Fête des Lumières");
-    private JMenuItem itemLieux = new JMenuItem("Voir les lieux");
+    private final JMenuBar barreMenu = new JMenuBar();
+    private final JMenu logoAgence = new JMenu();
+    private final JMenu logoMetropole = new JMenu();
+    private final JMenu carte = new JMenu("Carte");
+    private final JMenu travaux = new JMenu("Travaux");
+    private final JMenu professionnels = new JMenu("Professionnels");
+    private final JMenu feteDesLumieres = new JMenu("Fête des Lumières");
+    private final JMenuItem itemLieux = new JMenuItem("Voir les lieux");
 
     //sidebar
     private JPanel sidebar;
@@ -64,8 +66,8 @@ public class FenetreCarte extends JFrame {
     private JButton calculer, choixAlgo, choixFichier, pointsAleatoires;
     private CartePanel mainContent;
 
-    private Dimension sizeScreen;
-    JPanel mainPanel;
+    private final Dimension sizeScreen;
+    private JPanel mainPanel;
 
     private String algoChoisi = null;
     private boolean opt2 = false;
@@ -81,6 +83,7 @@ public class FenetreCarte extends JFrame {
 
         initMenu();
         initComposants();
+        initEcouteur();
 
         this.pack();
         // evite que le jtextfield ait le focus automatique au démarrage en mettant le focus sur rien
@@ -95,9 +98,10 @@ public class FenetreCarte extends JFrame {
         this.setJMenuBar(barreMenu);
         barreMenu.setBackground(Color.decode("#D44239"));
 
-        logoAgence = new JMenu();
         Image img = new ImageIcon(getClass().getResource("/imagesMenu/agencemobilites.png")).getImage();
         Image scaledImg = img.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoAgence.setOpaque(true);
+        logoAgence.setBackground(Color.WHITE);
         logoAgence.setIcon(new ImageIcon(scaledImg));
         barreMenu.add(logoAgence);
 
@@ -106,9 +110,10 @@ public class FenetreCarte extends JFrame {
         itemLieux.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemLieux);
 
-        logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
+        logoMetropole.setOpaque(true);
+        logoMetropole.setBackground(Color.WHITE);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
 
         barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
@@ -143,7 +148,7 @@ public class FenetreCarte extends JFrame {
         Dimension fieldSize = new Dimension(270, 30);
 
         adDepart = new RoundedTextField("Lieu de départ", 30);
-        adDepart.setMaximumSize(fieldSize);
+        adDepart.setMaximumSize(new Dimension(270, 45));
         adDepart.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         calculer = new RoundedButton("Partir maintenant", 25, "D44239");
@@ -158,7 +163,7 @@ public class FenetreCarte extends JFrame {
         choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        sidebar.add(Box.createRigidArea(new Dimension(0, 15))); // marge en haut
+        sidebar.add(Box.createRigidArea(new Dimension(0, 15)));
         sidebar.add(adDepart);
         sidebar.add(Box.createRigidArea(new Dimension(0, 30)));
         sidebar.add(choixFichier);
@@ -169,17 +174,12 @@ public class FenetreCarte extends JFrame {
 
         sidebar.add(Box.createRigidArea(new Dimension(0, 300)));
         sidebar.add(calculer);
-        
-
-        initEcouteur();
 
         JPanel pano = new JPanel();
         pano.setLayout(new FlowLayout());
         JLabel lb = new JLabel("Veuillez importer un fichier ou bien générer des points aléatoirement.");
         pano.add(lb);
 
-//        mainContent = new CartePanel();
-//        mainPanel.add(mainContent, BorderLayout.WEST);
         mainPanel.add(pano, BorderLayout.CENTER);
         mainPanel.add(sidebar, BorderLayout.EAST);
 
@@ -190,9 +190,7 @@ public class FenetreCarte extends JFrame {
      * Initialise les écouteurs
      */
     private void initEcouteur() {
-        
-        
-        
+
         adDepart.addFocusListener(new FocusAdapter() {
             @Override
             /**
@@ -220,21 +218,24 @@ public class FenetreCarte extends JFrame {
              * Ouvre la FenetreLieux() quand le bouton "Voir les lieux" du menu
              * est cliqué
              */
+            @Override
             public void actionPerformed(ActionEvent e) {
                 new FenetreLieux();
                 FenetreCarte.this.dispose();
             }
         });
 
-        logoAgence.addActionListener(new ActionListener() {
+        logoAgence.addMouseListener(new MouseAdapter() {
             /**
-             * Retourne à la FenetreAccueil() lorsque le logo est cliqué
+             * Ouvre la FenetreAcceuil() quand le logo Agence est cliqué
              */
-            public void actionPerformed(ActionEvent e) {
+            @Override
+            public void mouseClicked(MouseEvent e) {
                 new FenetreAccueil();
                 FenetreCarte.this.dispose();
             }
         });
+
         pointsAleatoires.addActionListener(new ActionListener() {
             @Override
             /**
@@ -249,7 +250,7 @@ public class FenetreCarte extends JFrame {
         choixFichier.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                JFileChooser selecteurFichier = new JFileChooser();
+                JFileChooser selecteurFichier = new JFileChooser(new File("."));
                 int result = selecteurFichier.showOpenDialog(FenetreCarte.this);
 
                 if (result == JFileChooser.APPROVE_OPTION) {
@@ -279,6 +280,7 @@ public class FenetreCarte extends JFrame {
                 }
             }
         });
+
         choixAlgo.addActionListener(new ActionListener() {
             @Override
             /**
@@ -320,14 +322,12 @@ public class FenetreCarte extends JFrame {
                         parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
                         break;
                 }
-
                 if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
                     JOptionPane.showMessageDialog(FenetreCarte.this,
                             "Aucun parcours généré.",
                             "Erreur", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
-
                 // Optimisations
                 if (opt2) {
                     Algorithmes.twoOpt(parcoursChoisi);
@@ -335,7 +335,6 @@ public class FenetreCarte extends JFrame {
                 if (opt3) {
                     Algorithmes.threeOpt(parcoursChoisi);
                 }
-
                 // 🔍 Choix d'affichage selon type
                 String typeCoord = LectureCoordonnees.getTypeCoordonnee();
                 ArrayList<PointCoordonnee> tousLesPoints = LectureCoordonnees.GetListe();
@@ -344,10 +343,8 @@ public class FenetreCarte extends JFrame {
                 } else {
                     afficherNouveauParcoursGeo(parcoursChoisi);       // Affichage cartographique
                 }
-
             }
         });
-
     }
 
     private void afficherNouveauParcoursGeo(ArrayList<PointCoordonnee> parcours) {
@@ -388,5 +385,4 @@ public class FenetreCarte extends JFrame {
         mainPanel.revalidate();
         mainPanel.repaint();
     }
-
 }
