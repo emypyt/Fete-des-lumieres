@@ -145,7 +145,7 @@ public class GestionnaireDistances {
 
     /**
      *
-     * @param pNouveau
+     * @param pNouveau, nouveau point à ajouter
      */
     public static void ajouterPointEtMettreAJour(PointCoordonnee pNouveau) {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();

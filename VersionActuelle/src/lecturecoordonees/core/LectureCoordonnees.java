@@ -160,9 +160,9 @@ public class LectureCoordonnees {
 
     /**
      * Génère des lieux aléatoires
-     *
+     * 
      * @param nbPoints nombre de points à générer
-     * @return pointsAleatoires, une liste de points
+     * @param type type des points du fichier
      */
     public static void genererLieuxAleatoires(int nbPoints, String type) {
         if (type.equals("euc")) {
@@ -213,7 +213,6 @@ public class LectureCoordonnees {
             System.out.println();
         }
 
-        //return pointsAleatoires;
     }
 
     public static String getTypeCoordonnee() {

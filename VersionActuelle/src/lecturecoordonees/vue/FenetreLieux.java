@@ -7,12 +7,7 @@ import javax.swing.JFrame;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-/**
- * Cette classe implémente l'interface de la page contenant la liste des lieux
- *
- * @author leiaquilichini
- * @author emypayet
- */
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -21,6 +16,12 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+/**
+ * Cette classe implémente l'interface de la page contenant la liste des lieux
+ *
+ * @author leiaquilichini
+ * @author emypayet
+ */
 public class FenetreLieux extends JFrame {
 
     //menu
