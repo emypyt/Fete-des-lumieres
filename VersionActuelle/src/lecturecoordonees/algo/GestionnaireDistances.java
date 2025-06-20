@@ -9,12 +9,13 @@ import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 
 /**
- * Cette classe fournit des méthodes pour gérer les distances entre les points
- en calculant ces distances et en générant une matrice distance'adjacence.
+ * Cette classe fournit des méthodes pour gérer les distances entre les 
+ * points en calculant ces distances et en générant une matrice 
+ * distance'adjacence.
  *
- * @author Jordan
+ * @author jordanamouyal
  * @author Emy
- * @author Leia
+ * @author leiaquilichini
  */
 public class GestionnaireDistances {
 
@@ -24,8 +25,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Retourne la distance entre deux points à partir de la matrice
- distance'adjacence.
+     * Retourne la distance entre deux points à partir de la matrice 
+     * distance'adjacence.
      *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
@@ -37,8 +38,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir la
- matrice distance'adjacence)
+     * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir 
+     * la matrice distance'adjacence)
      *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
@@ -99,8 +100,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Calcule le poids total distance'un parcours en faisant la somme des distances
- entre chaque point
+     * Calcule le poids total distance'un parcours en faisant la somme des 
+     * distances entre chaque point
      *
      * @param liste liste de points modélisant le parcours
      * @return distance, le poids total
@@ -122,8 +123,8 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Met à jour la matrice distance'adjacence contenant les distances entre tous les
- points de la liste.
+     * Met à jour la matrice distance'adjacence contenant les distances entre 
+     * tous les points de la liste.
      */
     public static void MettreAJourDistance() {
         matriceAdjacence.clear();

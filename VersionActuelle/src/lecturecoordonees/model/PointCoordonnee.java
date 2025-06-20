@@ -7,7 +7,7 @@ package lecturecoordonees.model;
 /**
  * Cette classe représente un point avec ses coordonnées
  *
- * @author p2400407
+ * @author leiaquilichini
  */
 public class PointCoordonnee {
 

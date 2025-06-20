@@ -19,9 +19,9 @@ import lecturecoordonees.core.SolutionGlobale;
  * de construction de parcours optimisés sur un ensemble de points pour
  * rechercher le meilleur voyage.
  *
- * @author Jordan
- * @author Emy
- * @author Leia
+ * @author jordanamouyal
+ * @author emypayet
+ * @author leiaquilichini
  */
 public class Algorithmes {
 
@@ -190,17 +190,19 @@ public class Algorithmes {
          
         for(int i = 0; i < 4; i++){
             
-            if(i == 0){
-                actuel = parcoursAleatoireOpt; //parcoursAleatoireOpt est modifié par effet de bord
-            }
-            else if(i == 1){
-                actuel = parcoursGloutonOpt;
-            }
-            else if(i == 2){
-                actuel = parcoursInsertionOpt;
-            }
-            else{
-                actuel = parcoursChristofidesOpt;
+            switch (i) {
+                case 0:
+                    actuel = parcoursAleatoireOpt; //parcoursAleatoireOpt est modifié par effet de bord
+                    break;
+                case 1:
+                    actuel = parcoursGloutonOpt;
+                    break;
+                case 2:
+                    actuel = parcoursInsertionOpt;
+                    break;
+                default:
+                    actuel = parcoursChristofidesOpt;
+                    break;
             }
             
             Algorithmes.optimisationAlternee(actuel);

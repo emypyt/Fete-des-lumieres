@@ -49,12 +49,15 @@ public class TraceurItineraire implements Painter<JXMapViewer> {
 
            
             // Cercle
+            // les points géographiques sont rangé d'ans l'ordre graphique et le dernier point est colorié en noir (on le voit que si on l'agrandit)
              if (i == 0) {
                 g.setColor(Color.BLACK); // Premier point en noir
+                g.fillOval(x - 5, y - 5, 10, 10);
             } else {
                 g.setColor(Color.BLUE);  // Les autres en bleu
+                g.fillOval(x - 5, y - 5, 10, 10);
             }
-            g.fillOval(x - 5, y - 5, 10, 10);
+            
 
             // Indice du point (venant de pointCoordonnee)
             g.setColor(Color.BLACK);

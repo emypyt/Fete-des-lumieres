@@ -23,7 +23,7 @@ import lecturecoordonees.model.RoundedButton;
  * Cette classe implémente l'interface d'une fenêtre modale pour le choix
  * d'algorithme à appliquer
  *
- * @author Emy
+ * @author emypayet
  */
 public class FenetreModaleChoixAlgo extends JDialog {
 

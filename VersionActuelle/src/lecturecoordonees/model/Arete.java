@@ -10,7 +10,8 @@ import lecturecoordonees.algo.GestionnaireDistances;
  * Cette classe modélise une arête avec les deux points qui la compose et leur
  * poids.
  *
- * @author Jordan
+ * @author jordanamouyal
+ * @author emypayet
  */
 public class Arete {
 

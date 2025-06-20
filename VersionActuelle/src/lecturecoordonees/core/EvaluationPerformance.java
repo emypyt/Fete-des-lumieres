@@ -181,7 +181,7 @@ public class EvaluationPerformance {
     }
 
     /**
-     * Exporte un parcours dans un fichier texte. Chaque ligne contindra
+     * Exporte un parcours dans un fichier texte. Chaque ligne contiendra
      * l'indice d'un point dans l'ordre du parcours
      *
      * @param nomFichier nom du fichier d'entrée

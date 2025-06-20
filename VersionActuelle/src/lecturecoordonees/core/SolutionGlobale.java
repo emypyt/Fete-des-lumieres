@@ -10,7 +10,7 @@ import lecturecoordonees.model.PointCoordonnee;
 /**
  * Cette classe indique le meilleur parcours à utiliser.
  *
- * @author Jordan
+ * @author jordanamouyal
  */
 public class SolutionGlobale {
 

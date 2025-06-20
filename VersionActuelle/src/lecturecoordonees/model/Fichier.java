@@ -7,7 +7,7 @@ package lecturecoordonees.model;
 /**
  * Cette classe représente les données associées à un fichier de coordonnées
  *
- * @author p2400407
+ * @author leiaquilichini
  */
 public class Fichier {
 

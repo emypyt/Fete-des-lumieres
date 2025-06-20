@@ -7,7 +7,7 @@ package lecturecoordonees.model;
 
 /**
  *
- * @author p2400407
+ * @author leiaquilichini
  */
 import javax.swing.*;
 import java.awt.*;

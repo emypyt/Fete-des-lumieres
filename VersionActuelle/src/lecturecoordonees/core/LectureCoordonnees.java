@@ -18,9 +18,9 @@ import lecturecoordonees.vue.MaFenetre;
  * Cette classe permet de lire les coordonnées des points contenus dans un
  * fichier et de générer des points aléatoires.
  *
- * @author Jordan
- * @author Emy
- * @author Leia
+ * @author jordanamouyal
+ * @author emypayet
+ * @author leiaquilichini
  */
 public class LectureCoordonnees {
 
@@ -188,7 +188,7 @@ public class LectureCoordonnees {
                 point.setIndice(i);
                 //double latitude = -90 + (180 * Math.random());
                 //double longitude = -180 + (360 * Math.random());
-                point.setLatitude(Math.round((-90 + (180 * Math.random()))*100) / 100); //on arrondi au centième
+                point.setLatitude(Math.round((-85 + (170 * Math.random()))*100) / 100); //on met 85 et 170 car jxmapiewer s'arrete a + ou - 85,..
                 point.setLongitude(Math.round((-180 + (360 * Math.random()))*100) / 100);
                 pointsAleatoires.add(point);
             }
