@@ -51,6 +51,14 @@ public class Algorithmes {
                 parcours = aleatoire2();
                 SolutionGlobale.setParcoursAleatoire(new ArrayList<>(parcours));
                 break;
+            case "OptiAlterneEtRechercheLocale":
+                parcours = OptiAlterneEtRechercheLocale();
+                SolutionGlobale.setParcoursOptiAlterneEtRechercheLocale(parcours);
+                break;
+                
+             case "ObtenirMeilleurParcours":
+                 MettreAJourMeilleurParcours();
+                break;
             default:
                 break;
         }
@@ -59,6 +67,53 @@ public class Algorithmes {
             SolutionGlobale.setMeilleurParcours(parcours);
         } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getMeilleurParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
             SolutionGlobale.setMeilleurParcours(parcours); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
+        }
+    }
+
+    /**
+     * Exécute successivement tous les algorithmes de construction/optimisation
+     * uniquement si le parcours correspondant dans SolutionGlobale est vide.
+     * À la fin de la boucle, SolutionGlobale.getMeilleurParcours() contient
+     * automatiquement le meilleur circuit trouvé (grâce à ExecuterAlgorithme).
+     */
+    public static void MettreAJourMeilleurParcours() {
+        // Liste des noms d’algorithmes à test
+        final String[] algos = {
+            "Insertion",
+            "Glouton",
+            "Christofides",
+            "Aleatoire",
+            "OptiAlterneEtRechercheLocale" // ← optionnel : n’inclus que si tu l’as réellement ajoutée
+        };
+
+        // Pour chacun des algo, on vérifie s’il manque déjà un parcours
+        for (String algo : algos) {
+            boolean aCalculer = false;
+
+            switch (algo) {
+                case "Insertion":
+                    aCalculer = SolutionGlobale.getParcoursInsertion().isEmpty();
+                    break;
+                case "Glouton":
+                    aCalculer = SolutionGlobale.getParcoursGlouton().isEmpty();
+                    break;
+                case "Christofides":
+                    aCalculer = SolutionGlobale.getParcoursChristofides().isEmpty();
+                    break;
+                case "Aleatoire":
+                    aCalculer = SolutionGlobale.getParcoursAleatoire().isEmpty();
+                    break;
+                case "OptiAlterneEtRechercheLocale":
+                    aCalculer = SolutionGlobale.getParcoursOptiAlterneEtRechercheLocale().isEmpty();
+                    break;
+                default:
+                    break;
+            }
+
+            //  On lance l’algorithme seulement s'il n'a pas été déjà lancé par le passé
+            if (aCalculer) {
+                ExecuterAlgorithme(algo);
+            }
         }
     }
 
@@ -166,7 +221,7 @@ public class Algorithmes {
         return meilleurCircuit;
     }
 
-    public static ArrayList<PointCoordonnee> AppliquerOptimisationAlterneEtRechercheLocale() {
+    public static ArrayList<PointCoordonnee> OptiAlterneEtRechercheLocale() {
 
         //Application algorithme optimisation
         if (SolutionGlobale.getParcoursAleatoire().isEmpty()) {
@@ -508,6 +563,7 @@ public class Algorithmes {
     /**
      * Perturbe un parcours par un double croisement de points (double bridge),
      * en modifiant la liste par effet de bord.
+     *
      * @param parcours parcours, liste de points représentant un parcour déjà
      * généré
      */

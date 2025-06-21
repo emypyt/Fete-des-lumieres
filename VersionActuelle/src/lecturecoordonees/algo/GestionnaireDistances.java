@@ -110,7 +110,7 @@ public class GestionnaireDistances {
         double distance = 0;
         PointCoordonnee p1;
         PointCoordonnee p2;
-        if (liste.size() <= 1) {
+        if (liste == null || liste.size() <= 1) {
             return Double.POSITIVE_INFINITY; //Il n'y a pas de distance
         }
         for (int i = 0; i < (liste.size() - 1); i++) {

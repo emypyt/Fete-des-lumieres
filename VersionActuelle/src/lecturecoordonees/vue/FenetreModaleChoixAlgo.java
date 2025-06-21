@@ -75,6 +75,7 @@ public class FenetreModaleChoixAlgo extends JDialog {
         comboAlgos.addItem("Glouton");
         comboAlgos.addItem("Christophides simplifié");
         comboAlgos.addItem("Aléatoire");
+        comboAlgos.addItem("Recherche meilleur parcours");
         lblOptimisation2 = new JLabel("Optimiser avec 2-opt ?");
         oui2 = new JRadioButton("oui");
         oui2.setSelected(true); //oui séléctionné par défaut
@@ -158,28 +159,29 @@ public class FenetreModaleChoixAlgo extends JDialog {
                     case "Aléatoire":
                         choix = "Aleatoire";
                         break;
+
+                    case "Recherche meilleur parcours":
+                        choix = "ObtenirMeilleurParcours";
+                        break;
                     default:
                         choix = "";
                         break;
                 }
-                if(oui2.isSelected()){
-                    
-                }
-                else if(non2.isSelected()){
-                    
-                }
-                else if(oui3.isSelected()){
-                    
-                }
-                else{
-                    
+                if (oui2.isSelected()) {
+
+                } else if (non2.isSelected()) {
+
+                } else if (oui3.isSelected()) {
+
+                } else {
+
                 }
                 twoOpt = oui2.isSelected();
                 threeOpt = oui3.isSelected();
                 dispose();
             }
-            
+
         });
-        
+
     }
 }

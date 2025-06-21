@@ -135,7 +135,7 @@ public class EvaluationPerformance {
         double distAleatoire = GestionnaireDistances.CalculDistanceTotale(parcoursAleatoire);
         
         // Application algorithme optimisation
-        parcoursOptimise = Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale();
+        parcoursOptimise = Algorithmes.OptiAlterneEtRechercheLocale();
         double distanceOptimise = GestionnaireDistances.CalculDistanceTotale(parcoursOptimise);
         
         // Déterminer le meilleur

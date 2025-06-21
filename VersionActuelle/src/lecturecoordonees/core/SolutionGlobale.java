@@ -14,7 +14,12 @@ import lecturecoordonees.model.PointCoordonnee;
  */
 public class SolutionGlobale {
 
-      private static ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursAleatoire = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursGlouton = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursInsertion = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursChristofides = new ArrayList<>();
+    private static ArrayList<PointCoordonnee> parcoursOptiAlterneEtRechercheLocale = new ArrayList<>();
 
     public static ArrayList<PointCoordonnee> getParcoursAleatoire() {
         return parcoursAleatoire;
@@ -47,10 +52,14 @@ public class SolutionGlobale {
     public static void setParcoursChristofides(ArrayList<PointCoordonnee> parcoursChristofides) {
         SolutionGlobale.parcoursChristofides = parcoursChristofides;
     }
-    private static ArrayList<PointCoordonnee> parcoursAleatoire = new ArrayList<>();
-    private static ArrayList<PointCoordonnee> parcoursGlouton = new ArrayList<>();
-    private static ArrayList<PointCoordonnee> parcoursInsertion = new ArrayList<>();
-    private static ArrayList<PointCoordonnee> parcoursChristofides = new ArrayList<>();
+
+    public static void setParcoursOptiAlterneEtRechercheLocale(ArrayList<PointCoordonnee> parcoursOptiAlterneEtRechercheLocale) {
+        SolutionGlobale.parcoursOptiAlterneEtRechercheLocale = parcoursOptiAlterneEtRechercheLocale;
+    }
+
+    public static ArrayList<PointCoordonnee> getParcoursOptiAlterneEtRechercheLocale() {
+        return parcoursOptiAlterneEtRechercheLocale;
+    }
 
     public static ArrayList<PointCoordonnee> getMeilleurParcours() {
         return meilleurParcours;
@@ -61,12 +70,11 @@ public class SolutionGlobale {
     }
 
     public static void resetParcours() {
-    parcoursAleatoire.clear();
-    parcoursGlouton.clear();
-    parcoursInsertion.clear();
-    parcoursChristofides.clear();
-    meilleurParcours.clear();
-}
-    
+        parcoursAleatoire.clear();
+        parcoursGlouton.clear();
+        parcoursInsertion.clear();
+        parcoursChristofides.clear();
+        meilleurParcours.clear();
+    }
 
 }

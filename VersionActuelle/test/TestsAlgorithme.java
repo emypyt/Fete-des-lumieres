@@ -154,7 +154,7 @@ public class TestsAlgorithme {
      */
     @Test
     public void testOptimisation() {
-        ArrayList<PointCoordonnee> parcours = Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale();
+        ArrayList<PointCoordonnee> parcours = Algorithmes.OptiAlterneEtRechercheLocale();
         assertNotNull("Parcours optimisé null", parcours);
         assertTrue("Parcours optimisé trop court", parcours.size() >= 2);
         verifierCircuitFerme(parcours, "Optimisation");

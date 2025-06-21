@@ -321,6 +321,9 @@ public class FenetreCarte extends JFrame {
                     case "Aleatoire":
                         parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
                         break;
+                    case "ObtenirMeilleurParcours":
+                        parcoursChoisi = new ArrayList<>(SolutionGlobale.getMeilleurParcours());
+                        break;
                 }
                 if (parcoursChoisi == null || parcoursChoisi.isEmpty()) {
                     JOptionPane.showMessageDialog(FenetreCarte.this,
