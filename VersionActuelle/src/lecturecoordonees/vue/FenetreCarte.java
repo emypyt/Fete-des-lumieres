@@ -172,7 +172,7 @@ public class FenetreCarte extends JFrame {
         affichageResultats.setEditable(false);
         affichageResultats.setBackground(new Color(0, 0, 0, 0)); // fond transparent
         affichageResultats.setForeground(Color.WHITE);
-        affichageResultats.setMaximumSize(new Dimension(270, 150));
+        affichageResultats.setMaximumSize(new Dimension(270, 190));
         affichageResultats.setLineWrap(true);
         affichageResultats.setWrapStyleWord(true);
         affichageResultats.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -191,7 +191,7 @@ public class FenetreCarte extends JFrame {
         sidebar.add(choixAlgo);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(affichageResultats);
-        sidebar.add(Box.createRigidArea(new Dimension(0, 120)));
+        sidebar.add(Box.createRigidArea(new Dimension(0, 80)));
         sidebar.add(calculer);
 
         JPanel pano = new JPanel();

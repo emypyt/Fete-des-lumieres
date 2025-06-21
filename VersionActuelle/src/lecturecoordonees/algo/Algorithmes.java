@@ -81,44 +81,15 @@ public class Algorithmes {
      * @return le parcours ayant la plus courte distance totale parmi ceux calculés
      */
     public static ArrayList<PointCoordonnee> MettreAJourMeilleurParcours() {
-        // Liste des noms d’algorithmes à test
-        final String[] algos = {
-            "Insertion",
-            "Glouton",
-            "Christofides",
-            "Aleatoire",
-            "OptiAlterneEtRechercheLocale" // ← optionnel : n’inclus que si tu l’as réellement ajoutée
-        };
-
-        // Pour chacun des algo, on vérifie s’il manque déjà un parcours
-        for (String algo : algos) {
-            boolean aCalculer = false;
-
-            switch (algo) {
-                case "Insertion":
-                    aCalculer = SolutionGlobale.getParcoursInsertion().isEmpty();
-                    break;
-                case "Glouton":
-                    aCalculer = SolutionGlobale.getParcoursGlouton().isEmpty();
-                    break;
-                case "Christofides":
-                    aCalculer = SolutionGlobale.getParcoursChristofides().isEmpty();
-                    break;
-                case "Aleatoire":
-                    aCalculer = SolutionGlobale.getParcoursAleatoire().isEmpty();
-                    break;
-                case "OptiAlterneEtRechercheLocale":
-                    aCalculer = SolutionGlobale.getParcoursOptiAlterneEtRechercheLocale().isEmpty();
-                    break;
-                default:
-                    break;
-            }
-
-            //  On lance l’algorithme seulement s'il n'a pas été déjà lancé par le passé
-            if (aCalculer) {
-                ExecuterAlgorithme(algo);
-            }
-        }
+        
+        //On réexecute tous les algos, même s'ils ont déjà été utilisés
+        //car l'ajout de nouveaux points nécessite de recréer les parcours
+        Algorithmes.ExecuterAlgorithme("Aleatoire");
+        Algorithmes.ExecuterAlgorithme("Christofides");
+        Algorithmes.ExecuterAlgorithme("Glouton");
+        Algorithmes.ExecuterAlgorithme("Insertion");
+        Algorithmes.ExecuterAlgorithme("OptiAlterneEtRechercheLocale");
+    
 
         // Recherche du meilleur parcours parmi ceux déjà enregistrés
         ArrayList<PointCoordonnee> meilleur = null;
