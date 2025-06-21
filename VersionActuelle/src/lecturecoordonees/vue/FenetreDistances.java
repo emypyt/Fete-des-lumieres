@@ -133,7 +133,8 @@ public class FenetreDistances extends JFrame {
         for (int i = 0; i < taille; i++) {
             distances[i][0] = "" + (i + 1);
             for (int j = 0; j < taille; j++) {
-                distances[i][j + 1] = matrice.get(i).get(j);
+                double valeur = matrice.get(i).get(j);
+                distances[i][j + 1] = String.format("%.2f", valeur);  //Les valeurs sont arrondis à 2 decimales 
             }
         }
 
@@ -149,11 +150,15 @@ public class FenetreDistances extends JFrame {
         // Centrer le texte
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+        int colMinLargeur = 60;
         for (int i = 0; i < tableMatrice.getColumnCount(); i++) {
             tableMatrice.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+            tableMatrice.getColumnModel().getColumn(i).setMinWidth(colMinLargeur);
         }
 
         scrollPane = new JScrollPane(tableMatrice);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+        tableMatrice.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); //Empêche les colonnes de se compresser automatiquement
 
         panneauGlobal.add(scrollPane, BorderLayout.CENTER);
 
