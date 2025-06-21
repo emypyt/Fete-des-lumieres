@@ -5,6 +5,7 @@
 package lecturecoordonees.algo;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 
@@ -19,7 +20,8 @@ import lecturecoordonees.model.PointCoordonnee;
  */
 public class GestionnaireDistances {
 
-    public static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
+    public  static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
+    private static HashMap<Integer, Integer> indiceVersIndex = new HashMap<>(); //Pour faire correspondre les points à la matrice
 
     public GestionnaireDistances(String type) {
     }
@@ -33,8 +35,9 @@ public class GestionnaireDistances {
      * @return distance, la distance entre les deux points passés en paramètre
      */
     public static double GetDistance(PointCoordonnee p1, PointCoordonnee p2) {
-        double distance = matriceAdjacence.get(p1.getIndice() - 1).get(p2.getIndice() - 1);
-        return distance;
+        int i = indiceVersIndex.get(p1.getIndice());
+        int j = indiceVersIndex.get(p2.getIndice());
+        return matriceAdjacence.get(i).get(j);
     }
 
     /**
@@ -58,7 +61,6 @@ public class GestionnaireDistances {
             double y1 = p1.getLatitude();
             double y2 = p2.getLatitude();
             distance = Math.sqrt(Math.pow((x1 - x2), 2) + Math.pow((y1 - y2), 2));
-            distance = Math.round(distance * 10) / 10;
 
             return distance;
 
@@ -85,13 +87,11 @@ public class GestionnaireDistances {
             double c = 2 * Math.asin(Math.sqrt(a));
 
             // Rayon moyen de la Terre en kilomètres (approx.)
-            double R = 6371.0;
+            double R = 6378.0;
 
             // Distance (en km)
             distance = R * c;
 
-            // On arrondi au dixième
-            distance = Math.round(distance * 10) / 10.0;
             return distance;
         }
 
@@ -127,11 +127,17 @@ public class GestionnaireDistances {
      * tous les points de la liste.
      */
     public static void MettreAJourDistance() {
+        indiceVersIndex.clear(); // pour réinitialiser entre deux appels
         matriceAdjacence.clear();
         ArrayList<Double> ligne;
-        for (PointCoordonnee p1 : LectureCoordonnees.GetListe()) {
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
+        for (int i = 0; i < liste.size(); i++) {
+            PointCoordonnee p = liste.get(i);
+            indiceVersIndex.put(p.getIndice(), i);
+        }
+        for (PointCoordonnee p1 : liste) {
             ligne = new ArrayList<>();
-            for (PointCoordonnee p2 : LectureCoordonnees.GetListe()) {
+            for (PointCoordonnee p2 : liste) {
                 if (p1.equals(p2)) {  //si p1 = p2 alors il n'y a pas de distance donc +infini
                     ligne.add(Double.POSITIVE_INFINITY);
 
@@ -150,8 +156,11 @@ public class GestionnaireDistances {
     public static void ajouterPointEtMettreAJour(PointCoordonnee pNouveau) {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         liste.add(pNouveau);
-        int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
 
+        
+     
+        int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
+           indiceVersIndex.put(pNouveau.getIndice(), nouveauIdx);
         // On construit la nouvelle ligne pour pNouveau
         ArrayList<Double> ligneNew = new ArrayList<>();
         for (PointCoordonnee pAncien : liste) {

@@ -17,7 +17,7 @@ import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 
 /**
- * Cette classe crée un composant qui affiche une parcours avec des points
+ * Cette classe crée un composant qui affiche un parcours avec des points
  * reliés entre eux
  *
  *
@@ -29,6 +29,7 @@ public class MonComposant extends JComponent {
     private ArrayList<PointCoordonnee> listeParcours;
     private ArrayList<PointCoordonnee> listeEchelle;
     private ArrayList<PointCoordonnee> pointsAjoutesManuellement = new ArrayList<>();
+    private static final int MARGE_PIXELS = 40;
     private double coeff;
 
     public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
@@ -40,15 +41,15 @@ public class MonComposant extends JComponent {
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();
         Dimension max = max_xy(liste);
 
-        double coeffLargeur = (double) ecran.width * 0.8 / max.width;  // on garde une marge de 20%
-        double coeffHauteur = (double) ecran.height * 0.8 / max.height;
+        double coeffLargeur = ((double) ecran.width * 0.8 - 2 * MARGE_PIXELS)/ max.width;  // on garde une marge de 20%
+        double coeffHauteur = ((double) ecran.height * 0.8- 2 * MARGE_PIXELS )/ max.height;
 
         coeff = Math.min(coeffLargeur, coeffHauteur);
 
         for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
-            double x = p.getLatitude() * coeff;
-            double y = p.getLongitude() * coeff;
+            double x = p.getLatitude() * coeff + MARGE_PIXELS;;
+            double y = p.getLongitude() * coeff + MARGE_PIXELS;;
             listeEchelle.add(new PointCoordonnee(indice, x, y));
         }
 
@@ -85,8 +86,8 @@ public class MonComposant extends JComponent {
         double facteurEchelle = 0.8;
 
         // Calcule les dimensions à utiliser pour le composant
-        int largeurComposant = (int) (tailleEcran.width * facteurEchelle);
-        int hauteurComposant = (int) (tailleEcran.height * facteurEchelle);
+        int largeurComposant = (int) (tailleEcran.width * facteurEchelle + MARGE_PIXELS * 2);
+        int hauteurComposant = (int) (tailleEcran.height * facteurEchelle + MARGE_PIXELS * 2);
 
         // Applique la taille calculée comme taille préférée
         this.setPreferredSize(new Dimension(largeurComposant, hauteurComposant));

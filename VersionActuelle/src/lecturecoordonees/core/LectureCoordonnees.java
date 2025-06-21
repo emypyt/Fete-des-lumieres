@@ -130,18 +130,16 @@ public class LectureCoordonnees {
 
                 if (!ligne.equals("EOF")) {
                     try {
-                        String[] words = ligne.split("\\s+");
-                        PointCoordonnee p = new PointCoordonnee();
+                           String[] partie = ligne.trim().split("\\s+");
+                            if (partie.length < 3) {
+                                // ligne mal formée, on ignore
+                                continue;
+                            }
+                          int indice = Integer.parseInt(partie[0]);
+                        double latitude = Double.parseDouble(partie[1]);
+                        double longitude = Double.parseDouble(partie[2]);
 
-                        if (words[0].equals("")) { // certains fichiers peuvent contenir des espaces au début de la ligne
-                            p.setIndice(Integer.parseInt(words[1]));
-                            p.setLatitude(Double.parseDouble(words[2]));
-                            p.setLongitude(Double.parseDouble(words[3]));
-                        } else {
-                            p.setIndice(Integer.parseInt(words[0]));
-                            p.setLatitude(Double.parseDouble(words[1]));
-                            p.setLongitude(Double.parseDouble(words[2]));
-                        }
+                        PointCoordonnee p = new PointCoordonnee(indice, latitude, longitude);
                         listePoints.add(p);
 
                     } catch (NumberFormatException e) {
