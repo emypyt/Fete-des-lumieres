@@ -60,6 +60,8 @@ public class FenetreCarte extends JFrame {
     private final JMenu professionnels = new JMenu("Professionnels");
     private final JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private final JMenuItem itemLieux = new JMenuItem("Voir les lieux");
+    private final JMenuItem itemDistances = new JMenuItem("Voir les distances");
+
     private JTextArea affichageResultats;
     private ArrayList<PointCoordonnee> parcoursChoisi;
     //sidebar
@@ -110,7 +112,10 @@ public class FenetreCarte extends JFrame {
         barreMenu.add(feteDesLumieres);
         itemLieux.setForeground(Color.WHITE);
         itemLieux.setBackground(Color.decode("#D44239"));
+        itemDistances.setForeground(Color.WHITE);
+        itemDistances.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemLieux);
+        feteDesLumieres.add(itemDistances);
 
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
@@ -133,6 +138,7 @@ public class FenetreCarte extends JFrame {
         professionnels.setFont(policeMenu);
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
+        itemDistances.setFont(policeMenu);
     }
 
     /**
@@ -234,6 +240,18 @@ public class FenetreCarte extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 new FenetreLieux();
+                FenetreCarte.this.dispose();
+            }
+        });
+
+        itemDistances.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreDistances() quand le bouton "Voir les lieux" du
+             * menu est cliqué
+             */
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new FenetreDistances(FenetreCarte.this, GestionnaireDistances.getMatriceAdjacence());
                 FenetreCarte.this.dispose();
             }
         });

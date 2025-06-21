@@ -40,6 +40,11 @@ public class GestionnaireDistances {
         return matriceAdjacence.get(i).get(j);
     }
 
+    public static ArrayList<ArrayList<Double>> getMatriceAdjacence() {
+        return matriceAdjacence;
+    }
+    
+
     /**
      * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir 
      * la matrice distance'adjacence)
