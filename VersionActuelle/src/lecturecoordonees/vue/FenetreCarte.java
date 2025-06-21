@@ -30,6 +30,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import lecturecoordonees.algo.Algorithmes;
 import lecturecoordonees.algo.GestionnaireDistances;
@@ -59,6 +60,7 @@ public class FenetreCarte extends JFrame {
     private final JMenu professionnels = new JMenu("Professionnels");
     private final JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private final JMenuItem itemLieux = new JMenuItem("Voir les lieux");
+    private JTextArea affichageResultats;
 
     //sidebar
     private JPanel sidebar;
@@ -160,6 +162,16 @@ public class FenetreCarte extends JFrame {
         choixAlgo = new RoundedButton("Choisir l'algorithme", 25, "D44239");
         choixAlgo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        affichageResultats = new JTextArea();
+        affichageResultats.setEditable(false);
+        affichageResultats.setBackground(new Color(0, 0, 0, 0)); // fond transparent
+        affichageResultats.setForeground(Color.WHITE);
+        affichageResultats.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        affichageResultats.setMaximumSize(new Dimension(270, 150));
+        affichageResultats.setLineWrap(true);
+        affichageResultats.setWrapStyleWord(true);
+        affichageResultats.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -171,8 +183,9 @@ public class FenetreCarte extends JFrame {
         sidebar.add(pointsAleatoires);
         sidebar.add(Box.createRigidArea(new Dimension(0, 170)));
         sidebar.add(choixAlgo);
-
-        sidebar.add(Box.createRigidArea(new Dimension(0, 300)));
+        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(affichageResultats);
+        sidebar.add(Box.createRigidArea(new Dimension(0, 120)));
         sidebar.add(calculer);
 
         JPanel pano = new JPanel();
@@ -346,6 +359,7 @@ public class FenetreCarte extends JFrame {
                 } else {
                     afficherNouveauParcoursGeo(parcoursChoisi);       // Affichage cartographique
                 }
+                mettreAJourResultats();
             }
         });
     }
@@ -387,5 +401,34 @@ public class FenetreCarte extends JFrame {
 
         mainPanel.revalidate();
         mainPanel.repaint();
+    }
+
+    private void mettreAJourResultats() {
+        StringBuilder sb = new StringBuilder();
+        if (!SolutionGlobale.getParcoursInsertion().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursInsertion());
+            sb.append("Insertion : ").append(String.format("%.2f", d)).append("\n");
+        }
+        if (!SolutionGlobale.getParcoursGlouton().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursGlouton());
+            sb.append("Glouton : ").append(String.format("%.2f", d)).append("\n");
+        }
+        if (!SolutionGlobale.getParcoursChristofides().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursChristofides());
+            sb.append("Christofides : ").append(String.format("%.2f", d)).append("\n");
+        }
+        if (!SolutionGlobale.getParcoursAleatoire().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursAleatoire());
+            sb.append("Aléatoire : ").append(String.format("%.2f", d)).append("\n");
+        }
+        if (!SolutionGlobale.getParcoursOptiAlterneEtRechercheLocale().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursOptiAlterneEtRechercheLocale());
+            sb.append("Recherche locale : ").append(String.format("%.2f", d)).append("\n");
+        }
+        if (!SolutionGlobale.getMeilleurParcours().isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getMeilleurParcours());
+            sb.append("\n→ Meilleur parcours : ").append(String.format("%.2f", d)).append("\n");
+        }
+        affichageResultats.setText(sb.toString());
     }
 }

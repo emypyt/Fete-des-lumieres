@@ -55,28 +55,32 @@ public class Algorithmes {
                 parcours = OptiAlterneEtRechercheLocale();
                 SolutionGlobale.setParcoursOptiAlterneEtRechercheLocale(parcours);
                 break;
-                
-             case "ObtenirMeilleurParcours":
-                 MettreAJourMeilleurParcours();
+
+            case "ObtenirMeilleurParcours":
+                parcours = MettreAJourMeilleurParcours();
+                SolutionGlobale.setMeilleurParcours(parcours);
                 break;
             default:
                 break;
         }
-
-        if (SolutionGlobale.getMeilleurParcours().isEmpty()) {
-            SolutionGlobale.setMeilleurParcours(parcours);
-        } else if (GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getMeilleurParcours()) > GestionnaireDistances.CalculDistanceTotale(parcours)) {
-            SolutionGlobale.setMeilleurParcours(parcours); //Si la distance totale du parcours actuel est supérieur à la nouvelle distance totale, on remplace le parcours actuel par le nouveau
-        }
     }
 
-    /**
-     * Exécute successivement tous les algorithmes de construction/optimisation
-     * uniquement si le parcours correspondant dans SolutionGlobale est vide.
-     * À la fin de la boucle, SolutionGlobale.getMeilleurParcours() contient
-     * automatiquement le meilleur circuit trouvé (grâce à ExecuterAlgorithme).
+        /**
+     * Exécute successivement les algorithmes de construction et d'optimisation
+     * du parcours, uniquement si le parcours associé est encore vide dans
+     * SolutionGlobale.
+     *
+     * Pour chaque algorithme (Insertion, Glouton, Christofides, Aléatoire, et
+     * Optimisation Alternée + Recherche Locale), cette méthode :
+     * - vérifie si le parcours correspondant est manquant dans SolutionGlobale
+     * - exécute l’algorithme via ExecuterAlgorithme s’il n’a pas encore été calculé
+     *
+     * Une fois tous les parcours disponibles, la méthode identifie celui dont la
+     * distance totale est la plus courte et le retourne.
+     * 
+     * @return le parcours ayant la plus courte distance totale parmi ceux calculés
      */
-    public static void MettreAJourMeilleurParcours() {
+    public static ArrayList<PointCoordonnee> MettreAJourMeilleurParcours() {
         // Liste des noms d’algorithmes à test
         final String[] algos = {
             "Insertion",
@@ -115,6 +119,29 @@ public class Algorithmes {
                 ExecuterAlgorithme(algo);
             }
         }
+
+        // Recherche du meilleur parcours parmi ceux déjà enregistrés
+        ArrayList<PointCoordonnee> meilleur = null;
+        double meilleureDistance = Double.MAX_VALUE;
+
+        ArrayList<ArrayList<PointCoordonnee>> tousLesParcours = new ArrayList<>();
+        tousLesParcours.add(SolutionGlobale.getParcoursInsertion());
+        tousLesParcours.add(SolutionGlobale.getParcoursGlouton());
+        tousLesParcours.add(SolutionGlobale.getParcoursChristofides());
+        tousLesParcours.add(SolutionGlobale.getParcoursAleatoire());
+        tousLesParcours.add(SolutionGlobale.getParcoursOptiAlterneEtRechercheLocale());
+
+        for (ArrayList<PointCoordonnee> parcours : tousLesParcours) {
+            if (parcours != null && !parcours.isEmpty()) {
+                double distance = GestionnaireDistances.CalculDistanceTotale(parcours);
+                if (distance < meilleureDistance) {
+                    meilleureDistance = distance;
+                    meilleur = parcours;
+                }
+            }
+        }
+
+        return meilleur;
     }
 
     /**
