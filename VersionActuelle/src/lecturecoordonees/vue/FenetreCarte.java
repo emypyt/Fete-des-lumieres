@@ -61,7 +61,7 @@ public class FenetreCarte extends JFrame {
     private final JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private final JMenuItem itemLieux = new JMenuItem("Voir les lieux");
     private JTextArea affichageResultats;
-
+    private ArrayList<PointCoordonnee> parcoursChoisi;
     //sidebar
     private JPanel sidebar;
     private JTextField adDepart;
@@ -166,11 +166,11 @@ public class FenetreCarte extends JFrame {
         affichageResultats.setEditable(false);
         affichageResultats.setBackground(new Color(0, 0, 0, 0)); // fond transparent
         affichageResultats.setForeground(Color.WHITE);
-        affichageResultats.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         affichageResultats.setMaximumSize(new Dimension(270, 150));
         affichageResultats.setLineWrap(true);
         affichageResultats.setWrapStyleWord(true);
         affichageResultats.setAlignmentX(Component.CENTER_ALIGNMENT);
+        affichageResultats.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
         choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -278,7 +278,7 @@ public class FenetreCarte extends JFrame {
                         LectureCoordonnees.setType(fic.getEdgeWeightType());// mémorise le type GEO / EUC_2D
                         GestionnaireDistances.MettreAJourDistance();       //(re)génère la matrice
                         SolutionGlobale.resetParcours(); // Réinitialise les parcours
-
+                        affichageResultats.setText(""); // vide la zone de résultats
                         resetAffichageParDefaut();
 
                         JOptionPane.showMessageDialog(FenetreCarte.this,
@@ -299,13 +299,20 @@ public class FenetreCarte extends JFrame {
             /**
              * Ouvre la fenêtre de choix d'algorithmes lorsque le bouton est
              * cliqué. Les choix de l'utilisateur sont ensuite stockés dans les
-             * variables estDeuxOpt, estTroisOpt, et algoChoisi.
+             * variables estDeuxOpt, estTroisOpt, et algoChoisi. Si aucun
+             * fichier n'est sélectionné au préalable, une popup de warning
+             * s'affiche demandant de sélectionner un fichier.
              */
             public void actionPerformed(ActionEvent e) {
-                FenetreModaleChoixAlgo fenChoix = new FenetreModaleChoixAlgo(FenetreCarte.this);
-                algoChoisi = fenChoix.getChoix();
-                opt2 = fenChoix.estDeuxOpt();
-                opt3 = fenChoix.estTroisOpt();
+                if ((LectureCoordonnees.GetListe() != null) && !(LectureCoordonnees.GetListe().isEmpty())) {
+
+                    FenetreModaleChoixAlgo fenChoix = new FenetreModaleChoixAlgo(FenetreCarte.this);
+                    algoChoisi = fenChoix.getChoix();
+                    opt2 = fenChoix.estDeuxOpt();
+                    opt3 = fenChoix.estTroisOpt();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Vous devez d'abord sélectionner un fichier ou générer des points !", "Aucun fichier ou point", JOptionPane.WARNING_MESSAGE);
+                }
             }
         });
 
@@ -320,7 +327,7 @@ public class FenetreCarte extends JFrame {
                 }
                 // Exécute l’algorithme choisi
                 Algorithmes.ExecuterAlgorithme(algoChoisi);
-                ArrayList<PointCoordonnee> parcoursChoisi = null;
+                parcoursChoisi = null;
                 switch (algoChoisi) {
                     case "Insertion":
                         parcoursChoisi = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
@@ -405,6 +412,12 @@ public class FenetreCarte extends JFrame {
 
     private void mettreAJourResultats() {
         StringBuilder sb = new StringBuilder();
+
+        if (!parcoursChoisi.isEmpty()) {
+            double d = GestionnaireDistances.CalculDistanceTotale(parcoursChoisi);
+            sb.append("Algorithme actuel : ").append(String.format("%.2f", d)).append("\n");
+        }
+        sb.append("Ditance des autres algorithmes (sans opt)").append("\n");
         if (!SolutionGlobale.getParcoursInsertion().isEmpty()) {
             double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursInsertion());
             sb.append("Insertion : ").append(String.format("%.2f", d)).append("\n");
