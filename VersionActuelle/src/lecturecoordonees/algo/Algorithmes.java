@@ -13,6 +13,7 @@ import lecturecoordonees.model.Arete;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 import lecturecoordonees.core.SolutionGlobale;
+import java.util.Comparator;
 
 /**
  * Cette classe contient plusieurs algorithmes (et des méthodes intermédiaires)
@@ -65,23 +66,24 @@ public class Algorithmes {
         }
     }
 
-        /**
+    /**
      * Exécute successivement les algorithmes de construction et d'optimisation
      * du parcours, uniquement si le parcours associé est encore vide dans
      * SolutionGlobale.
      *
      * Pour chaque algorithme (Insertion, Glouton, Christofides, Aléatoire, et
-     * Optimisation Alternée + Recherche Locale), cette méthode :
-     * - vérifie si le parcours correspondant est manquant dans SolutionGlobale
-     * - exécute l’algorithme via ExecuterAlgorithme s’il n’a pas encore été calculé
+     * Optimisation Alternée + Recherche Locale), cette méthode : - vérifie si
+     * le parcours correspondant est manquant dans SolutionGlobale - exécute
+     * l’algorithme via ExecuterAlgorithme s’il n’a pas encore été calculé
      *
-     * Une fois tous les parcours disponibles, la méthode identifie celui dont la
-     * distance totale est la plus courte et le retourne.
-     * 
-     * @return le parcours ayant la plus courte distance totale parmi ceux calculés
+     * Une fois tous les parcours disponibles, la méthode identifie celui dont
+     * la distance totale est la plus courte et le retourne.
+     *
+     * @return le parcours ayant la plus courte distance totale parmi ceux
+     * calculés
      */
     public static ArrayList<PointCoordonnee> MettreAJourMeilleurParcours() {
-        
+
         //On réexecute tous les algos, même s'ils ont déjà été utilisés
         //car l'ajout de nouveaux points nécessite de recréer les parcours
         Algorithmes.ExecuterAlgorithme("Aleatoire");
@@ -89,7 +91,6 @@ public class Algorithmes {
         Algorithmes.ExecuterAlgorithme("Glouton");
         Algorithmes.ExecuterAlgorithme("Insertion");
         Algorithmes.ExecuterAlgorithme("OptiAlterneEtRechercheLocale");
-    
 
         // Recherche du meilleur parcours parmi ceux déjà enregistrés
         ArrayList<PointCoordonnee> meilleur = null;
@@ -122,9 +123,11 @@ public class Algorithmes {
      * circuit le plus optimal
      */
     public static ArrayList<PointCoordonnee> Insertion() {
-        ArrayList<PointCoordonnee> liste;
-        liste = LectureCoordonnees.GetListe();
+        ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
+        liste.sort(Comparator.comparingInt(PointCoordonnee::getIndice)); //On trie par ordre croissant d'ID
         ArrayList<PointCoordonnee> listeParcoursIntermediaire = new ArrayList<>();
+        ArrayList<PointCoordonnee> meilleurParcours = new ArrayList<>();
+        double meilleureDistance = Double.POSITIVE_INFINITY;
         double distancePrecedentNouv; //Stocke la distance A - Nouv
         double distanceNouvSuivant;  //Stocke la distance Nouv - B
         double distanceActuelSuivant; //Stoke la distance originale A - B
@@ -145,15 +148,16 @@ public class Algorithmes {
             listeParcoursIntermediaire.add(pointDepart);
             listeParcoursIntermediaire.add(liste.get(indexDuMin)); //Ajout du point le plus proche du point de départ
             listeParcoursIntermediaire.add(pointDepart); //On revient toujours au point de départ à la fin
-            for (PointCoordonnee p : liste) {
-                if (!(listeParcoursIntermediaire.contains(p))) { //Il ne faut pas réinsérer le point de depart
+
+            for (PointCoordonnee pointAInserer : liste) {
+                if (!(listeParcoursIntermediaire.contains(pointAInserer))) { //Il ne faut pas réinsérer le point de depart
                     indexDuMin = 1;
-                    listeParcoursIntermediaire.add(1, p);
-                    distanceMin = GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire); //Distance de départ avec p inséré au début
-                    listeParcoursIntermediaire.remove(p);
+                    listeParcoursIntermediaire.add(1, pointAInserer);
+                    distanceMin = GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire); //Distance de départ avec pointAInserer inséré au début
+                    listeParcoursIntermediaire.remove(pointAInserer);
                     for (int i = 1; i < listeParcoursIntermediaire.size(); i++) {  //Pour chaque point à insérer, on cherche l'endroit à insérer dans listeParcours pour laquelle la distance totale est minimale
-                        distancePrecedentNouv = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i - 1), p); //la distance A - Nouv
-                        distanceNouvSuivant = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i), p);  //la distance Nouv - B
+                        distancePrecedentNouv = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i - 1), pointAInserer); //la distance A - Nouv
+                        distanceNouvSuivant = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i), pointAInserer);  //la distance Nouv - B
                         distanceActuelSuivant = GestionnaireDistances.GetDistance(listeParcoursIntermediaire.get(i - 1), listeParcoursIntermediaire.get(i)); //Stoke la distance originale A - B
                         distanceIntermediaire = (distancePrecedentNouv + distanceNouvSuivant) - distanceActuelSuivant; //Somme des 2 nouvelles distances - l'ancienne
                         if (distanceMin > distanceIntermediaire) {
@@ -161,11 +165,16 @@ public class Algorithmes {
                             distanceMin = distanceIntermediaire;
                         }
                     }
-                    listeParcoursIntermediaire.add(indexDuMin, p); //Ajout du point de coordonnée p à la place qui coûte le moins cher
+                    listeParcoursIntermediaire.add(indexDuMin, pointAInserer); //Ajout du point de coordonnée pointAInserer à la place qui coûte le moins cher
                 }
             }
+            double distanceTotale = GestionnaireDistances.CalculDistanceTotale(listeParcoursIntermediaire); // Distance du circuit construit depuis ce point de départ
+            if (distanceTotale < meilleureDistance) {  // On garde ce circuit s’il est meilleur que les précédents
+                meilleureDistance = distanceTotale;
+                meilleurParcours = new ArrayList<>(listeParcoursIntermediaire); // Sauvegarde du meilleur circuit global
+            }
         }
-        return listeParcoursIntermediaire;
+        return meilleurParcours;
     }
 
     /**
@@ -296,8 +305,31 @@ public class Algorithmes {
             ancienCout = GestionnaireDistances.CalculDistanceTotale(parcours);
             Algorithmes.twoOpt(parcours);
 
-            Algorithmes.threeOpt(parcours);
+            //  3-opt - version choisie selon la taille du parcours
+            if (parcours.size() < 200) {
+                // Petit parcours : on peut se permettre le Three-Opt complet
+                Algorithmes.threeOpt(parcours);
 
+            }
+            /*
+            else if (parcours.size() < 400) {
+                // Parcours moyen : fenêtre petite, pas serré
+                threeOptLocalAvecFenetre(parcours, 30, 10);
+
+            } else if (parcours.size() < 600) {
+                // Parcours intermédiaire
+                threeOptLocalAvecFenetre(parcours, 40, 15);
+
+            } else if (parcours.size() < 800) {
+                // Grand parcours
+                threeOptLocalAvecFenetre(parcours, 50, 20);
+
+            } else if (parcours.size() < 1200) {
+                // Très grand parcours
+                threeOptLocalAvecFenetre(parcours, 60, 25);
+
+            }
+             */
             nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
             System.out.println(nouveauCout + "++");
 
@@ -542,9 +574,9 @@ public class Algorithmes {
             // on rend le circuit moins optimal
             doubleBridge(candidat);
 
-            // Re-optimiser localement
+            // Re-optimise localement
             twoOpt(candidat);
-            // 4. Accepter si meilleur
+            // on Accepte si meilleur
             double coutCandidat = GestionnaireDistances.CalculDistanceTotale(candidat);
             double coutMeilleur = GestionnaireDistances.CalculDistanceTotale(meilleur);
 
@@ -595,7 +627,7 @@ public class Algorithmes {
         parcours.addAll(segment5);
     }
 
-  /**
+    /**
      * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
      *
@@ -609,8 +641,6 @@ public class Algorithmes {
         int n = circuit.size();
         boolean amelioration;
         int iterations = 0;
-         final long limiteTempsMili = 10000; // Limite de 10 secondes
-           final long debut = System.currentTimeMillis();
 
         do {
             iterations++;
@@ -683,15 +713,15 @@ public class Algorithmes {
             // Si on a trouvé une amélioration (delta négatif), on l'applique
             if (meilleurI >= 0) {
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
-                
+
                 amelioration = true;
-                System.out.println("True4");
+
             }
-            System.out.println("Limite dépassé ? : " +((System.currentTimeMillis() - debut) < limiteTempsMili) );
 
-        } while ((amelioration) && ((System.currentTimeMillis() - debut) < limiteTempsMili));
-
+        } while ((amelioration) && (iterations < 1000));
+        System.out.println("True");
     }
+
     /**
      * Applique une opération Three-Opt sur le circuit courant, en découpant le
      * circuit en trois sous-listes puis en les reconnectant (avec possibilité
@@ -701,17 +731,18 @@ public class Algorithmes {
      * circuit. La position 0 (premier élément) est considérée comme « début »
      * contient le sommet de départ.
      * @param i Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
-     * @param j Indice du deuxième point de coupure (i < j < circuit.size()-2). 
-     * @param k Indice du troisième point de coupure (j < k < circuit.size()-1). 
-     * @param numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
-     * inversées :
+     * @param j Ind
+     * ice du deuxième point de coupure (i < j < circuit.size()-2). @param k Ind
+     * ice du troisième point de coupure (j < k < circuit.size()-1). @param
+     * numCa s Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s)
+     * seront inversées :
      */
-     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
+    private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
         // Calcul des bornes de découpe
         int b1 = i + 1, e1 = j + 1;
         int b2 = j + 1, e2 = k + 1;
         int b3 = k + 1;
-        
+
         PointCoordonnee debut = circuit.get(0); // sommet fixe de départ
 
         // Sous-listes vues 
@@ -769,6 +800,24 @@ public class Algorithmes {
         circuit.addAll(nouveauCircuit);
     }
 
+    public static void threeOptLocalAvecFenetre(ArrayList<PointCoordonnee> parcours, int tailleFenetre, int pas) {
+        int n = parcours.size();
+
+        for (int debut = 0; debut < n; debut += pas) {
+            int fin = Math.min(debut + tailleFenetre, n);
+
+            // On cree une sous-liste à optimiser (copie pour éviter de casser l'original)
+            ArrayList<PointCoordonnee> sousParcours = new ArrayList<>(parcours.subList(debut, fin));
+
+            // Optimise la fenetre localement
+            Algorithmes.threeOpt(sousParcours);
+
+            // Met à jour les points dans le parcours global
+            for (int i = debut; i < fin; i++) {
+                parcours.set(i, sousParcours.get(i - debut));
+            }
+        }
+    }
 
     /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
