@@ -46,7 +46,7 @@ public class EvaluationPerformance {
 
             
             FileWriter writer = new FileWriter("Fichiers/resultats_X_Y.csv", false);
-            writer.write("nomFichier.txt;longueurGlouton;longueurInsertion;longueurChristofides;longueurAleatoire;longueurOptimisation;meilleureLongueur\n");
+            writer.write("nomFichier.txt;longueurCircuitAlgoGlouton;longueurCircuitAlgoInsertion;longueurCircuitAlgoChristofides;longueurCircuitAlgoAleatoire;longueurCircuitAlgoOptimisation;meilleureLongueur\n");
             int compteur = 1; // Pour numéroter voyageX.txt
             for (File fichier : fichiersPhysiques) {
        

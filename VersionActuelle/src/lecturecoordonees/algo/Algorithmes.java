@@ -291,7 +291,7 @@ public class Algorithmes {
             distanceOptimise = distanceChristofides;
         }
 
-        iteratedLocalSearch(solution, 5);
+        RechercheLocaleItere(solution);
         return solution;
 
     }
@@ -301,39 +301,18 @@ public class Algorithmes {
         boolean amelioration = true;
         double ancienCout = Double.POSITIVE_INFINITY;
         double nouveauCout = Double.POSITIVE_INFINITY;
-        while (amelioration == true) {
+        final long LIMITE_TEMPS = 5_000; // 5 secondes
+        long tempsDepart = System.currentTimeMillis(); // Chrono début
+        
+        while (amelioration == true && (System.currentTimeMillis() - tempsDepart < LIMITE_TEMPS)) {
             ancienCout = GestionnaireDistances.CalculDistanceTotale(parcours);
             Algorithmes.twoOpt(parcours);
-
-            //  3-opt - version choisie selon la taille du parcours
-            if (parcours.size() < 200) {
-                // Petit parcours : on peut se permettre le Three-Opt complet
-                Algorithmes.threeOpt(parcours);
-
-            }
-            /*
-            else if (parcours.size() < 400) {
-                // Parcours moyen : fenêtre petite, pas serré
-                threeOptLocalAvecFenetre(parcours, 30, 10);
-
-            } else if (parcours.size() < 600) {
-                // Parcours intermédiaire
-                threeOptLocalAvecFenetre(parcours, 40, 15);
-
-            } else if (parcours.size() < 800) {
-                // Grand parcours
-                threeOptLocalAvecFenetre(parcours, 50, 20);
-
-            } else if (parcours.size() < 1200) {
-                // Très grand parcours
-                threeOptLocalAvecFenetre(parcours, 60, 25);
-
-            }
-             */
+            Algorithmes.threeOpt(parcours); 
+          
             nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
-            System.out.println(nouveauCout + "++");
-
-            if (ancienCout == nouveauCout) {
+      
+            System.out.println(nouveauCout);
+            if (ancienCout <= nouveauCout) {
                 amelioration = false;
             }
 
@@ -558,17 +537,16 @@ public class Algorithmes {
     }
 
     /**
-     * Iterated Local Search: deuxOpt + double croisement (bridge).
+     * Recherche locale itéré : deuxOpt + double croisement (bridge).
      *
      * @param initTour Tour de départ (insertion, glouton…)
-     * @param maxIter Nombre d’itérations de perturbation
      */
-    public static void iteratedLocalSearch(ArrayList<PointCoordonnee> initTour, int maxIter) {
+    public static void RechercheLocaleItere(ArrayList<PointCoordonnee> initTour) {
 
         ArrayList<PointCoordonnee> meilleur = initTour;
         twoOpt(meilleur);
-
-        for (int iter = 0; iter < maxIter; iter++) {
+        boolean amelioration = true;
+        while(amelioration) {
 
             ArrayList<PointCoordonnee> candidat = new ArrayList<>(meilleur);
             // on rend le circuit moins optimal
@@ -583,7 +561,10 @@ public class Algorithmes {
             if (coutCandidat < coutMeilleur) {
 
                 meilleur = candidat;
-                System.out.println("Itération " + iter + " -> nouvel optimum: " + coutCandidat);
+                System.out.println("Itération -> nouvel optimum: " + coutCandidat);
+            }
+            else{
+                amelioration = false;
             }
         }
         initTour = meilleur;
@@ -627,6 +608,10 @@ public class Algorithmes {
         parcours.addAll(segment5);
     }
 
+    
+    
+    
+    
     /**
      * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
      * stabilisation (plus aucune amélioration).
@@ -641,7 +626,8 @@ public class Algorithmes {
         int n = circuit.size();
         boolean amelioration;
         int iterations = 0;
-
+        final long TEMPS_LIMITE_MS = 10_000; // Limite de temps fixée à 10 secondes
+        long debut = System.currentTimeMillis();
         do {
             iterations++;
             amelioration = false;
@@ -711,15 +697,20 @@ public class Algorithmes {
             }
 
             // Si on a trouvé une amélioration (delta négatif), on l'applique
-            if (meilleurI >= 0) {
+            if (meilleurI >= 0 ) {
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
-
-                amelioration = true;
-
+                
+                if((System.currentTimeMillis() - debut >= TEMPS_LIMITE_MS)){ 
+                     amelioration = false; //Si on a dépassé le temps limite, on arrête la fonction
+                }
+                else{
+                    amelioration = true;
+                }
+               
             }
 
-        } while ((amelioration) && (iterations < 1000));
-        System.out.println("True");
+        } while (amelioration);
+
     }
 
     /**
@@ -731,93 +722,89 @@ public class Algorithmes {
      * circuit. La position 0 (premier élément) est considérée comme « début »
      * contient le sommet de départ.
      * @param i Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
-     * @param j Ind
-     * ice du deuxième point de coupure (i < j < circuit.size()-2). @param k Ind
-     * ice du troisième point de coupure (j < k < circuit.size()-1). @param
-     * numCa s Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s)
-     * seront inversées :
+     * @param j
+     * Indice du deuxième point de coupure (i < j < circuit.size()-2). @param k
+     * Indice du troisième point de coupure (j < k < circuit.size()-1). @param
+     * numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
+     * inversées :
      */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
-        // Calcul des bornes de découpe
-        int b1 = i + 1, e1 = j + 1;
+
+        // Bornes des sous-listes (avec l'index du debut inclus et l'index de fin exclus)
+        int b1 = i + 1, e1 = j + 1;  //i, j, k représente l'indice de la coupure
         int b2 = j + 1, e2 = k + 1;
-        int b3 = k + 1;
+        int b3 = k + 1, e3 = i + 1;
 
-        PointCoordonnee debut = circuit.get(0); // sommet fixe de départ
+        PointCoordonnee debut = circuit.get(0);
 
-        // Sous-listes vues 
-        List<PointCoordonnee> partieB = circuit.subList(b1, e1);
-        List<PointCoordonnee> partieC = circuit.subList(b2, e2);
+        ArrayList<PointCoordonnee> partieB = new ArrayList<>(circuit.subList(b1, e1));
+        ArrayList<PointCoordonnee> partieC = new ArrayList<>(circuit.subList(b2, e2));
+        ArrayList<PointCoordonnee> partieD = new ArrayList<>(circuit.subList(b3, circuit.size()));
+        partieD.addAll(circuit.subList(1, b1));
+        circuit.clear();
 
-        // Partie D = de k+1 à fin puis de 1 à i inclus
-        List<PointCoordonnee> queueD = new ArrayList<>(circuit.subList(b3, circuit.size()));
-        queueD.addAll(new ArrayList<>(circuit.subList(1, b1)));  // reconstitue D entière
-
-        // 3. Appliquer les inversions selon le cas
         switch (numCas) {
             case 1:
+                // inverser B
                 Collections.reverse(partieB);
                 break;
             case 2:
+                // inverser C
                 Collections.reverse(partieC);
                 break;
             case 3:
-                Collections.reverse(queueD);
+                // inverser D
+
+                Collections.reverse(partieD);
                 break;
             case 4:
+                // inverser B et C
                 Collections.reverse(partieB);
                 Collections.reverse(partieC);
                 break;
             case 5:
+                // inverser B et D
                 Collections.reverse(partieB);
-                Collections.reverse(queueD);
+                Collections.reverse(partieD);
+
                 break;
             case 6:
+                // inverser C et D
                 Collections.reverse(partieC);
-                Collections.reverse(queueD);
+                Collections.reverse(partieD);
                 break;
             default:
+                // ne rien faire si casNum invalide
                 break;
         }
+        // On a déjà extrait partieB, partieC, partieD, et vidé 'circuit'
+        // On ajoute d’abord le sommet fixe « debut » :
+        circuit.add(debut);
 
-        // 4. Reconstruire le circuit
-        ArrayList<PointCoordonnee> nouveauCircuit = new ArrayList<>();
-        nouveauCircuit.add(debut);
+        // On cherche la position de « debut » dans partieD :
+        int debutIndex = partieD.indexOf(debut);
 
-        // On repositionne  les éléments de D (après le sommet de départ)
-        int debutIndex = queueD.indexOf(debut);
-        for (int indice = debutIndex + 1; indice < queueD.size(); indice++) {
-            nouveauCircuit.add(queueD.get(indice));
-        }
-        nouveauCircuit.addAll(partieB);
-        nouveauCircuit.addAll(partieC);
-        for (int indice = 0; indice <= debutIndex; indice++) {
-            nouveauCircuit.add(queueD.get(indice));
+        // On ajoute tous les points de D situés après « debut » dans partieD
+        for (int idx = debutIndex + 1; idx < partieD.size(); idx++) {
+            circuit.add(partieD.get(idx));
         }
 
-        // On remplace l'ancien circuit par le nouveau
-        circuit.clear();
-        circuit.addAll(nouveauCircuit);
-    }
+        // On colle ensuite toute la sous-liste B (dans l’ordre éventuel inversé)
+        for (PointCoordonnee p : partieB) {
+            circuit.add(p);
+        }
 
-    public static void threeOptLocalAvecFenetre(ArrayList<PointCoordonnee> parcours, int tailleFenetre, int pas) {
-        int n = parcours.size();
+        // Puis on colle toute la sous-liste C
+        for (PointCoordonnee p : partieC) {
+            circuit.add(p);
+        }
 
-        for (int debut = 0; debut < n; debut += pas) {
-            int fin = Math.min(debut + tailleFenetre, n);
-
-            // On cree une sous-liste à optimiser (copie pour éviter de casser l'original)
-            ArrayList<PointCoordonnee> sousParcours = new ArrayList<>(parcours.subList(debut, fin));
-
-            // Optimise la fenetre localement
-            Algorithmes.threeOpt(sousParcours);
-
-            // Met à jour les points dans le parcours global
-            for (int i = debut; i < fin; i++) {
-                parcours.set(i, sousParcours.get(i - debut));
-            }
+        // Enfin, on boucle sur D depuis le début jusqu’à « debut » (inclus) pour refermer le circuit
+        for (int idx = 0; idx <= debutIndex; idx++) {
+            circuit.add(partieD.get(idx));
         }
     }
+
 
     /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
