@@ -35,7 +35,10 @@ public class TraceurItineraire implements Painter<JXMapViewer> {
 
         // Conversion en coordonnée pixel
         for (PointCoordonnee p : points) {
-            GeoPosition geo = new GeoPosition(p.getLatitude(), p.getLongitude());
+
+            double lat = PointCoordonnee.GeoVersDecimal(p.getLatitude());
+            double lon = PointCoordonnee.GeoVersDecimal(p.getLongitude());
+            GeoPosition geo = new GeoPosition(lat, lon);
             Point2D pixel = carte.getTileFactory().geoToPixel(geo, carte.getZoom());
             pixel.setLocation(pixel.getX() - viewport.getX(), pixel.getY() - viewport.getY());
             listePixels.add(pixel);
@@ -47,17 +50,15 @@ public class TraceurItineraire implements Painter<JXMapViewer> {
             int x = (int) pt.getX();
             int y = (int) pt.getY();
 
-           
             // Cercle
             // les points géographiques sont rangé d'ans l'ordre graphique et le dernier point est colorié en noir (on le voit que si on l'agrandit)
-             if (i == 0) {
+            if (i == 0) {
                 g.setColor(Color.BLACK); // Premier point en noir
                 g.fillOval(x - 5, y - 5, 10, 10);
             } else {
                 g.setColor(Color.BLUE);  // Les autres en bleu
                 g.fillOval(x - 5, y - 5, 10, 10);
             }
-            
 
             // Indice du point (venant de pointCoordonnee)
             g.setColor(Color.BLACK);
@@ -74,4 +75,5 @@ public class TraceurItineraire implements Painter<JXMapViewer> {
 
         g.dispose();
     }
+
 }

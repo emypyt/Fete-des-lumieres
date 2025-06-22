@@ -138,7 +138,7 @@ public class FenetreCarte extends JFrame {
         professionnels.setFont(policeMenu);
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
-        itemDistances.setFont(policeMenu);
+        itemDistances.setFont(new Font("Segoe UI", Font.PLAIN, 16));
     }
 
     /**
@@ -239,7 +239,7 @@ public class FenetreCarte extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent e) {
-                new FenetreLieux();
+                new FenetreLieux(FenetreCarte.this);
                 FenetreCarte.this.dispose();
             }
         });

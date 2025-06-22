@@ -56,4 +56,16 @@ public class PointCoordonnee {
         return ("n°" + indice + " : " + latitude + ", " + longitude);
     }
 
+    /**
+     * Convertit une coordonnée TSPLIB (format DDD.MM) en degres décimaux.
+     * Exemple : 37.44 devient 37 + (44 / 60) = 37.7333
+     *
+     * @param coord Coordonnée au format DDD.MM (degrés + minutes)
+     * @return Coordonnée en degrés décimaux
+     */
+    public static double GeoVersDecimal(double coord) {
+        int deg = (int) coord;
+        double min = coord - deg;
+        return deg + (min * 100) / 60.0;
+    }
 }

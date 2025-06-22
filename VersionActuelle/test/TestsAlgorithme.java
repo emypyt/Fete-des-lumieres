@@ -93,7 +93,6 @@ public class TestsAlgorithme {
      * @param parcours liste de points représentant le circuit
      * @param nomAlgo nom de l’algorithme testé (pour affichage en cas d’erreur)
      */
-    @Test
     public void verifierCircuitFerme(List<PointCoordonnee> parcours, String nomAlgo) {
         assertNotNull("Parcours null pour : " + nomAlgo, parcours);
         assertTrue("Parcours vide pour : " + nomAlgo, parcours.size() >= 2);

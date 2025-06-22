@@ -288,7 +288,7 @@ public class FenetreAccueil extends JFrame {
              * cliqué
              */
             public void actionPerformed(ActionEvent e) {
-                new FenetreLieux();
+                new FenetreLieux(FenetreAccueil.this);
                 FenetreAccueil.this.dispose();
             }
         });

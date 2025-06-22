@@ -7,7 +7,6 @@ import javax.swing.JFrame;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -15,6 +14,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import lecturecoordonees.algo.GestionnaireDistances;
 
 /**
  * Cette classe implémente l'interface de la page contenant la liste des lieux
@@ -33,18 +33,27 @@ public class FenetreLieux extends JFrame {
     private JMenu professionnels = new JMenu("Professionnels");
     private JMenu feteDesLumieres = new JMenu("Fête des Lumières");
     private JMenuItem itemParcours = new JMenuItem("Créer un parcours");
+    private final JMenuItem itemDistances = new JMenuItem("Voir les distances");
 
+    //boutons
     private ImageIcon imageFond;
     private JButton parcours, genererPoints;
 
+    //fenetre
+    private JFrame fenetreParente;
     private Dimension sizeScreen;
 
-    public FenetreLieux() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    public FenetreLieux(JFrame fenetreParente) {
+        this.fenetreParente = fenetreParente;
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); //On ne ferme que la fenêtre lieux
         sizeScreen = Toolkit.getDefaultToolkit().getScreenSize();
         setPreferredSize(sizeScreen);
 
         initMenu();
+
+        if (fenetreParente != null) {
+            fenetreParente.setVisible(false); // Masque la fenêtre parente
+        }
 
         imageFond = new ImageIcon(getClass().getResource("/imagesFond/fondLieux.jpeg"));
         JPanel content = new JPanel() {
@@ -148,6 +157,11 @@ public class FenetreLieux extends JFrame {
         itemParcours.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemParcours);
 
+        itemDistances.setForeground(Color.WHITE);
+        itemDistances.setBackground(Color.decode("#D44239"));
+
+        feteDesLumieres.add(itemDistances);
+
         logoMetropole = new JMenu();
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
@@ -170,6 +184,7 @@ public class FenetreLieux extends JFrame {
         professionnels.setFont(policeMenu);
         feteDesLumieres.setFont(policeMenu);
         itemParcours.setFont(policeMenu);
+        itemDistances.setFont(policeMenu);
     }
 
     /**
@@ -245,12 +260,27 @@ public class FenetreLieux extends JFrame {
 
         itemParcours.addActionListener(new ActionListener() {
             /**
-             * Ouvre la FenetreLieux() quand le bouton "Voir les lieux" du menu
-             * est cliqué
+             * Rend visible la fenêtre carte quand le bouton "Créer un parcours"
+             * du menu est cliqué
              */
             @Override
             public void actionPerformed(ActionEvent e) {
-                new FenetreCarte();
+               FenetreLieux.this.dispose(); // Ferme la fenêtre actuelle
+
+            }
+        });
+
+        itemDistances.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreDistances() quand le bouton "Voir les lieux" du
+             * menu est cliqué
+             */
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                FenetreDistances fenetre = new FenetreDistances(FenetreLieux.this.fenetreParente, GestionnaireDistances.getMatriceAdjacence());
+                fenetre.setAlwaysOnTop(true); // Force à passer devant
+                fenetre.toFront();            // Place au premier plan
+                fenetre.requestFocus();       // Donne le focus
                 FenetreLieux.this.dispose();
             }
         });
@@ -263,6 +293,16 @@ public class FenetreLieux extends JFrame {
                 FenetreModalePoints fenPoints = new FenetreModalePoints(FenetreLieux.this);
             }
         });
+        
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (fenetreParente != null) {
+                    fenetreParente.setVisible(true);
+                }
+            }
+        });
+
     }
 
     /**
@@ -298,4 +338,6 @@ public class FenetreLieux extends JFrame {
         wrapper.add(background);
         return wrapper;
     }
+    
+    
 }

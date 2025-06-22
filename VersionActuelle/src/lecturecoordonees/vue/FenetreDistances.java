@@ -90,6 +90,9 @@ public class FenetreDistances extends JFrame {
         itemLieux.setForeground(Color.WHITE);
         itemLieux.setBackground(Color.decode("#D44239"));
         feteDesLumieres.add(itemLieux);
+        itemParcours.setForeground(Color.WHITE);
+        itemParcours.setBackground(Color.decode("#D44239"));
+        feteDesLumieres.add(itemParcours);
 
         Image img2 = new ImageIcon(getClass().getResource("/imagesMenu/metropole.png")).getImage();
         Image scaledImg2 = img2.getScaledInstance(150, 40, Image.SCALE_SMOOTH);
@@ -97,7 +100,7 @@ public class FenetreDistances extends JFrame {
         logoMetropole.setBackground(Color.WHITE);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
 
-        barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
+        barreMenu.add(Box.createHorizontalGlue()); //pour placer les rubriques à droite
 
         JMenu[] menus = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
         for (JMenu menu : menus) {
@@ -178,8 +181,22 @@ public class FenetreDistances extends JFrame {
              */
             @Override
             public void actionPerformed(ActionEvent e) {
-                new FenetreLieux();
+                FenetreLieux fenetre = new FenetreLieux(FenetreDistances.this.fenetreParente);
+                fenetre.setAlwaysOnTop(true); // Force à passer devant
+                fenetre.toFront();            // Place au premier plan
+                fenetre.requestFocus();       // Donne le focus
                 FenetreDistances.this.dispose();
+            }
+        });
+
+        itemParcours.addActionListener(new ActionListener() {
+            /**
+             * Ouvre la FenetreCarte() quand le bouton "Créer un parcours" du
+             * menu est cliqué
+             */
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                FenetreDistances.this.dispose(); // Ferme la fenêtre actuelle
             }
         });
 
@@ -190,17 +207,6 @@ public class FenetreDistances extends JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 new FenetreAccueil();
-                FenetreDistances.this.dispose();
-            }
-        });
-
-        itemParcours.addActionListener(new ActionListener() {
-            /**
-             * Ouvre la FenetreCarte() quand le bouton "créer un parcours" du
-             * menu est cliqué
-             */
-            public void actionPerformed(ActionEvent e) {
-                new FenetreCarte();
                 FenetreDistances.this.dispose();
             }
         });
