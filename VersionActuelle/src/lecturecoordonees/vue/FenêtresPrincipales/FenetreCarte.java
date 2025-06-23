@@ -120,6 +120,7 @@ public class FenetreCarte extends JFrame {
         itemLieux.setBackground(Color.decode("#D44239"));
         itemDistances.setForeground(Color.WHITE);
         itemDistances.setBackground(Color.decode("#D44239"));
+     
         feteDesLumieres.add(itemLieux);
         feteDesLumieres.add(itemDistances);
 
@@ -138,7 +139,7 @@ public class FenetreCarte extends JFrame {
 
         labelCoordonnees = new JLabel("Veuillez importer un fichier.");
         labelCoordonnees.setForeground(Color.WHITE);
-        labelCoordonnees.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        labelCoordonnees.setFont(new Font("Segoe UI", Font.BOLD, 16)); 
 
         panelCoord.add(labelCoordonnees); // ajout du label dans le petit panneau
 
@@ -155,7 +156,7 @@ public class FenetreCarte extends JFrame {
         professionnels.setFont(policeMenu);
         feteDesLumieres.setFont(policeMenu);
         itemLieux.setFont(policeMenu);
-        itemDistances.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        itemDistances.setFont(new Font("Segoe UI", Font.BOLD, 16));
     }
 
     /**
@@ -193,7 +194,7 @@ public class FenetreCarte extends JFrame {
         affichageResultats.setLineWrap(true);
         affichageResultats.setWrapStyleWord(true);
         affichageResultats.setAlignmentX(Component.CENTER_ALIGNMENT);
-        affichageResultats.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        affichageResultats.setFont(new Font("Segoe UI", Font.BOLD, 16));
 
         choixFichier = new BoutonArrondi("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
