@@ -81,7 +81,7 @@ public class TestsAlgorithme {
         /* 5 */ {1018, 1525, 1515, 1156,    inf,  477 }
     };
 
-    ArrayList<ArrayList<Double>> mat = GestionnaireDistances.matriceAdjacence;
+    ArrayList<ArrayList<Double>> mat = GestionnaireDistances.getMatriceAdjacence()
 
     // Comparaison avec une tolérance de ±1
     for (int i = 0; i < attendu.length; i++) {
