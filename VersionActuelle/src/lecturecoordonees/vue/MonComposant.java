@@ -45,11 +45,11 @@ public class MonComposant extends JComponent {
         double coeffHauteur = ((double) ecran.height * 0.8- 2 * MARGE_PIXELS )/ max.height;
 
         coeff = Math.min(coeffLargeur, coeffHauteur);
-
+        
         for (PointCoordonnee p : listeParcours) {
             int indice = p.getIndice();
-            double x = p.getLatitude() * coeff + MARGE_PIXELS;;
-            double y = p.getLongitude() * coeff + MARGE_PIXELS;;
+            double x = p.getLatitude() * coeff + MARGE_PIXELS;
+            double y = p.getLongitude() * coeff + MARGE_PIXELS;
             listeEchelle.add(new PointCoordonnee(indice, x, y));
         }
 

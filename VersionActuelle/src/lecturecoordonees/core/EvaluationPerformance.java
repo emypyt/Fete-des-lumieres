@@ -46,10 +46,10 @@ public class EvaluationPerformance {
 
             
             FileWriter writer = new FileWriter("Fichiers/resultats_X_Y.csv", false);
-            writer.write("nomFichier.txt;longueurCircuitAlgoGlouton;longueurCircuitAlgoInsertion;longueurCircuitAlgoChristofides;longueurCircuitAlgoAleatoire;longueurCircuitAlgoOptimisation;meilleureLongueur\n");
+            writer.write("nomFichier.txt;longueurCircuitAlgoGlouton;longueurCircuitAlgoInsertion;meilleureLongueur\n");
             int compteur = 1; // Pour numéroter voyageX.txt
             for (File fichier : fichiersPhysiques) {
-       
+                System.out.println("Traitement de : " + fichier.getName());
   
                 Fichier metaFichier = new Fichier();
 
@@ -57,9 +57,6 @@ public class EvaluationPerformance {
                 writer.write(fichier.getName() + ";"
                         + longueurGlouton + ";"
                         + longueurInsertion + ";"
-                        + longueurChistofides + ";"
-                        + longueurAleatoire + ";"
-                        + longueurOptimisation + ";"
                         + meilleureLongueur + "\n");
 
                 exporterParcours(fichier.getName(), meilleurCircuit);
