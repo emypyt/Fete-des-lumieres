@@ -10,9 +10,8 @@ import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
 
 /**
- * Cette classe fournit des méthodes pour gérer les distances entre les 
- * points en calculant ces distances et en générant une matrice 
- * distance'adjacence.
+ * Cette classe fournit des méthodes pour gérer les distances entre les points
+ * en calculant ces distances et en générant une matrice distance'adjacence.
  *
  * @author jordanamouyal
  * @author emypayet
@@ -20,14 +19,14 @@ import lecturecoordonees.model.PointCoordonnee;
  */
 public class GestionnaireDistances {
 
-    private  static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
+    private static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
     private static HashMap<Integer, Integer> indiceVersIndex = new HashMap<>(); //Pour faire correspondre les points à la matrice
 
     public GestionnaireDistances(String type) {
     }
 
     /**
-     * Retourne la distance entre deux points à partir de la matrice 
+     * Retourne la distance entre deux points à partir de la matrice
      * distance'adjacence.
      *
      * @param p1 point numéro 1
@@ -43,11 +42,10 @@ public class GestionnaireDistances {
     public static ArrayList<ArrayList<Double>> getMatriceAdjacence() {
         return matriceAdjacence;
     }
-    
 
     /**
-     * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir 
-     * la matrice distance'adjacence)
+     * Calcule la distance entre 2 points de coordonnée (utilisé pour remplir la
+     * matrice distance'adjacence)
      *
      * @param p1 point numéro 1
      * @param p2 point numéro 2
@@ -105,7 +103,7 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Calcule le poids total distance'un parcours en faisant la somme des 
+     * Calcule le poids total distance'un parcours en faisant la somme des
      * distances entre chaque point
      *
      * @param liste liste de points modélisant le parcours
@@ -128,7 +126,7 @@ public class GestionnaireDistances {
     }
 
     /**
-     * Met à jour la matrice distance'adjacence contenant les distances entre 
+     * Met à jour la matrice distance'adjacence contenant les distances entre
      * tous les points de la liste.
      */
     public static void MettreAJourDistance() {
@@ -162,10 +160,8 @@ public class GestionnaireDistances {
         ArrayList<PointCoordonnee> liste = LectureCoordonnees.GetListe();
         liste.add(pNouveau);
 
-        
-     
         int nouveauIdx = liste.size() - 1; // indice basé sur 0 dans la liste
-           indiceVersIndex.put(pNouveau.getIndice(), nouveauIdx);
+        indiceVersIndex.put(pNouveau.getIndice(), nouveauIdx);
         // On construit la nouvelle ligne pour pNouveau
         ArrayList<Double> ligneNew = new ArrayList<>();
         for (PointCoordonnee pAncien : liste) {
@@ -182,10 +178,15 @@ public class GestionnaireDistances {
             matriceAdjacence.get(i).add(distance);
         }
 
-        // Normalisation de la diagonale pour que distance(p, p) = 0
+        // Normalisation de la diagonale pour que distance(p, p) = infini
         matriceAdjacence.get(nouveauIdx).set(nouveauIdx, Double.POSITIVE_INFINITY);
     }
 
+    /**
+     * @param coord la coordonnée au format TSPLIB (degrés + minutes exprimées
+     * en centièmes)
+     * @return la coordonnée convertie en degrés décimaux
+     */
     private static double convertirGeoTSPLIB(double coord) {
         int degres = (int) coord;
         double minutes = coord - degres;
