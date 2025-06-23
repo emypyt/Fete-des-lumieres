@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.FenêtresPrincipales;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -22,7 +22,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import lecturecoordonees.core.LectureCoordonnees;
 import lecturecoordonees.model.PointCoordonnee;
-import lecturecoordonees.model.RoundedButton;
+import lecturecoordonees.vue.composants.BoutonArrondi;
 
 /**
  * Cette classe implémente l'interface d'une fenêtre modale pour la génération
@@ -57,12 +57,12 @@ public class FenetreModalePoints extends JDialog {
         lPointsAleatoires = new JLabel("Choisissez un nombre de points à générer : ");
         ltypepoints = new JLabel("Quel type de points souhaitez-vous ?");
         tfNbPoints = new JTextField(5);
-        bSoumettre = new RoundedButton("Soumettre", 25, "D637A9");
+        bSoumettre = new BoutonArrondi("Soumettre", 25, "D637A9");
         lListePoints = new JLabel("Liste des points : ");
         taListePoints = new JTextArea(5, 30); // 5 lignes visibles, 30 colonnes
         taListePoints.setEditable(false); //l'utilisateur ne peut pas modifier les pts à la main
         barreNav = new JScrollPane(taListePoints); //barre de scroll
-        bParcours = new RoundedButton("Créer un parcours", 25, "D637A9");
+        bParcours = new BoutonArrondi("Créer un parcours", 25, "D637A9");
         euc = new JRadioButton("euclidien");
         euc.setSelected(true);
         geo = new JRadioButton("géographique");

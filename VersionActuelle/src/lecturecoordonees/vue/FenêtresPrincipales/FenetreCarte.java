@@ -1,8 +1,10 @@
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.FenêtresPrincipales;
 
-import lecturecoordonees.model.CartePanel;
-import lecturecoordonees.model.RoundedButton;
-import lecturecoordonees.model.RoundedTextField;
+import lecturecoordonees.vue.FenêtresPrincipales.FenetreAccueil;
+import lecturecoordonees.vue.composants.CarteEuc;
+import lecturecoordonees.vue.composants.CarteGeo;
+import lecturecoordonees.vue.composants.BoutonArrondi;
+import lecturecoordonees.vue.composants.TextFieldArrondi;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -68,7 +70,7 @@ public class FenetreCarte extends JFrame {
     private JPanel sidebar;
     private JTextField adDepart;
     private JButton calculer, choixAlgo, choixFichier, pointsAleatoires;
-    private CartePanel mainContent;
+    private CarteGeo mainContent;
     JLabel labelCoordonnees;
     JPanel panelCoord;
 
@@ -168,17 +170,17 @@ public class FenetreCarte extends JFrame {
 
         Dimension fieldSize = new Dimension(270, 30);
 
-        adDepart = new RoundedTextField("Lieu de départ", 30);
+        adDepart = new TextFieldArrondi("Lieu de départ", 30);
         adDepart.setMaximumSize(new Dimension(270, 45));
         adDepart.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        calculer = new RoundedButton("Partir maintenant", 25, "D44239");
+        calculer = new BoutonArrondi("Partir maintenant", 25, "D44239");
         calculer.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        pointsAleatoires = new RoundedButton("générer des points aléatoires", 25, "D44239");
+        pointsAleatoires = new BoutonArrondi("générer des points aléatoires", 25, "D44239");
         pointsAleatoires.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        choixAlgo = new RoundedButton("Choisir l'algorithme", 25, "D44239");
+        choixAlgo = new BoutonArrondi("Choisir l'algorithme", 25, "D44239");
         choixAlgo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         affichageResultats = new JTextArea();
@@ -191,7 +193,7 @@ public class FenetreCarte extends JFrame {
         affichageResultats.setAlignmentX(Component.CENTER_ALIGNMENT);
         affichageResultats.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-        choixFichier = new RoundedButton("Importer un fichier", 25, "D44239");
+        choixFichier = new BoutonArrondi("Importer un fichier", 25, "D44239");
         choixFichier.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         sidebar.add(Box.createRigidArea(new Dimension(0, 15)));
@@ -413,7 +415,7 @@ public class FenetreCarte extends JFrame {
     private void afficherNouveauParcoursGeo(ArrayList<PointCoordonnee> parcours) {
         mainPanel.removeAll(); // Supprime tout (carte précédente + sidebar)
         mainPanel.add(sidebar, BorderLayout.EAST);
-        mainContent = new CartePanel(labelCoordonnees); // Crée un nouveau panneau vide
+        mainContent = new CarteGeo(labelCoordonnees); // Crée un nouveau panneau vide
         mainPanel.add(mainContent, BorderLayout.CENTER);
         mainContent.afficherParcours(parcours); // Affiche les nouvelles données
         mainPanel.revalidate();
@@ -424,7 +426,7 @@ public class FenetreCarte extends JFrame {
         mainPanel.removeAll(); // Supprime carte précédente + sidebar
         mainPanel.add(sidebar, BorderLayout.EAST);
 
-        MonComposant composant = new MonComposant(liste, parcours, labelCoordonnees);
+        CarteEuc composant = new CarteEuc(liste, parcours, labelCoordonnees);
         JPanel panneau2D = new JPanel(new FlowLayout());
         panneau2D.add(composant);
 

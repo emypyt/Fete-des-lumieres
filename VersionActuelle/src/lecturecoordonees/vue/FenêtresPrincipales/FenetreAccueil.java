@@ -1,8 +1,8 @@
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.FenêtresPrincipales;
 
-import lecturecoordonees.model.GradientLabel;
-import lecturecoordonees.model.RoundedButton;
-import lecturecoordonees.model.RoundedLabel;
+import lecturecoordonees.vue.composants.LabelGradient;
+import lecturecoordonees.vue.composants.BoutonArrondi;
+import lecturecoordonees.vue.composants.LabelArrondi;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -71,7 +71,7 @@ public class FenetreAccueil extends JFrame {
     //header
     private ImageIcon imageFond;
     private JButton parcours;
-    private GradientLabel lbFete;
+    private LabelGradient lbFete;
 
     /**
      * Constructeur
@@ -191,7 +191,7 @@ public class FenetreAccueil extends JFrame {
         GridBagConstraints gbc = new GridBagConstraints();
 
         //label "fête des lumières"
-        lbFete = new GradientLabel("<html>FÊTE DES LUMIÈRES<br>2025</html>");
+        lbFete = new LabelGradient("<html>FÊTE DES LUMIÈRES<br>2025</html>");
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridheight = 2;
@@ -201,7 +201,7 @@ public class FenetreAccueil extends JFrame {
         topPanel.add(lbFete, gbc);
 
         //bouton parcours
-        parcours = new RoundedButton("Créer un parcours", 25, "D637A9");
+        parcours = new BoutonArrondi("Créer un parcours", 25, "D637A9");
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         btnPanel.setOpaque(false);
         btnPanel.add(parcours);
@@ -228,22 +228,22 @@ public class FenetreAccueil extends JFrame {
         int largeurContenu = sizeScreen.width - 300;
 
         String html0 = "<html><strong>24H DE L'INSA : ACCÈS À PRIVILÉGIER</strong><br><em>Du 23 au 25 mai 2025</em></html>";
-        RoundedLabel info0 = createInfoLabel("/imagesAccueil/insa.jpg", html0, Color.decode("#FFBEBB"), largeurContenu);
+        LabelArrondi info0 = createInfoLabel("/imagesAccueil/insa.jpg", html0, Color.decode("#FFBEBB"), largeurContenu);
         gc.gridy = 0;
         informationsPanel.add(info0, gc);
 
         String html1 = "<html><strong>Participez à l'édition 2025 de Mai à vélo</strong><br><em>Du 1 au 31 mai 2025</em></html>";
-        RoundedLabel info1 = createInfoLabel("/imagesAccueil/velo.png", html1, Color.WHITE, largeurContenu);
+        LabelArrondi info1 = createInfoLabel("/imagesAccueil/velo.png", html1, Color.WHITE, largeurContenu);
         gc.gridy = 1;
         informationsPanel.add(info1, gc);
 
         String html2 = "<html><strong>Mes alertes</strong><br>Des alertes pour rester informé en direct en cas de perturbation du trafic.<br><u>Se connecter à Mes Alertes</u></html>";
-        RoundedLabel info2 = createInfoLabel("/imagesAccueil/alertes.png", html2, Color.WHITE, largeurContenu);
+        LabelArrondi info2 = createInfoLabel("/imagesAccueil/alertes.png", html2, Color.WHITE, largeurContenu);
         gc.gridy = 2;
         informationsPanel.add(info2, gc);
 
         String html3 = "<html><strong>Venez rencontrer nos experts</strong><br>Conseils et solutions personnalisés pour vos déplacements au quotidien dans la Métropole de Lyon.<br><u>Découvrir l'agence</u></html>";
-        RoundedLabel info3 = createInfoLabel("/imagesAccueil/agence.png", html3, Color.WHITE, largeurContenu);
+        LabelArrondi info3 = createInfoLabel("/imagesAccueil/agence.png", html3, Color.WHITE, largeurContenu);
         gc.gridy = 3;
         informationsPanel.add(info3, gc);
 
@@ -305,7 +305,7 @@ public class FenetreAccueil extends JFrame {
         });
     }
 
-    private RoundedLabel createInfoLabel(String imagePath, String htmlText, Color bgColor, int largeurContenu) {
+    private LabelArrondi createInfoLabel(String imagePath, String htmlText, Color bgColor, int largeurContenu) {
         URL imageUrl = getClass().getResource(imagePath);
         ImageIcon icon = new ImageIcon(imageUrl.getPath());
         Image scaledImg = icon.getImage().getScaledInstance(250, 250, Image.SCALE_SMOOTH);
@@ -326,7 +326,7 @@ public class FenetreAccueil extends JFrame {
         paddedPanel.setBorder(BorderFactory.createEmptyBorder(0, 350, 0, 0));
         paddedPanel.add(contentPanel, BorderLayout.CENTER);
 
-        RoundedLabel label = new RoundedLabel("", 50, bgColor);
+        LabelArrondi label = new LabelArrondi("", 50, bgColor);
         label.setLayout(new BorderLayout());
         label.add(paddedPanel, BorderLayout.CENTER);
         label.setPreferredSize(new Dimension(largeurContenu, 270));

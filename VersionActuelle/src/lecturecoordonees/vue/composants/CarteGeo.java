@@ -1,4 +1,4 @@
-package lecturecoordonees.model;
+package lecturecoordonees.vue.composants;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -24,9 +24,10 @@ import org.jxmapviewer.painter.Painter;
 import javax.swing.event.MouseInputListener;
 import lecturecoordonees.algo.GestionnaireDistances;
 import lecturecoordonees.core.LectureCoordonnees;
+import lecturecoordonees.model.PointCoordonnee;
 import org.jxmapviewer.painter.CompoundPainter;
 
-public class CartePanel extends JPanel {
+public class CarteGeo extends JPanel {
 
     private ArrayList<GeoPosition> pointsAjoutes = new ArrayList<>();
     private JXMapViewer mapViewer;
@@ -36,7 +37,7 @@ public class CartePanel extends JPanel {
     private JLabel labelCoordonnees; //Label pour actualiser les coordonnés
     private CompoundPainter<JXMapViewer> painterComposé;
 
-    public CartePanel(JLabel labelCoordonnees) {
+    public CarteGeo(JLabel labelCoordonnees) {
         setLayout(new BorderLayout());
         this.labelCoordonnees = labelCoordonnees;
         TileFactoryInfo info = new OSMTileFactoryInfo();

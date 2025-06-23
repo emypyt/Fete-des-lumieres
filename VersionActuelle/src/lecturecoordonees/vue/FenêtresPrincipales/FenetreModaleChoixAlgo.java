@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.FenêtresPrincipales;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -17,7 +17,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import lecturecoordonees.model.RoundedButton;
+import lecturecoordonees.vue.composants.BoutonArrondi;
 
 /**
  * Cette classe implémente l'interface d'une fenêtre modale pour le choix
@@ -90,7 +90,7 @@ public class FenetreModaleChoixAlgo extends JDialog {
         ButtonGroup bg3 = new ButtonGroup(); //pour lier les boutons
         bg3.add(oui3);
         bg3.add(non3);
-        btConfirmer = new RoundedButton("Confirmer", 25, "D637A9");
+        btConfirmer = new BoutonArrondi("Confirmer", 25, "D637A9");
 
         JPanel panneauGlobal = new JPanel();
         panneauGlobal.setLayout(new GridBagLayout());

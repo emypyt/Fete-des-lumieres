@@ -1,4 +1,4 @@
-package lecturecoordonees.model;
+package lecturecoordonees.vue.composants;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -8,6 +8,7 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
+import lecturecoordonees.model.PointCoordonnee;
 import org.jxmapviewer.painter.Painter;
 import org.jxmapviewer.JXMapViewer;
 import org.jxmapviewer.viewer.GeoPosition;
@@ -51,7 +52,7 @@ public class TraceurItineraire implements Painter<JXMapViewer> {
             int y = (int) pt.getY();
 
             // Cercle
-            // les points géographiques sont rangé d'ans l'ordre graphique et le dernier point est colorié en noir (on le voit que si on l'agrandit)
+            // les points géographiques sont rangé dans l'ordre graphique et le dernier point est colorié en noir (on le voit que si on l'agrandit)
             if (i == 0) {
                 g.setColor(Color.BLACK); // Premier point en noir
                 g.fillOval(x - 5, y - 5, 10, 10);

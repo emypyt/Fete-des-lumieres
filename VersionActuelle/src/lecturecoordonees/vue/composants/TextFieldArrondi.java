@@ -1,4 +1,4 @@
-package lecturecoordonees.model;
+package lecturecoordonees.vue.composants;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -12,12 +12,12 @@ package lecturecoordonees.model;
 import javax.swing.*;
 import java.awt.*;
 
-public class RoundedTextField extends JTextField {
-    private int radius;
+public class TextFieldArrondi extends JTextField {
+    private int rayon;
 
-    public RoundedTextField(String text, int radius) {
-        super(text);
-        this.radius = radius;
+    public TextFieldArrondi(String texte, int rayon) {
+        super(texte);
+        this.rayon = rayon;
         setOpaque(false); // pour désactiver le fond par défaut
         setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15)); // padding interne
     }
@@ -30,7 +30,7 @@ public class RoundedTextField extends JTextField {
         
         // Dessiner le fond
         g2.setColor(Color.WHITE); // couleur du champ
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(), rayon, rayon);
         
         super.paintComponent(g); // IMPORTANT : permet d’afficher le texte
         g2.dispose();
@@ -42,7 +42,7 @@ public class RoundedTextField extends JTextField {
 
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(Color.LIGHT_GRAY); // couleur de la bordure
-        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
+        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, rayon, rayon);
 
         g2.dispose();
     }

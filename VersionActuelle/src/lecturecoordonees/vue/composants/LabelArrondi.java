@@ -1,4 +1,4 @@
-package lecturecoordonees.model;
+package lecturecoordonees.vue.composants;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -13,17 +13,17 @@ package lecturecoordonees.model;
 import javax.swing.*;
 import java.awt.*;
 
-public class RoundedLabel extends JLabel {
-    private int radius;
-    private Color backgroundColor;
-    private Color borderColor;
+public class LabelArrondi extends JLabel {
+    private int rayon;
+    private Color couleurArrierePlan;
+    private Color couleurBordure;
 
     
 
-    public RoundedLabel(String text, int radius, Color backgroundColor) {
-        super(text);
-        this.radius = radius;
-        this.backgroundColor = backgroundColor;
+    public LabelArrondi(String texte, int rayon, Color couleurArrierePlan) {
+        super(texte);
+        this.rayon = rayon;
+        this.couleurArrierePlan = couleurArrierePlan;
         
         setOpaque(false); // désactiver le fond par défaut
         setHorizontalAlignment(CENTER); // centrer le texte par défaut (optionnel)
@@ -38,8 +38,8 @@ public class RoundedLabel extends JLabel {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         
         // Fond arrondi
-        g2.setColor(backgroundColor);
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
+        g2.setColor(couleurArrierePlan);
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(), rayon, rayon);
         
         super.paintComponent(g); // texte
         g2.dispose();
@@ -50,19 +50,19 @@ public class RoundedLabel extends JLabel {
         Graphics2D g2 = (Graphics2D) g.create();
 
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(borderColor);
-        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
+        g2.setColor(couleurBordure);
+        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, rayon, rayon);
 
         g2.dispose();
     }
 
-    public void setBackgroundColor(Color color) {
-        this.backgroundColor = color;
+    public void setBackgroundColor(Color couleur) {
+        this.couleurArrierePlan = couleur;
         repaint();
     }
 
-    public void setBorderColor(Color color) {
-        this.borderColor = color;
+    public void setBorderColor(Color couleur) {
+        this.couleurBordure = couleur;
         repaint();
     }
 }

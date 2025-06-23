@@ -1,4 +1,4 @@
-package lecturecoordonees.model;
+package lecturecoordonees.vue.composants;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -12,19 +12,19 @@ package lecturecoordonees.model;
 import javax.swing.*;
 import java.awt.*;
 
-public class RoundedButton extends JButton {
+public class BoutonArrondi extends JButton {
 
-    private int radius;
+    private int rayon;
 
-    public RoundedButton(String text, int radius, String color) {
-        super(text);
-        this.radius = radius;
+    public BoutonArrondi(String texte, int rayon, String couleur) {
+        super(texte);
+        this.rayon = rayon;
         setOpaque(false);
         setFocusPainted(false);
-        if (color.equals("D44239")) {
+        if (couleur.equals("D44239")) {
             setForeground(Color.BLACK);
             setBackground(Color.WHITE);
-        } else if (color.equals("D637A9")) {
+        } else if (couleur.equals("D637A9")) {
             setForeground(Color.WHITE);
             setBackground(Color.decode("#D44239"));
         }
@@ -37,7 +37,7 @@ public class RoundedButton extends JButton {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         g2.setColor(getBackground());
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(), rayon, rayon);
 
         super.paintComponent(g);
         g2.dispose();
@@ -46,6 +46,6 @@ public class RoundedButton extends JButton {
     @Override
     protected void paintBorder(Graphics g) {
         g.setColor(getBackground().darker());
-        ((Graphics2D) g).drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
+        ((Graphics2D) g).drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, rayon, rayon);
     }
 }

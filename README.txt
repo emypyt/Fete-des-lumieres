@@ -14,17 +14,22 @@ Ce projet Java propose une application graphique permettant de :
 STRUCTURE DU PROJET
 -------------------------------------------------------------
 
-VersionActuelle/
+LectureCoordonnees/
 │
-├── src/                        → Code source Java
+├── src/                            → Code source Java
 │   └── lecturecoordonees/
-│       ├── model/              → Données et vues (CartePanel, PointCoordonnee, etc.)
-│       ├── algo/               → Algorithmes d'optimisation (TSP, opt)
-│       ├── core/               → Chargement des points, matrices, distances
-│       └── vue/                → Interfaces utilisateurs (FenetreCarte, FenetreAccueil, etc.)
+│       ├── model/                 → Données et entités (PointCoordonnee, Arete…)
+│       ├── algo/                  → Algorithmes et optimisation (Insertion, Christofides, TSP, 2-opt, 3-opt, ILS…)
+│       ├── core/                  → Lecture, génération, distance, solution globale
+│       └── vue/                   → Interfaces utilisateur Swing
+│           ├── composants/             → Composants graphiques (RoundedButton, CarteGeo…)
+│           └── FenêtresPrincipales/     → Fenêtres (FenetreCarte, FenetreAccueil, etc.)
 │
-├── src/resources/              → Images (logos, icônes…)
-├── test/                       → Tests JUnit (unitaires)
+├── src/resources/                 → Images, icônes et fichiers statiques
+│
+├── test/                          → Tests JUnit (validité des parcours, algorithmes…)
+│
+└── README.md                      → Présentation et instructions du projet
 
 -------------------------------------------------------------
 CONFIGURATION
@@ -69,6 +74,18 @@ ALGORITHMES SUPPORTÉS
   - Recherche locale itérée (double bridge + opt)
 
 -------------------------------------------------------------
+FONCTIONNALITÉS PRINCIPALES
+-------------------------------------------------------------
+
+- Importation de fichiers de points (euclidiens ou géographiques)
+- Génération aléatoire de points
+- Affichage d’une carte : mode 2D ou JxMapViewer
+- Choix d’un algorithme (Insertion, Glouton, Christofides, etc.)
+- Optimisation (2-opt, 3-opt, Recherche Locale, ILS)
+- Ajout interactif de points via clic droit
+- Affichage dynamique des coordonnées x,y ou lat,long
+
+-------------------------------------------------------------
 FONCTIONNALITÉS GRAPHIQUES
 -------------------------------------------------------------
 
@@ -77,6 +94,9 @@ FONCTIONNALITÉS GRAPHIQUES
 - Affichage des performances comparées dans la zone de résultats
 - Zoom, déplacement et centrage automatique de la carte
 - Tracé graphique du parcours et des points ajoutés
+- Page de visualisation des distances (dans le JMenu)
+- Page d'accueil / de présentation
+- Page de visualisation des lieux pour la fête des lumière
 
 -------------------------------------------------------------
 AUTEURS

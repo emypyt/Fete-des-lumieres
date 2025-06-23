@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.composants;
 
 import lecturecoordonees.model.PointCoordonnee;
 import java.awt.Color;
@@ -25,7 +25,7 @@ import javax.swing.SwingUtilities;
  *
  * @author leiaquilichini
  */
-public class MonComposant extends JComponent {
+public class CarteEuc extends JComponent {
 
     private ArrayList<PointCoordonnee> listeOriginale;
     private ArrayList<PointCoordonnee> listeParcours;
@@ -35,7 +35,7 @@ public class MonComposant extends JComponent {
     private double coeff;
     private JLabel labelCoordonnees;
 
-    public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours, JLabel label) {
+    public CarteEuc(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours, JLabel label) {
         this.listeOriginale = liste;
         this.listeParcours = parcours;
 

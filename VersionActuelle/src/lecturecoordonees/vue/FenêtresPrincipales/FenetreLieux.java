@@ -1,6 +1,9 @@
-package lecturecoordonees.vue;
+package lecturecoordonees.vue.FenêtresPrincipales;
 
-import lecturecoordonees.model.RoundedButton;
+import lecturecoordonees.vue.FenêtresPrincipales.FenetreDistances;
+import lecturecoordonees.vue.FenêtresPrincipales.FenetreCarte;
+import lecturecoordonees.vue.FenêtresPrincipales.FenetreAccueil;
+import lecturecoordonees.vue.composants.BoutonArrondi;
 import javax.swing.JFrame;
 
 /*
@@ -122,11 +125,11 @@ public class FenetreLieux extends JFrame {
 
         gc.gridy = i + 1;
         gc.gridwidth = 1;
-        genererPoints = new RoundedButton("Générer des lieux aléatoirement", 25, "D637A9");
+        genererPoints = new BoutonArrondi("Générer des lieux aléatoirement", 25, "D637A9");
         content.add(genererPoints, gc);
 
         gc.gridx = 1;
-        parcours = new RoundedButton("Créer un parcours", 25, "D637A9");
+        parcours = new BoutonArrondi("Créer un parcours", 25, "D637A9");
         content.add(parcours, gc);
 
         initEcouteurs();
@@ -231,7 +234,7 @@ public class FenetreLieux extends JFrame {
 
         card.add(imageLabel, BorderLayout.WEST);
         card.add(texte, BorderLayout.CENTER);
-        card.add(new RoundedButton("ajouter au parcours", 25, "D637A9"), BorderLayout.SOUTH);
+        card.add(new BoutonArrondi("ajouter au parcours", 25, "D637A9"), BorderLayout.SOUTH);
         return card;
     }
 
