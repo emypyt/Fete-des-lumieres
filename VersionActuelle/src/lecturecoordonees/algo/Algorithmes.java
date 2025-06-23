@@ -291,7 +291,7 @@ public class Algorithmes {
             distanceOptimise = distanceChristofides;
         }
 
-        RechercheLocaleItere(solution);
+        RechercheLocaleIterative(solution);
         return solution;
 
     }
@@ -311,7 +311,6 @@ public class Algorithmes {
           
             nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
       
-            System.out.println(nouveauCout);
             if (ancienCout <= nouveauCout) {
                 amelioration = false;
             }
@@ -537,11 +536,11 @@ public class Algorithmes {
     }
 
     /**
-     * Recherche locale itéré : deuxOpt + double croisement (bridge).
+     * Recherche locale itérative : deuxOpt + double croisement (bridge).
      *
      * @param initTour Tour de départ (insertion, glouton…)
      */
-    public static void RechercheLocaleItere(ArrayList<PointCoordonnee> initTour) {
+    public static void RechercheLocaleIterative(ArrayList<PointCoordonnee> initTour) {
 
         ArrayList<PointCoordonnee> meilleur = initTour;
         twoOpt(meilleur);
@@ -561,7 +560,6 @@ public class Algorithmes {
             if (coutCandidat < coutMeilleur) {
 
                 meilleur = candidat;
-                System.out.println("Itération -> nouvel optimum: " + coutCandidat);
             }
             else{
                 amelioration = false;
@@ -613,7 +611,7 @@ public class Algorithmes {
     
     
     /**
-     * Applique un 3-opt en place sur le circuit de SolutionGlobale jusqu'à
+     * Applique un 3-opt par effet de bord sur le circuit jusqu'à
      * stabilisation (plus aucune amélioration).
      *
      * @param parcours parcours, liste de points représentant un parcour déjà
@@ -722,10 +720,9 @@ public class Algorithmes {
      * circuit. La position 0 (premier élément) est considérée comme « début »
      * contient le sommet de départ.
      * @param i Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
-     * @param j
-     * Indice du deuxième point de coupure (i < j < circuit.size()-2). @param k
-     * Indice du troisième point de coupure (j < k < circuit.size()-1). @param
-     * numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
+     * @param j Indice du deuxième point de coupure (i < j < circuit.size()-2). 
+     * @param k Indice du troisième point de coupure (j < k < circuit.size()-1). 
+     * @param numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
      * inversées :
      */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {

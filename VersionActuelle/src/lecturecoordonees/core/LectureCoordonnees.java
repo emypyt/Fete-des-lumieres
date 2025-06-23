@@ -34,39 +34,7 @@ public class LectureCoordonnees {
 
         Fichier fic = new Fichier();
 
-        //liste = lectureFichier(fic, "test8.txt");
-
-        //typeCoordonnee = fic.getEdgeWeightType();
-
-        //liste = genererLieuxAleatoires();
-        //affichage des points 
-        //int nb_points = liste.size();
-        /*
-        System.out.println(nb_points);
-        for (int i=0; i<liste.size(); i++){
-            System.out.println(liste.get(i));
-        }
-         */
         
-        /*
-        GestionnaireDistances.MettreAJourDistance();
-        Algorithmes.ExecuterAlgorithme("Insertion");
-        //SolutionGlobale.setMeilleurParcours(Algorithmes.AppliquerOptimisationAlterneEtRechercheLocale());
-        Algorithmes.iteratedLocalSearch(SolutionGlobale.getMeilleurParcours(), 2000);
-        // Algorithmes.twoOpt(SolutionGlobale.getMeilleurParcours());
-        //  Algorithmes.threeOpt();
-        ArrayList<PointCoordonnee> parcours = SolutionGlobale.getMeilleurParcours();
-        System.out.println(GestionnaireDistances.CalculDistanceTotale(parcours));
-        MaFenetre mf = new MaFenetre(liste, parcours);
-        */
-
-        /*
-        //génère et affiche une liste de points aléatoires
-        ArrayList<PointCoordonnee> pointsAleatoires = genererLieuxAleatoires();
-        for (PointCoordonnee point : pointsAleatoires) {
-            System.out.println(point);
-        }
-         */
         
 
     }
@@ -191,25 +159,10 @@ public class LectureCoordonnees {
                 pointsAleatoires.add(point);
             }
             LectureCoordonnees.setListe(pointsAleatoires);
-            System.out.println(pointsAleatoires);
             LectureCoordonnees.setType("GEO");
         }
         GestionnaireDistances.MettreAJourDistance();
-        ArrayList<ArrayList<Double>> matrice = GestionnaireDistances.matriceAdjacence;
-
-        // 4) Afficher la matrice dans la console : chaque ligne sur une ligne Java
-        System.out.println("Matrice d’adjacence (" + matrice.size() + "×" + matrice.size() + ") :");
-        for (int i = 0; i < matrice.size(); i++) {
-            ArrayList<Double> ligne = matrice.get(i);
-            for (int j = 0; j < ligne.size(); j++) {
-                // Affiche la distance arrondie (facultatif) ou brute
-                System.out.print(ligne.get(j));
-                if (j < ligne.size() - 1) {
-                    System.out.print("  "); // deux espaces comme séparateur
-                }
-            }
-            System.out.println();
-        }
+      
 
     }
 

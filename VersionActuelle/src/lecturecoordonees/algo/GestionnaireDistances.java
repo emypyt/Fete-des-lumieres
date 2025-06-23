@@ -20,7 +20,7 @@ import lecturecoordonees.model.PointCoordonnee;
  */
 public class GestionnaireDistances {
 
-    public  static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
+    private  static ArrayList<ArrayList<Double>> matriceAdjacence = new ArrayList<>();//Matrice de distances
     private static HashMap<Integer, Integer> indiceVersIndex = new HashMap<>(); //Pour faire correspondre les points à la matrice
 
     public GestionnaireDistances(String type) {
