@@ -69,6 +69,8 @@ public class FenetreCarte extends JFrame {
     private JTextField adDepart;
     private JButton calculer, choixAlgo, choixFichier, pointsAleatoires;
     private CartePanel mainContent;
+    JLabel labelCoordonnees;
+    JPanel panelCoord;
 
     private final Dimension sizeScreen;
     private JPanel mainPanel;
@@ -123,7 +125,18 @@ public class FenetreCarte extends JFrame {
         logoMetropole.setBackground(Color.WHITE);
         logoMetropole.setIcon(new ImageIcon(scaledImg2));
 
-        barreMenu.add(Box.createHorizontalGlue());//placer les rubriques à droite
+        barreMenu.add(Box.createHorizontalGlue());//Pour placer les rubriques à droite
+
+        //  panneau horizontal pour aligner à gauche
+        panelCoord = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelCoord.setOpaque(false); // transparent pour fond rouge
+        panelCoord.setMaximumSize(new Dimension(270, 30));
+
+        labelCoordonnees = new JLabel("Veuillez importer un fichier.");
+        labelCoordonnees.setForeground(Color.WHITE);
+        labelCoordonnees.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+
+        panelCoord.add(labelCoordonnees); // ajout du label dans le petit panneau
 
         JMenu[] menus = {feteDesLumieres, carte, travaux, professionnels, logoMetropole};
         for (JMenu menu : menus) {
@@ -191,7 +204,10 @@ public class FenetreCarte extends JFrame {
         sidebar.add(choixAlgo);
         sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
         sidebar.add(affichageResultats);
-        sidebar.add(Box.createRigidArea(new Dimension(0, 80)));
+        sidebar.add(Box.createRigidArea(new Dimension(0, 20)));
+        sidebar.add(panelCoord);
+
+        sidebar.add(Box.createRigidArea(new Dimension(0, 60)));
         sidebar.add(calculer);
 
         JPanel pano = new JPanel();
@@ -294,6 +310,11 @@ public class FenetreCarte extends JFrame {
                         }
                         LectureCoordonnees.setListe(liste);                // stocke la nouvelle liste
                         LectureCoordonnees.setType(fic.getEdgeWeightType());// mémorise le type GEO / EUC_2D
+                        if (fic.getEdgeWeightType().equalsIgnoreCase("GEO")) {
+                            labelCoordonnees.setText("lat : , long : ");
+                        } else if (fic.getEdgeWeightType().equalsIgnoreCase("EUC_2D")) {
+                            labelCoordonnees.setText("x : , y : ");
+                        }
                         GestionnaireDistances.MettreAJourDistance();       //(re)génère la matrice
                         SolutionGlobale.resetParcours(); // Réinitialise les parcours
                         affichageResultats.setText(""); // vide la zone de résultats
@@ -392,7 +413,7 @@ public class FenetreCarte extends JFrame {
     private void afficherNouveauParcoursGeo(ArrayList<PointCoordonnee> parcours) {
         mainPanel.removeAll(); // Supprime tout (carte précédente + sidebar)
         mainPanel.add(sidebar, BorderLayout.EAST);
-        mainContent = new CartePanel(); // Crée un nouveau panneau vide
+        mainContent = new CartePanel(labelCoordonnees); // Crée un nouveau panneau vide
         mainPanel.add(mainContent, BorderLayout.CENTER);
         mainContent.afficherParcours(parcours); // Affiche les nouvelles données
         mainPanel.revalidate();
@@ -403,7 +424,7 @@ public class FenetreCarte extends JFrame {
         mainPanel.removeAll(); // Supprime carte précédente + sidebar
         mainPanel.add(sidebar, BorderLayout.EAST);
 
-        MonComposant composant = new MonComposant(liste, parcours);
+        MonComposant composant = new MonComposant(liste, parcours, labelCoordonnees);
         JPanel panneau2D = new JPanel(new FlowLayout());
         panneau2D.add(composant);
 
@@ -435,7 +456,7 @@ public class FenetreCarte extends JFrame {
             double d = GestionnaireDistances.CalculDistanceTotale(parcoursChoisi);
             sb.append("Algorithme actuel : ").append(String.format("%.2f", d)).append("\n");
         }
-        sb.append("Ditance des autres algorithmes (sans opt)").append("\n");
+        sb.append("Distance des autres algorithmes (sans opt)").append("\n");
         if (!SolutionGlobale.getParcoursInsertion().isEmpty()) {
             double d = GestionnaireDistances.CalculDistanceTotale(SolutionGlobale.getParcoursInsertion());
             sb.append("Insertion : ").append(String.format("%.2f", d)).append("\n");

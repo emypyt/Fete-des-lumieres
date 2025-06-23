@@ -12,6 +12,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -32,11 +33,12 @@ public class CartePanel extends JPanel {
 
     private Painter<JXMapViewer> painterTrajet;     // itinéraire
     private Painter<JXMapViewer> painterPoints;     // les ronds rouges (les points de l'itinéraire)
+    private JLabel labelCoordonnees; //Label pour actualiser les coordonnés
     private CompoundPainter<JXMapViewer> painterComposé;
 
-    public CartePanel() {
+    public CartePanel(JLabel labelCoordonnees) {
         setLayout(new BorderLayout());
-
+        this.labelCoordonnees = labelCoordonnees;
         TileFactoryInfo info = new OSMTileFactoryInfo();
         DefaultTileFactory tileFactory = new DefaultTileFactory(info);
         mapViewer = new JXMapViewer();
@@ -114,50 +116,62 @@ public class CartePanel extends JPanel {
                 }
             }
         });
+
+        //Listner pour mettre à jour les coordonnés du jlabel en fonction de la position de la souris sur la carte
+        mapViewer.addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                GeoPosition geo = mapViewer.convertPointToGeoPosition(e.getPoint());
+                labelCoordonnees.setText(String.format("lat : %.5f, long : %.5f", geo.getLatitude(), geo.getLongitude()));
+
+            }
+        });
     }
-    
-        /**
+
+    /**
      * Affiche un parcours sur la carte à partir d'une liste de points.
-     * 
-     * Cette méthode convertit chaque point du parcours en une position géographique 
-     * compréhensible par JXMapViewer, puis crée un itinéraire graphique pour les relier.
-     * Le tracé est stocké dans le painter de l'itinéraire, et les éléments d'affichage 
-     * existants (comme les points ajoutés à la volée) sont conservés grâce à l'appel 
-     * à reconstruireOverlay().
-     * 
-     * Enfin, la carte est automatiquement recentrée et zoomée pour englober l'ensemble
-     * du parcours affiché.
+     *
+     * Cette méthode convertit chaque point du parcours en une position
+     * géographique compréhensible par JXMapViewer, puis crée un itinéraire
+     * graphique pour les relier. Le tracé est stocké dans le painter de
+     * l'itinéraire, et les éléments d'affichage existants (comme les points
+     * ajoutés à la volée) sont conservés grâce à l'appel à
+     * reconstruireOverlay().
+     *
+     * Enfin, la carte est automatiquement recentrée et zoomée pour englober
+     * l'ensemble du parcours affiché.
      *
      * @param parcours liste de points représentant l'ordre du parcours à tracer
      */
     public void afficherParcours(ArrayList<PointCoordonnee> parcours) {
-          // Création d'une liste de GeoPosition uniquement pour le zoom
-    HashSet<GeoPosition> geoPourZoom = new HashSet<>();
-    for (PointCoordonnee point : parcours) {
-        geoPourZoom.add(new GeoPosition(point.getLatitude(), point.getLongitude()));
-    }
+        // Création d'une liste de GeoPosition uniquement pour le zoom
+        HashSet<GeoPosition> geoPourZoom = new HashSet<>();
+        for (PointCoordonnee point : parcours) {
+            geoPourZoom.add(new GeoPosition(point.getLatitude(), point.getLongitude()));
+        }
 
-    // Le peintre utilise directement les objets PointCoordonnee pour accéder à l'indice
-    painterTrajet = new TraceurItineraire(parcours);
+        // Le peintre utilise directement les objets PointCoordonnee pour accéder à l'indice
+        painterTrajet = new TraceurItineraire(parcours);
 
-    // Reconstruit l'overlay combiné (trajet + points ajoutés)
-    reconstruireOverlay();
+        // Reconstruit l'overlay combiné (trajet + points ajoutés)
+        reconstruireOverlay();
 
-    // Fait un zoom automatique centré sur l’ensemble du parcours
-    mapViewer.zoomToBestFit(geoPourZoom, 0.7);
+        // Fait un zoom automatique centré sur l’ensemble du parcours
+        mapViewer.zoomToBestFit(geoPourZoom, 0.7);
     }
 
     /**
-    * Met à jour l'affichage des points ajoutés dynamiquement sur la carte.
-    *
-    * Cette méthode crée un peintre chargé de dessiner les points rouges correspondant
-    * aux positions ajoutées à la volée par l'utilisateur. Elle met ensuite à jour le
-    * système de superposition graphique de la carte pour y inclure ces points (via reconstruireOverlay),
-    * tout en conservant les éventuels tracés existants (itinéraires).
-    *
-    * Elle doit être appelée à chaque ajout de point afin que celui-ci soit
-    * immédiatement visible à l'écran.
-    */
+     * Met à jour l'affichage des points ajoutés dynamiquement sur la carte.
+     *
+     * Cette méthode crée un peintre chargé de dessiner les points rouges
+     * correspondant aux positions ajoutées à la volée par l'utilisateur. Elle
+     * met ensuite à jour le système de superposition graphique de la carte pour
+     * y inclure ces points (via reconstruireOverlay), tout en conservant les
+     * éventuels tracés existants (itinéraires).
+     *
+     * Elle doit être appelée à chaque ajout de point afin que celui-ci soit
+     * immédiatement visible à l'écran.
+     */
     private void afficherPoints() {
         Painter<JXMapViewer> painter = new Painter<JXMapViewer>() {
             @Override
@@ -217,17 +231,21 @@ public class CartePanel extends JPanel {
             }
         };
     }
+
     /**
-    * Met à jour les éléments graphiques affichés sur la carte.
-    *
-    * Cette méthode regroupe les différents peintres graphiques (itinéraire et points)
-    * dans un objet CompoundPainter, puis applique cet ensemble à la carte (mapViewer).
-    * 
-    * Elle garantit que tous les éléments visuels (tracé du parcours et points ajoutés)
-    * sont correctement affichés simultanément sans perte d'information graphique.
-    *
-    * Appeler cette méthode après toute modification de l'affichage (nouveau tracé ou ajout de points).
-    */
+     * Met à jour les éléments graphiques affichés sur la carte.
+     *
+     * Cette méthode regroupe les différents peintres graphiques (itinéraire et
+     * points) dans un objet CompoundPainter, puis applique cet ensemble à la
+     * carte (mapViewer).
+     *
+     * Elle garantit que tous les éléments visuels (tracé du parcours et points
+     * ajoutés) sont correctement affichés simultanément sans perte
+     * d'information graphique.
+     *
+     * Appeler cette méthode après toute modification de l'affichage (nouveau
+     * tracé ou ajout de points).
+     */
     private void reconstruireOverlay() {
         ArrayList<Painter<JXMapViewer>> couche = new ArrayList<>();
         if (painterTrajet != null) {

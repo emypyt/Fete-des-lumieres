@@ -12,7 +12,6 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 import lecturecoordonees.vue.FenetreAccueil;
-import lecturecoordonees.vue.MaFenetre;
 
 /**
  * Cette classe permet de lire les coordonnées des points contenus dans un

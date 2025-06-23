@@ -12,8 +12,10 @@ import java.awt.Graphics;
 import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.util.ArrayList;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
 /**
@@ -31,12 +33,14 @@ public class MonComposant extends JComponent {
     private ArrayList<PointCoordonnee> pointsAjoutesManuellement = new ArrayList<>();
     private static final int MARGE_PIXELS = 40;
     private double coeff;
+    private JLabel labelCoordonnees;
 
-    public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours) {
+    public MonComposant(ArrayList<PointCoordonnee> liste, ArrayList<PointCoordonnee> parcours, JLabel label) {
         this.listeOriginale = liste;
         this.listeParcours = parcours;
 
         this.listeEchelle = new ArrayList<>();
+        this.labelCoordonnees = label;
 
         Dimension ecran = Toolkit.getDefaultToolkit().getScreenSize();
         Dimension max = max_xy(liste);
@@ -60,7 +64,7 @@ public class MonComposant extends JComponent {
                     int x = e.getX();
                     int y = e.getY();
 
-                    // Conversion écran en coordonnées logiques (en divisant par le coefficient)
+                    // conversion écran en coordonnées (en divisant par le coefficient)
                     double xOriginal = x / coeff;
                     double yOriginal = y / coeff;
 
@@ -78,6 +82,18 @@ public class MonComposant extends JComponent {
                 }
             }
         });
+        
+        this.addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                double x = (e.getX() - MARGE_PIXELS) / coeff;
+                double y = (e.getY() - MARGE_PIXELS) / coeff;
+                String coord = String.format("x : %.2f, y : %.2f", x, y);
+                labelCoordonnees.setText(coord); // ou coordonneesTextArea.setText(coord);
+            }
+        });
+
+        
 
         // Récupère la taille de l'ecran
         Dimension tailleEcran = Toolkit.getDefaultToolkit().getScreenSize();
@@ -181,5 +197,7 @@ public class MonComposant extends JComponent {
 
         return new Dimension((int) max_x + 1, (int) max_y + 1);
     }
+    
+    
     
 }
