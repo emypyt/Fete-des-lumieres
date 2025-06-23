@@ -7,6 +7,8 @@ package lecturecoordonees.vue.composants;
 /**
  *
  * @author leiaquilichini
+ * @author jordanamouyal
+
  */
 import javax.swing.*;
 import java.awt.*;

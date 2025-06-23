@@ -3,6 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit4TestClass.java to edit this template
  */
 
+/**
+ * Cette classe implémente permet de tester l'ensemble des algorithmes développés.
+ *
+ * @author jordanamouyal
+ */
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;

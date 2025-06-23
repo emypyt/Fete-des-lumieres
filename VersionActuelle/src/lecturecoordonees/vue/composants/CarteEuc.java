@@ -24,6 +24,7 @@ import javax.swing.SwingUtilities;
  *
  *
  * @author leiaquilichini
+ * @author jordanamouyal
  */
 public class CarteEuc extends JComponent {
 

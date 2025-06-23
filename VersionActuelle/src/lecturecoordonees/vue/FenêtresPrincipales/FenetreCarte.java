@@ -50,6 +50,8 @@ import lecturecoordonees.model.PointCoordonnee;
  *
  * @author leiaquilichini
  * @author emypayet
+ * @author jordanamouyal
+
  */
 public class FenetreCarte extends JFrame {
 
