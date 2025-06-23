@@ -228,6 +228,26 @@ public class Algorithmes {
         return meilleurCircuit;
     }
 
+    /**
+     * Applique une double phase d'optimisation pour obtenir un parcours de
+     * meilleure qualité
+     *
+     * Étapes : 1. Vérifie que les parcours de base (aléatoire, glouton,
+     * insertion, Christofides) sont bien générés. Si ce n’est pas le cas, les
+     * exécute.
+     *
+     * 2. Compare les distances totales des quatre parcours et sélectionne le
+     * meilleur.
+     *
+     * 3. Applique ensuite : - Une optimisation alternée combinant 2-opt et
+     * 3-opt de manière répétée. - Une recherche locale itérative avec
+     * perturbations (double-bridge + 2-opt).
+     *
+     * Le résultat est une version optimisée du meilleur parcours initial
+     * détecté.
+     *
+     * @return Une liste de points représentant le parcours optimisé final.
+     */
     public static ArrayList<PointCoordonnee> OptiAlterneEtRechercheLocale() {
 
         //Application algorithme optimisation
@@ -243,76 +263,75 @@ public class Algorithmes {
         if (SolutionGlobale.getParcoursInsertion().isEmpty()) {
             Algorithmes.ExecuterAlgorithme("Insertion");
         }
-        ArrayList<PointCoordonnee> parcoursAleatoireOpt = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
-        ArrayList<PointCoordonnee> parcoursGloutonOpt = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
-        ArrayList<PointCoordonnee> parcoursInsertionOpt = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
-        ArrayList<PointCoordonnee> parcoursChristofidesOpt = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
+        ArrayList<PointCoordonnee> parcoursAleatoire = new ArrayList<>(SolutionGlobale.getParcoursAleatoire());
+        ArrayList<PointCoordonnee> parcoursGlouton = new ArrayList<>(SolutionGlobale.getParcoursGlouton());
+        ArrayList<PointCoordonnee> parcoursInsertion = new ArrayList<>(SolutionGlobale.getParcoursInsertion());
+        ArrayList<PointCoordonnee> parcoursChristofides = new ArrayList<>(SolutionGlobale.getParcoursChristofides());
 
-        ArrayList<PointCoordonnee> actuel = new ArrayList<>();
+        // Évalue le meilleur parcours de départ
+        ArrayList<PointCoordonnee> meilleur = parcoursAleatoire;
+        double meilleurScore = GestionnaireDistances.CalculDistanceTotale(meilleur);
 
-        for (int i = 0; i < 4; i++) {
-
-            switch (i) {
-                case 0:
-                    actuel = parcoursAleatoireOpt; //parcoursAleatoireOpt est modifié par effet de bord
-                    break;
-                case 1:
-                    actuel = parcoursGloutonOpt;
-                    break;
-                case 2:
-                    actuel = parcoursInsertionOpt;
-                    break;
-                default:
-                    actuel = parcoursChristofidesOpt;
-                    break;
-            }
-
-            Algorithmes.optimisationAlternee(actuel);
+        double scoreGlouton = GestionnaireDistances.CalculDistanceTotale(parcoursGlouton);
+        if (scoreGlouton < meilleurScore) {
+            meilleur = parcoursGlouton;
+            meilleurScore = scoreGlouton;
         }
 
-        ArrayList<PointCoordonnee> solution = new ArrayList<>(parcoursAleatoireOpt);
-
-        double distanceOptimise = GestionnaireDistances.CalculDistanceTotale(parcoursAleatoireOpt);
-        double distanceGlouton = GestionnaireDistances.CalculDistanceTotale(parcoursGloutonOpt);
-
-        if (distanceGlouton < distanceOptimise) {
-            solution = parcoursGloutonOpt;
-            distanceOptimise = distanceGlouton;
+        double scoreInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertion);
+        if (scoreInsertion < meilleurScore) {
+            meilleur = parcoursInsertion;
+            meilleurScore = scoreInsertion;
         }
 
-        double distanceInsertion = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
-        if (distanceInsertion < distanceOptimise) {
-            solution = parcoursInsertionOpt;
-            distanceOptimise = distanceInsertion;
+        double scoreChristofides = GestionnaireDistances.CalculDistanceTotale(parcoursChristofides);
+        if (scoreChristofides < meilleurScore) {
+            meilleur = parcoursChristofides;
+            meilleurScore = scoreChristofides;
         }
-        double distanceChristofides = GestionnaireDistances.CalculDistanceTotale(parcoursInsertionOpt);
-        if (distanceChristofides < distanceOptimise) {
-            solution = parcoursChristofidesOpt;
-            distanceOptimise = distanceChristofides;
-        }
+        // Applique l’optimisation combinée uniquement sur le meilleur
+        ArrayList<PointCoordonnee> solutionOptimisee = Algorithmes.optimisationAlternee(new ArrayList<>(meilleur));
 
-        RechercheLocaleIterative(solution);
-        return solution;
+        RechercheLocaleIterative(solutionOptimisee);
+        return solutionOptimisee;
 
     }
 
+    /**
+     * Applique une optimisation alternée sur un parcours donné à l’aide des
+     * algorithmes 2-opt et 3-opt.
+     *
+     * L’amélioration est réalisée de manière itérative tant qu’une optimisation
+     * est détectée ou que la limite de temps (60 secondes) n’est pas atteinte.
+     *
+     * À chaque itération : - Applique d’abord un 2-opt sur le parcours. - Si
+     * aucune amélioration n’est détectée, tente un 3-opt. - Si aucune
+     * amélioration avec 3-opt non plus, l’optimisation s’arrête.
+     *
+     * @param parcours Le parcours initial à optimiser.
+     * @return Le parcours après tentative d’optimisation alternée.
+     */
     public static ArrayList<PointCoordonnee> optimisationAlternee(ArrayList<PointCoordonnee> parcours) {
 
         boolean amelioration = true;
         double ancienCout = Double.POSITIVE_INFINITY;
         double nouveauCout = Double.POSITIVE_INFINITY;
-        final long LIMITE_TEMPS = 5_000; // 5 secondes
+        final long LIMITE_TEMPS = 60_000; // 60 secondes
         long tempsDepart = System.currentTimeMillis(); // Chrono début
-        
+
         while (amelioration == true && (System.currentTimeMillis() - tempsDepart < LIMITE_TEMPS)) {
             ancienCout = GestionnaireDistances.CalculDistanceTotale(parcours);
             Algorithmes.twoOpt(parcours);
-            Algorithmes.threeOpt(parcours); 
-          
+
             nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
-      
+
             if (ancienCout <= nouveauCout) {
-                amelioration = false;
+                Algorithmes.threeOpt(parcours);
+                nouveauCout = GestionnaireDistances.CalculDistanceTotale(parcours);
+                if (ancienCout <= nouveauCout) {
+                    amelioration = false;
+                }
+
             }
 
         }
@@ -320,6 +339,26 @@ public class Algorithmes {
         return parcours;
     }
 
+    /**
+     * Applique une version simplifiée de l'algorithme de Christofides pour
+     * approcher une solution au problème du voyageur de commerce.
+     *
+     * Étapes de l’algorithme : 1. Génère un arbre couvrant minimal à partir de
+     * tous les points à l'aide de l'algorithme de Prim. 2. Identifie les
+     * sommets de degré impair dans cet arbre. 3. Apparient ces sommets impairs
+     * de manière gloutonne 4. Construit un multigraphe en combinant l’arbre
+     * couvrant et les arêtes d’appariement. 5. Calcule un cycle eulérien à
+     * partir de ce graphe (tous les sommets ont un degré pair). 6. Construit un
+     * circuit hamiltonien en parcourant le cycle eulérien tout en supprimant
+     * les répétitions. 7. Ferme le cycle en revenant au point de départ.
+     *
+     * Contrairement à la vraie version, l'algorithme fait un apparariement des
+     * sommets impairs de manière gloutonne ce qui donne un algorithme moins
+     * efficace que l'algorithme mais tout de même pertinent.
+     *
+     * @return Un circuit hamiltonien approximatif passant par tous les points
+     * une seule fois.
+     */
     public static ArrayList<PointCoordonnee> ChristofidesSimplifie() {
         ArrayList<Arete> arbreCouvrantMin = new ArrayList<>();
         ArrayList<Arete> multigraphe = new ArrayList<>();
@@ -356,12 +395,22 @@ public class Algorithmes {
 
     }
 
+    /**
+     * Construit un cycle eulérien à partir d’un graphe donné contenant
+     * uniquement des sommets de degré pair. Le cycle est généré à l’aide de
+     * l’algorithme de Hierholzer et renvoyé sous forme de liste d’arêtes. Ce
+     * cycle est utilisé dans le cadre de l’algorithme de Christofides pour
+     * construire un circuit hamiltonien.
+     *
+     * @param aretes Liste d’arêtes du graphe eulérien
+     * @return Liste d’arêtes représentant le cycle eulérien
+     */
     private static ArrayList<Arete> Hierholzer(ArrayList<Arete> aretes) {
         Stack<PointCoordonnee> pile = new Stack<>();
         ArrayList<PointCoordonnee> parcours = new ArrayList<>();
         ArrayList<Arete> copieAretes = new ArrayList<>(aretes); // Pour éviter de modifier l'original
 
-        // Choisir un point de départ (par exemple, premier sommet d'une arête)
+        // On choisit un point de depart (par exemple, premier sommet d'une arête)
         PointCoordonnee depart = copieAretes.get(0).GetP1();
         pile.push(depart);
 
@@ -372,7 +421,7 @@ public class Algorithmes {
             if (prochaineArete != null) {
                 copieAretes.remove(prochaineArete);
 
-                // Trouver l'autre extrémité
+                // On cherche l'autre extrémité
                 PointCoordonnee suivant = prochaineArete.GetP1().equals(sommetActuel)
                         ? prochaineArete.GetP2()
                         : prochaineArete.GetP1();
@@ -383,7 +432,7 @@ public class Algorithmes {
             }
         }
 
-        // Maintenant, construire la liste des arêtes à partir du parcours de sommets
+        // on construit la liste des arêtes à partir du parcours de sommets
         ArrayList<Arete> cycleEulerien = new ArrayList<>();
         for (int i = 0; i < parcours.size() - 1; i++) {
             cycleEulerien.add(new Arete(parcours.get(i), parcours.get(i + 1)));
@@ -536,37 +585,51 @@ public class Algorithmes {
     }
 
     /**
-     * Recherche locale itérative : deuxOpt + double croisement (bridge).
+     * Applique une recherche locale itérative pour améliorer un parcours.
      *
-     * @param initTour Tour de départ (insertion, glouton…)
+     * Cette méthode combine : - Un premier passage de l’algorithme 2-opt pour
+     * une amélioration locale initiale. - Une boucle d’itérations combinant : -
+     * Une perturbation du parcours via un double-bridge. - Une nouvelle
+     * optimisation 2-opt. - L’acceptation d’une solution uniquement si elle est
+     * meilleure.
+     *
+     * Le processus s’arrête lorsqu’aucune amélioration n’est trouvée après un
+     * certain nombre de tentatives consécutives, nombre ajusté dynamiquement en
+     * fonction de la taille du parcours initial.
+     *
+     * @param initTour Le parcours initial à optimiser. Cette liste est modifiée
+     * directement pour contenir le meilleur parcours trouvé.
      */
     public static void RechercheLocaleIterative(ArrayList<PointCoordonnee> initTour) {
-
-        ArrayList<PointCoordonnee> meilleur = initTour;
+        // Crée une copie pour travailler proprement
+        ArrayList<PointCoordonnee> meilleur = new ArrayList<>(initTour);
         twoOpt(meilleur);
-        boolean amelioration = true;
-        while(amelioration) {
 
+        double coutMeilleur = GestionnaireDistances.CalculDistanceTotale(meilleur);
+
+        int nbTentatives = 0;
+        int maxTentatives = Math.max(30, initTour.size()); //ajusté selon la taille du problème
+
+        while (nbTentatives < maxTentatives) {
+            // Perturbation + recherche locale
             ArrayList<PointCoordonnee> candidat = new ArrayList<>(meilleur);
-            // on rend le circuit moins optimal
             doubleBridge(candidat);
-
-            // Re-optimise localement
             twoOpt(candidat);
-            // on Accepte si meilleur
+
             double coutCandidat = GestionnaireDistances.CalculDistanceTotale(candidat);
-            double coutMeilleur = GestionnaireDistances.CalculDistanceTotale(meilleur);
 
             if (coutCandidat < coutMeilleur) {
-
                 meilleur = candidat;
-            }
-            else{
-                amelioration = false;
+                coutMeilleur = coutCandidat;
+                nbTentatives = 0; // réinitialise si amélioration trouvée
+            } else {
+                nbTentatives++;
             }
         }
-        initTour = meilleur;
 
+        // Remplit initTour avec les meilleurs résultat
+        initTour.clear();
+        initTour.addAll(meilleur);
     }
 
     /**
@@ -606,13 +669,9 @@ public class Algorithmes {
         parcours.addAll(segment5);
     }
 
-    
-    
-    
-    
     /**
-     * Applique un 3-opt par effet de bord sur le circuit jusqu'à
-     * stabilisation (plus aucune amélioration).
+     * Applique un 3-opt par effet de bord sur le circuit jusqu'à stabilisation
+     * (plus aucune amélioration).
      *
      * @param parcours parcours, liste de points représentant un parcour déjà
      * généré. Le programme optimise le parcours en réduisant la distance totale
@@ -624,7 +683,7 @@ public class Algorithmes {
         int n = circuit.size();
         boolean amelioration;
         int iterations = 0;
-        final long TEMPS_LIMITE_MS = 10_000; // Limite de temps fixée à 10 secondes
+        final long TEMPS_LIMITE_MS = 20_000; // Limite de temps fixée à 20 secondes
         long debut = System.currentTimeMillis();
         do {
             iterations++;
@@ -695,16 +754,15 @@ public class Algorithmes {
             }
 
             // Si on a trouvé une amélioration (delta négatif), on l'applique
-            if (meilleurI >= 0 ) {
+            if (meilleurI >= 0) {
                 appliquerThreeOpt(circuit, meilleurI, meilleurJ, meilleurK, meilleurCas);
-                
-                if((System.currentTimeMillis() - debut >= TEMPS_LIMITE_MS)){ 
-                     amelioration = false; //Si on a dépassé le temps limite, on arrête la fonction
-                }
-                else{
+
+                if ((System.currentTimeMillis() - debut >= TEMPS_LIMITE_MS)) {
+                    amelioration = false; //Si on a dépassé le temps limite, on arrête la fonction
+                } else {
                     amelioration = true;
                 }
-               
+
             }
 
         } while (amelioration);
@@ -722,8 +780,8 @@ public class Algorithmes {
      * @param i Indice du premier point de coupure (0 ≤ i < circuit.size()-3).
      * @param j Indice du deuxième point de coupure (i < j < circuit.size()-2). 
      * @param k Indice du troisième point de coupure (j < k < circuit.size()-1). 
-     * @param numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s) seront
-     * inversées :
+     * @param numCas Numéro de cas (1 à 6) qui détermine quelle(s) sous-liste(s)
+     * seront inversées :
      */
     private static void appliquerThreeOpt(ArrayList<PointCoordonnee> circuit, int i, int j, int k, int numCas) {
 
@@ -801,7 +859,6 @@ public class Algorithmes {
             circuit.add(partieD.get(idx));
         }
     }
-
 
     /**
      * Algorithme améliorant un circuit déjà construit pour le rendre plus
