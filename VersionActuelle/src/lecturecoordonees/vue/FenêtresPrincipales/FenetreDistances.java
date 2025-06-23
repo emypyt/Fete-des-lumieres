@@ -30,8 +30,9 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 
 /**
- *
- * @author Emy
+ * Cette classe implémente l'interface de la page contenant les distances 
+ * entre tous les points
+ * @author emypayet
  */
 public class FenetreDistances extends JFrame {
 
@@ -119,6 +120,9 @@ public class FenetreDistances extends JFrame {
         itemParcours.setFont(policeMenu);
     }
 
+    /**
+     * Initialise les composants de la fenêtre
+     */
     private void initComposants() {
         titre = new JLabel("Distances", JLabel.CENTER);
         panneauGlobal = new JPanel(new BorderLayout());

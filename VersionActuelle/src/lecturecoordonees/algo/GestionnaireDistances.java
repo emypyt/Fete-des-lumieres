@@ -15,7 +15,7 @@ import lecturecoordonees.model.PointCoordonnee;
  * distance'adjacence.
  *
  * @author jordanamouyal
- * @author Emy
+ * @author emypayet
  * @author leiaquilichini
  */
 public class GestionnaireDistances {

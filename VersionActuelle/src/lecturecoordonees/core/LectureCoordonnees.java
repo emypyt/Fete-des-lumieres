@@ -7,7 +7,6 @@ package lecturecoordonees.core;
 import lecturecoordonees.model.Fichier;
 import lecturecoordonees.model.PointCoordonnee;
 import lecturecoordonees.algo.GestionnaireDistances;
-import lecturecoordonees.algo.Algorithmes;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
