@@ -42,7 +42,7 @@ public class CarteGeo extends JPanel {
     public CarteGeo(JLabel labelCoordonnees) {
         setLayout(new BorderLayout());
         this.labelCoordonnees = labelCoordonnees;
-        TileFactoryInfo info = new OSMTileFactoryInfo();
+        TileFactoryInfo info = new OSMTileFactoryInfoHTTPS();
         DefaultTileFactory tileFactory = new DefaultTileFactory(info);
         mapViewer = new JXMapViewer();
         mapViewer.setTileFactory(tileFactory);
@@ -262,5 +262,33 @@ public class CarteGeo extends JPanel {
         mapViewer.setOverlayPainter(painterComposé);
         mapViewer.repaint();
     }
+    
+    public class OSMTileFactoryInfoHTTPS extends TileFactoryInfo
+    {
+        private static final int max = 19;
+
+        /**
+         * Default constructor
+         */
+        public OSMTileFactoryInfoHTTPS()
+        {
+            super("OpenStreetMap",
+                    1, max - 2, max,
+                    256, true, true,                     // tile size is 256 and x/y orientation is normal
+                    "https://tile.openstreetmap.org",
+                    "x", "y", "z");                        // 5/15/10.png
+        }
+
+        @Override
+        public String getTileUrl(int x, int y, int zoom)
+        {
+            zoom = max - zoom;
+            String url = this.baseURL + "/" + zoom + "/" + x + "/" + y + ".png";
+            return url;
+        }
+
+    }
 
 }
+
+
