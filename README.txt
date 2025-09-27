@@ -11,7 +11,7 @@ Ce projet Java propose une application graphique permettant de :
 - Afficher dynamiquement les coordonnées (x/y ou lat/long) selon le type de carte.
 
 -------------------------------------------------------------
-AVANT DE D'EXECUTER LE PROGRAMME
+AVANT D'EXECUTER LE PROGRAMME
 -------------------------------------------------------------
 
 -Assurez-vous que vous utilisez JDK 11 au minimum.
